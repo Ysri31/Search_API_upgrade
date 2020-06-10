@@ -1,0 +1,25 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>netcoreapp3.1</TargetFramework>
+    <RootNamespace>IT.INS.SearchServiceAPI</RootNamespace>
+    <Company>Omdia</Company>
+    <Authors>Thomas Betts</Authors>
+    <PackageId>IT.INS.SearchServiceAPI</PackageId>
+    <Product>IT.INS.SearchServiceAPI</Product>
+    <Description>Search API to query Sitecore Solr</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="IT.Common.AWS.Serilog" Version="0.1.12" />
+    <PackageReference Include="Serilog" Version="2.9.0" />
+    <PackageReference Include="Serilog.AspNetCore" Version="3.2.0" />
+    <PackageReference Include="Serilog.Settings.Configuration" Version="3.1.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SearchServiceAPISoln\SearchService.Common\SearchService.Common.csproj" />
+    <ProjectReference Include="..\SearchServiceAPISoln\SearchService.Config\SearchService.Config.csproj" />
+  </ItemGroup>
+
+</Project>

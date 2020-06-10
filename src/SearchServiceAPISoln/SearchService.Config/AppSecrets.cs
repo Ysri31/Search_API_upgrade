@@ -1,0 +1,167 @@
+﻿using IT.Common.AWS.Configuration;
+using IT.Common.AWS.SecretsManager;
+using Microsoft.Extensions.Configuration;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace SearchService.Config
+{
+    public class AppSecrets
+    {
+
+        private static class Keys
+        {
+            // Helpful hint:
+            // Nested values are stored with ":" as delimiter
+
+            public const string AWSSecretsManager_SecretName = "AWS_SecretsManager:SecretName";
+            public const string AWSSecretsManager_Region = "AWS_SecretsManager:Region";
+        }
+
+        #region Constructors
+
+        private IConfiguration Config { get; set; }
+        private readonly Dictionary<string, string> _secretsDictionary = new Dictionary<string, string>();
+        private bool _awsSecretsLoaded;
+
+        /// <summary>
+        /// Gets the calculated environment name, lowercase
+        /// </summary>
+        public string EnvironmentName { get; private set; }
+
+        private static readonly object _awsSecretsLock = new object();
+
+        public static AppSecrets Initialize(IConfiguration configuration)
+        {
+            var appSecrets = new AppSecrets(configuration);
+            lock (_awsSecretsLock)
+            {
+                appSecrets.LoadAwsSecrets();
+            }
+            Instance = appSecrets;
+            return appSecrets;
+        }
+
+        /// <summary>
+        /// Singleton implementation. Call <see cref="Initialize(IConfiguration)"/> first.
+        /// </summary>
+        public static AppSecrets Instance { get; private set; }
+
+        private AppSecrets(IConfiguration conf, string environmentName)
+        {
+            EnvironmentName = environmentName.ToLower();
+            Config = conf;
+        }
+
+        private void LoadAwsSecrets()
+        {
+            // HACK
+            if (true)
+            {
+                return;
+            }
+            try
+            {
+                var secretsMgr = GetSecretsManager();
+                string secretsName = GetSecretName();
+                var secrets = secretsMgr.GetSecretsAsync(secretsName).Result;
+                foreach (var sec in secrets)
+                {
+                    _secretsDictionary[sec.Key] = sec.Value;
+                }
+            }
+            catch (Exception ex)
+            {
+                var awsSecretName = this.GetSecretName();
+                Console.WriteLine($"Tried to retrieve AWS secrets from {awsSecretName}");
+                if (ex?.InnerException?.Message == "The security token included in the request is expired")
+                {
+                    System.Diagnostics.Debug.WriteLine("Login to AWS using aws-azure-login.");
+                    throw new Exception("Not logged in to AWS.", ex.InnerException);
+                }
+                throw new Exception($"Error accessing AWS Secrets. Secret Name = {awsSecretName}", ex.InnerException);
+            }
+        }
+
+        public string GetSecretName()
+        {
+            return Config.GetValue<string>(Keys.AWSSecretsManager_SecretName);
+        }
+
+        private AWSSecretsManager GetSecretsManager()
+        {
+            var systemName = Config.GetValue<string>(Keys.AWSSecretsManager_Region);
+            return new AWSSecretsManager(systemName);
+        }
+
+        private AppSecrets(IConfiguration config) : this(config, GetEnvironmentName())
+        { }
+
+        #endregion
+
+        #region Static methods
+
+        /// <summary>
+        /// Retrieves the ASPNETCORE_ENVIRONMENT setting.
+        /// Defaults to development
+        /// </summary>
+        /// <returns></returns>
+        public static string GetEnvironmentName()
+        {
+            var config = new ConfigurationBuilder()
+                .AddEnvironmentVariables().Build();
+
+            var environmentName = EnvironmentNames.GetStandardEnvironmentName(config);
+            return environmentName;
+        }
+
+        #endregion
+
+        #region GetValue
+
+        protected string GetValue(string key, bool throwOnMissingKey = true)
+        {
+            if (!_awsSecretsLoaded)
+            {
+                LoadAwsSecrets();
+                _awsSecretsLoaded = true;
+            }
+
+            if (!_secretsDictionary.ContainsKey(key))
+            {
+                var result = Config.GetValue<string>(key);
+                if (throwOnMissingKey && EqualityComparer<string>.Default.Equals(result, default))
+                {
+                    throw new SecretNotFoundException(key);
+                }
+                _secretsDictionary[key] = result;
+            }
+            return _secretsDictionary[key];
+        }
+
+        #endregion
+
+        #region Secrets
+
+        public string AWSRegion => GetValue(Keys.AWSSecretsManager_Region);
+
+        private CloudWatchLogSettings _cloudWatchLogSettings;
+        public CloudWatchLogSettings CloudWatchLogSettings
+        {
+            get
+            {
+                if (_cloudWatchLogSettings == null)
+                {
+                    var settings = new CloudWatchLogSettings();
+                    Config.GetSection(nameof(CloudWatchLogSettings)).Bind(settings);
+                    _cloudWatchLogSettings = settings;
+                }
+                return _cloudWatchLogSettings;
+            }
+        }
+
+
+        #endregion
+    }
+}
