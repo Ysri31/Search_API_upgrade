@@ -160,6 +160,7 @@ namespace SearchService.Config
                 return _cloudWatchLogSettings;
             }
         }
+        public string SolrBaseUri => GetValue(nameof(SolrBaseUri));
 
 
         #endregion
