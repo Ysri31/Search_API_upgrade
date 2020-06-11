@@ -56,11 +56,6 @@ namespace SearchService.Config
 
         private void LoadAwsSecrets()
         {
-            // HACK
-            if (true)
-            {
-                return;
-            }
             try
             {
                 var secretsMgr = GetSecretsManager();

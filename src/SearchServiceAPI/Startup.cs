@@ -40,7 +40,7 @@ namespace SearchServiceAPI
             services.AddSingleton(AppSecrets);
             //services.AddSolrNet(AppSecrets.SolrBaseUri);
             services.AddSolrNet<IndexedContent>(AppSecrets.SolrBaseUri);
-            services.AddSingleton<ContentSearch>();
+            services.AddScoped<ContentSearch>();
             services.AddControllers();
         }
 
