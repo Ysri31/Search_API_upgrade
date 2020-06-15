@@ -15,11 +15,13 @@
     <PackageReference Include="Serilog" Version="2.9.0" />
     <PackageReference Include="Serilog.AspNetCore" Version="3.2.0" />
     <PackageReference Include="Serilog.Settings.Configuration" Version="3.1.0" />
+    <PackageReference Include="SolrNet.Microsoft.DependencyInjection" Version="1.0.19" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\SearchServiceAPISoln\SearchService.Common\SearchService.Common.csproj" />
-    <ProjectReference Include="..\SearchServiceAPISoln\SearchService.Config\SearchService.Config.csproj" />
+    <ProjectReference Include="..\SearchService.Common\SearchService.Common.csproj" />
+    <ProjectReference Include="..\SearchService.Config\SearchService.Config.csproj" />
+    <ProjectReference Include="..\SearchService.SolrConnector\SearchService.SolrConnector.csproj" />
   </ItemGroup>
 
 </Project>

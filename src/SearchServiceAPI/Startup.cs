@@ -10,7 +10,10 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using SearchService.Config;
+using SearchService.SolrConnector;
+using SearchService.SolrConnector.Models;
 using Serilog;
+using SolrNet;
 
 namespace SearchServiceAPI
 {
@@ -35,6 +38,9 @@ namespace SearchServiceAPI
         {
             services.AddAntiforgery();
             services.AddSingleton(AppSecrets);
+            //services.AddSolrNet(AppSecrets.SolrBaseUri);
+            services.AddSolrNet<IndexedContent>(AppSecrets.SolrBaseUri);
+            services.AddScoped<ContentSearch>();
             services.AddControllers();
         }
 

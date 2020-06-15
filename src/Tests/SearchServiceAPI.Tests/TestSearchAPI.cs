@@ -1,18 +1,27 @@
 using IT.INS.SearchServiceAPI.Controllers;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using SearchService.Common;
+using SearchService.SolrConnector;
 using System.Linq;
 
 namespace SearchServiceAPI.Tests
 {
     [TestClass]
-    public class TestSearchAPI
+    public class TestSearchAPI : TestBase
     {
+        [TestInitialize]
+        public void Init()
+        {
+            InitializeTest();
+        }
+
         [TestMethod]
         public void SearchByContentIDReturnsCorrectResult()
         {
             var queryContentId = "12345";
-            var searchController = new SearchController();
+            var solrContentSearch = ServiceProvider.GetService<ContentSearch>();
+            var searchController = new SearchController(solrContentSearch);
             var contentQuery = new ContentQuery()
             {
                 SearchQuery = queryContentId
@@ -28,7 +37,9 @@ namespace SearchServiceAPI.Tests
         public void SearchByTitleReturnsCorrectResult()
         {
             var queryContentId = "foo";
-            var searchController = new SearchController();
+            var solrContentSearch = ServiceProvider.GetService<ContentSearch>();
+            var searchController = new SearchController(solrContentSearch);
+
             var contentQuery = new ContentQuery()
             {
                 SearchQuery = queryContentId
@@ -38,6 +49,13 @@ namespace SearchServiceAPI.Tests
             Assert.IsTrue(response.ContentResults.Any());
             var firstResult = response.ContentResults.First();
             Assert.IsTrue(firstResult.Title.Contains(queryContentId));
+        }
+
+        private SearchController GetSearchController()
+        {
+            var solrContentSearch = ServiceProvider.GetService<ContentSearch>();
+            var searchController = new SearchController(solrContentSearch);
+            return searchController;
         }
     }
 }

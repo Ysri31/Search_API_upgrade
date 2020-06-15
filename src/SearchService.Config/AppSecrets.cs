@@ -56,11 +56,6 @@ namespace SearchService.Config
 
         private void LoadAwsSecrets()
         {
-            // HACK
-            if (true)
-            {
-                return;
-            }
             try
             {
                 var secretsMgr = GetSecretsManager();
@@ -160,6 +155,7 @@ namespace SearchService.Config
                 return _cloudWatchLogSettings;
             }
         }
+        public string SolrBaseUri => GetValue(nameof(SolrBaseUri));
 
 
         #endregion
