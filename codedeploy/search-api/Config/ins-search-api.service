@@ -3,7 +3,7 @@ Description=Insights Search API
 
 [Service]
 WorkingDirectory=/opt/ins-search-api/
-ExecStart=/usr/bin/dotnet /opt/ins-search-api/IT.INS.SearchServiceAPI.dll
+ExecStart=/usr/bin/dotnet /opt/ins-search-api/SearchServiceAPI.dll
 Restart=always
 # Restart service after 10 seconds if the dotnet service crashes:
 RestartSec=10
