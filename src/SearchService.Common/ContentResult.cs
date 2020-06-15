@@ -7,5 +7,9 @@
         public string Author { get; set; }
         public string ContentType { get; set; }
         public string ContentId { get; set; }
+
+        public string GUID { get; set; }
+        public string Code { get; set; }
+        public string Status { get; set; }
     }
 }
