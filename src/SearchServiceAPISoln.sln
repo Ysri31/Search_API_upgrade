@@ -3,11 +3,11 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 16
 VisualStudioVersion = 16.0.30128.74
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SearchServiceAPI", "..\SearchServiceAPI\SearchServiceAPI.csproj", "{589792AC-757F-44E8-B712-B4EBF09375F3}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SearchServiceAPI", "SearchServiceAPI\SearchServiceAPI.csproj", "{589792AC-757F-44E8-B712-B4EBF09375F3}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tests", "Tests", "{E5613232-CBC4-423F-80F8-39A35F3B8380}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SearchServiceAPI.Tests", "..\Tests\SearchServiceAPI.Tests\SearchServiceAPI.Tests.csproj", "{5EC54E70-4984-461B-A9FA-12ACF3AB10BE}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SearchServiceAPI.Tests", "Tests\SearchServiceAPI.Tests\SearchServiceAPI.Tests.csproj", "{5EC54E70-4984-461B-A9FA-12ACF3AB10BE}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SearchService.Config", "SearchService.Config\SearchService.Config.csproj", "{4BB4D11D-EA33-469A-ADE8-13D79BCB090D}"
 EndProject
@@ -15,7 +15,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SearchService.Common", "Sea
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SearchService.SolrConnector", "SearchService.SolrConnector\SearchService.SolrConnector.csproj", "{DD9D8311-8318-4B04-A44B-C9468487143C}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SearchService.SolrConnector.Tests", "..\Tests\SearchService.SolrConnector.Tests\SearchService.SolrConnector.Tests.csproj", "{431A06E6-3793-4F16-8DE8-9AA61419107C}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SearchService.SolrConnector.Tests", "Tests\SearchService.SolrConnector.Tests\SearchService.SolrConnector.Tests.csproj", "{431A06E6-3793-4F16-8DE8-9AA61419107C}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

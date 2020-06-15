@@ -45,7 +45,7 @@ namespace IT.INS.SearchServiceAPI.Controllers
 
         private bool IsContentIdQuery(ContentQuery contentQuery)
         {
-            if (int.TryParse(contentQuery.SearchQuery, out _))
+            if (Guid.TryParse(contentQuery.SearchQuery, out _))
             {
                 return true;
             }

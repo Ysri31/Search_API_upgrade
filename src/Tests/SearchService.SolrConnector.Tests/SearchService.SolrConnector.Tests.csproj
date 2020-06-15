@@ -14,7 +14,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\SearchServiceAPISoln\SearchService.SolrConnector\SearchService.SolrConnector.csproj" />
+    <ProjectReference Include="..\..\SearchService.SolrConnector\SearchService.SolrConnector.csproj" />
   </ItemGroup>
 
 </Project>

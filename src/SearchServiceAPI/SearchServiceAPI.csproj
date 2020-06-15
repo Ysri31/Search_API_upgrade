@@ -19,9 +19,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\SearchServiceAPISoln\SearchService.Common\SearchService.Common.csproj" />
-    <ProjectReference Include="..\SearchServiceAPISoln\SearchService.Config\SearchService.Config.csproj" />
-    <ProjectReference Include="..\SearchServiceAPISoln\SearchService.SolrConnector\SearchService.SolrConnector.csproj" />
+    <ProjectReference Include="..\SearchService.Common\SearchService.Common.csproj" />
+    <ProjectReference Include="..\SearchService.Config\SearchService.Config.csproj" />
+    <ProjectReference Include="..\SearchService.SolrConnector\SearchService.SolrConnector.csproj" />
   </ItemGroup>
 
 </Project>

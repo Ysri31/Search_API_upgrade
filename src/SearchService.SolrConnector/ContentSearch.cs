@@ -1,8 +1,10 @@
 ﻿using SearchService.Common;
 using SearchService.SolrConnector.Models;
+using Serilog;
 using SolrNet;
 using System;
 using System.Collections.Generic;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace SearchService.SolrConnector
@@ -18,10 +20,26 @@ namespace SearchService.SolrConnector
 
         public async Task<IEnumerable<ContentResult>> QueryContentById(string id)
         {
-            var query = new SolrQueryByField("id", id);
-            var results = await _solr.QueryAsync(query);
-            var contentResults = ConvertSolrResultsToContentResults(results);
-            return contentResults;
+            try
+            {
+                //_uniqueid:*ecbf8d4e-1069-438f-9b2e-866f90be3271*
+                //informa_content_tech_master_index
+                //cfb433e8-8df1-43f8-b6a9-e3f4cd8fd0c5
+                var q = new SolrQuery($"_uniqueid:*{id}*");
+                var options = new SolrNet.Commands.Parameters.QueryOptions()
+                {
+                    Rows = 1000
+                };
+                //var query = new SolrQueryByField("_uniqueid", $"*{id}*");
+                var results = await _solr.QueryAsync(q, options);
+                var contentResults = ConvertSolrResultsToContentResults(results);
+                return contentResults;
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex, "Error querying Solr");
+                throw;
+            }
         }
 
         public async Task<IEnumerable<ContentResult>> QueryContentByTitle(string title)
@@ -39,11 +57,11 @@ namespace SearchService.SolrConnector
             {
                 contentResults.Add(new ContentResult()
                 {
-                    Author = result.Author,
-                    ContentId = result.ContentId,
-                    ContentType = result.ContentType,
+                    Author = result.Creator,
+                    ContentId = result.ArticleNumber,
+                    ContentType = result.TemplateName,
                     Subtitle = result.Subtitle,
-                    Title = result.Title
+                    Title = result.Name
                 });
             }
             return contentResults;
