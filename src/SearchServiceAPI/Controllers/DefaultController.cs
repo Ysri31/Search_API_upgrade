@@ -12,11 +12,9 @@ namespace IT.INS.SearchServiceAPI.Controllers
     public class DefaultController : ControllerBase
     {
         private readonly string _solrBaseUri;
-        private readonly AppSecrets _appSecrets;
 
         public DefaultController(AppSecrets appSecrets)
         {
-            _appSecrets = appSecrets;
             _solrBaseUri = appSecrets.SolrBaseUri;
         }
 

@@ -19,9 +19,8 @@ namespace SearchServiceAPI.Tests
         [TestMethod]
         public void SearchByContentIDReturnsCorrectResult()
         {
-            var queryContentId = "12345";
-            var solrContentSearch = ServiceProvider.GetService<ContentSearch>();
-            var searchController = new SearchController(solrContentSearch);
+            var queryContentId = "OM984902";
+            var searchController = GetSearchController();
             var contentQuery = new ContentQuery()
             {
                 SearchQuery = queryContentId
@@ -36,9 +35,8 @@ namespace SearchServiceAPI.Tests
         [TestMethod]
         public void SearchByTitleReturnsCorrectResult()
         {
-            var queryContentId = "foo";
-            var solrContentSearch = ServiceProvider.GetService<ContentSearch>();
-            var searchController = new SearchController(solrContentSearch);
+            var queryContentId = "battery";
+            var searchController = GetSearchController();
 
             var contentQuery = new ContentQuery()
             {
@@ -48,7 +46,7 @@ namespace SearchServiceAPI.Tests
             Assert.IsNotNull(response.ContentResults);
             Assert.IsTrue(response.ContentResults.Any());
             var firstResult = response.ContentResults.First();
-            Assert.IsTrue(firstResult.Title.Contains(queryContentId));
+            Assert.IsTrue(firstResult.Title.Contains(queryContentId, System.StringComparison.OrdinalIgnoreCase));
         }
 
         private SearchController GetSearchController()

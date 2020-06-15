@@ -23,12 +23,20 @@ namespace IT.INS.SearchServiceAPI.Controllers
         [HttpPost]
         public async Task<ContentQueryResponse> Search([FromBody] ContentQuery contentQuery)
         {
-            var response = IsContentIdQuery(contentQuery)
-                            ? await SearchSolrByContentId(contentQuery.SearchQuery)
-                            : await SearchSolrByTitle(contentQuery.SearchQuery);
+            var response = await SearchSolr(contentQuery.SearchQuery);
+            //var response = IsContentIdQuery(contentQuery)
+            //                ? await SearchSolrByContentId(contentQuery.SearchQuery)
+            //                : await SearchSolrByTitle(contentQuery.SearchQuery);
             return response;
         }
 
+        private async Task<ContentQueryResponse> SearchSolr(string searchQuery)
+        {
+            var searchResults = await _solrContentSearch.QueryContent(searchQuery);
+            var response = new ContentQueryResponse(searchResults);
+            return response;
+        }
+        
         private async Task<ContentQueryResponse> SearchSolrByContentId(string searchContentId)
         {
             var searchResults = await _solrContentSearch.QueryContentById(searchContentId);
