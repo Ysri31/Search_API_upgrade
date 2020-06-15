@@ -88,7 +88,7 @@ namespace SearchService.SolrConnector
                     Title = result.Name,
 
                     GUID = result.Group,
-                    Code = "",
+                    Code = result.SearchPublicationCode,
                     Status = result.WorkflowState
                 });
             }

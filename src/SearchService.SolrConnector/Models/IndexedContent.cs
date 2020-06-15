@@ -23,7 +23,7 @@ namespace SearchService.SolrConnector.Models
         [SolrField("_name")]
         public string Name { get; set; }
 
-        [SolrField("subtitle")]
+        [SolrField("sub_title_t_en")]
         public string Subtitle { get; set; }
 
         /// <summary>
@@ -44,5 +44,9 @@ namespace SearchService.SolrConnector.Models
 
         [SolrField("__workflow_state")]
         public string WorkflowState { get; set; }
+
+        [SolrField("searchpublicationcode_s")]
+        public string SearchPublicationCode { get; set; }
+
     }
 }
