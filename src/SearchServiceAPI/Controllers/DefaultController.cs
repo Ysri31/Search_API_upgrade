@@ -33,10 +33,12 @@ namespace IT.INS.SearchServiceAPI.Controllers
         {
             try
             {
+                var solrPingResult = await _solrContentSearch.PingAsync();
                 bool solrConnectivityResult = await TestSolrConnectivity();
                 var healthy = solrConnectivityResult ? "Alive." : "Mostly Dead.";
                 var dnsCheck = await CheckUris();
                 var healthMessage = $"{healthy}\n" +
+                    $"Solr Ping Result: {solrPingResult}\n" +
                     $"SolrTestUri={_solrTestUri}\n" +
                     $"SolrBaseUri={_solrBaseUri}\n" +
                     $"Solr Connectivity = {solrConnectivityResult}\n\n" +
@@ -97,8 +99,8 @@ namespace IT.INS.SearchServiceAPI.Controllers
                 // Only wait 5 seconds for Solr to respond
                 using var httpClient = new HttpClient() { Timeout = new TimeSpan(0, 0, 5) };
                 var request = new HttpRequestMessage(HttpMethod.Get, _solrTestUri);
-                var pingResponse = await httpClient.SendAsync(request);
-                if (pingResponse.StatusCode == HttpStatusCode.OK)
+                var testUriResponse = await httpClient.SendAsync(request);
+                if (testUriResponse.StatusCode == HttpStatusCode.OK)
                 {
                     var searchResults = await _solrContentSearch.QueryContent("test");
                     return searchResults != null;

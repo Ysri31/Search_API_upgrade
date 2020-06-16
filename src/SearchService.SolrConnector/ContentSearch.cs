@@ -114,6 +114,19 @@ namespace SearchService.SolrConnector
             }
         }
 
+        public async Task<string> PingAsync()
+        {
+            var response = await _solr.PingAsync();
+            if (response.Status == 0)
+            {
+                return $"OK QTime={response.QTime} ms";
+            }
+            else
+            {
+                return $"Not OK. QTime={response.QTime} ms";
+            }
+        }
+
         private IEnumerable<ContentResult> ConvertSolrResultsToContentResults(SolrQueryResults<IndexedContent> results)
         {
             var contentResults = new List<ContentResult>();
