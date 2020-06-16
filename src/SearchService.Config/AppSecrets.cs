@@ -157,6 +157,7 @@ namespace SearchService.Config
         }
         public string SolrBaseUri => GetValue(nameof(SolrBaseUri));
 
+        public string SolrTestUri => GetValue(nameof(SolrTestUri));
 
         #endregion
     }

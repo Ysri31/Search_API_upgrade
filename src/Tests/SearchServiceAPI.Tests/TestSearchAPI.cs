@@ -29,7 +29,7 @@ namespace SearchServiceAPI.Tests
             Assert.IsNotNull(response.ContentResults);
             Assert.IsTrue(response.ContentResults.Any());
             var firstResult = response.ContentResults.First();
-            Assert.AreEqual(queryContentId, firstResult.ContentId);
+            Assert.AreEqual(queryContentId, firstResult.Code);
         }
         
         [TestMethod]
@@ -46,7 +46,7 @@ namespace SearchServiceAPI.Tests
             Assert.IsNotNull(response.ContentResults);
             Assert.IsTrue(response.ContentResults.Any());
             var firstResult = response.ContentResults.First();
-            Assert.IsTrue(firstResult.Title.Contains(queryContentId, System.StringComparison.OrdinalIgnoreCase));
+            Assert.IsTrue(firstResult.Name.Contains(queryContentId, System.StringComparison.OrdinalIgnoreCase));
         }
 
         private SearchController GetSearchController()

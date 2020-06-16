@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -13,7 +14,7 @@ namespace IT.INS.SearchServiceAPI.Controllers
     [ApiController]
     public class SearchController : ControllerBase
     {
-        ContentSearch _solrContentSearch;
+        readonly ContentSearch _solrContentSearch;
 
         public SearchController(ContentSearch solrContentSearch)
         {
@@ -23,13 +24,18 @@ namespace IT.INS.SearchServiceAPI.Controllers
         [HttpPost]
         public async Task<ContentQueryResponse> Search([FromBody] ContentQuery contentQuery)
         {
-            var response = await SearchSolr(contentQuery.SearchQuery);
-            //var response = IsContentIdQuery(contentQuery)
-            //                ? await SearchSolrByContentId(contentQuery.SearchQuery)
-            //                : await SearchSolrByTitle(contentQuery.SearchQuery);
+            //var response = await SearchSolr(contentQuery.SearchQuery);
+            var response = IsContentIdQuery(contentQuery)
+                            ? await SearchSolrByContentId(contentQuery.SearchQuery)
+                            : await SearchSolrByTitle(contentQuery.SearchQuery);
             return response;
         }
 
+        /// <summary>
+        /// Search both the Content ID and Title
+        /// </summary>
+        /// <param name="searchQuery"></param>
+        /// <returns></returns>
         private async Task<ContentQueryResponse> SearchSolr(string searchQuery)
         {
             var searchResults = await _solrContentSearch.QueryContent(searchQuery);
@@ -37,6 +43,11 @@ namespace IT.INS.SearchServiceAPI.Controllers
             return response;
         }
         
+        /// <summary>
+        /// Search for an exact match on ContentID
+        /// </summary>
+        /// <param name="searchContentId"></param>
+        /// <returns></returns>
         private async Task<ContentQueryResponse> SearchSolrByContentId(string searchContentId)
         {
             var searchResults = await _solrContentSearch.QueryContentById(searchContentId);
@@ -44,6 +55,11 @@ namespace IT.INS.SearchServiceAPI.Controllers
             return response;
         }
 
+        /// <summary>
+        /// Search the Title
+        /// </summary>
+        /// <param name="title"></param>
+        /// <returns></returns>
         private async Task<ContentQueryResponse> SearchSolrByTitle(string title)
         {
             var searchResults = await _solrContentSearch.QueryContentByTitle(title);
@@ -51,53 +67,23 @@ namespace IT.INS.SearchServiceAPI.Controllers
             return response;
         }
 
+        /// <summary>
+        /// Checks if the <paramref name="contentQuery"/>.SearchQuery matches the 
+        /// format of a ContentId.
+        /// Ex. AB123456
+        /// </summary>
+        /// <param name="contentQuery"></param>
+        /// <returns></returns>
         private bool IsContentIdQuery(ContentQuery contentQuery)
         {
-            if (Guid.TryParse(contentQuery.SearchQuery, out _))
+            //If the formate of ContentIDs will change, this Regular Expression will need to be revised.
+            const string contentIDRegex = @"^[A-Za-z]{2}[0-9]{6,}";
+            if (Regex.IsMatch(contentQuery.SearchQuery, contentIDRegex))
             {
                 return true;
             }
             return false;
         }
 
-        private ContentQueryResponse GetTestSearchByContentId(ContentQuery contentQuery)
-        {
-            var searchContentId = ParseSearchContentId(contentQuery);
-
-            var contentResults = new List<SearchService.Common.ContentResult>();
-            contentResults.Add(new SearchService.Common.ContentResult()
-            {
-                ContentId = searchContentId.ToString(),
-                Author = "Test Author",
-                Title = $"Test Title {contentQuery.SearchQuery}"
-            });
-            var response = new ContentQueryResponse(contentResults);
-            return response;
-
-        }
-
-        static int ParseSearchContentId(ContentQuery contentQuery)
-        {
-            if (int.TryParse(contentQuery.SearchQuery, out int searchContentId))
-            {
-                return searchContentId;
-            }
-            else
-            {
-                return -1;
-            }
-        }
-
-        private static ContentQueryResponse GetTestSearchByString(ContentQuery contentQuery)
-        {
-            var contentResults = new List<SearchService.Common.ContentResult>();
-            contentResults.Add(new SearchService.Common.ContentResult()
-            {
-                Author = "Test Author",
-                Title = $"Test Title {contentQuery.SearchQuery}"
-            });
-            var response = new ContentQueryResponse(contentResults);
-            return response;
-        }
     }
 }
