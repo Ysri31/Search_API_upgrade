@@ -1,10 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net;
+using System.Net.Http;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using SearchService.Config;
+using SearchService.SolrConnector;
 using Serilog;
 
 namespace IT.INS.SearchServiceAPI.Controllers
@@ -13,30 +16,57 @@ namespace IT.INS.SearchServiceAPI.Controllers
     {
         private readonly string _solrBaseUri;
 
-        public DefaultController(AppSecrets appSecrets)
+        private readonly ContentSearch _solrContentSearch;
+
+        public DefaultController(AppSecrets appSecrets, ContentSearch solrContentSearch)
         {
             _solrBaseUri = appSecrets.SolrBaseUri;
+            _solrContentSearch = solrContentSearch;
         }
 
         [HttpGet]
         [Route("~/")]
-        public string Get()
+        public async Task<string> Get()
         {
             try
             {
-                string healthMessage = $"Alive.\n" +
-                    $"SolrBaseUri={_solrBaseUri}";
+                bool solrConnectivityResult = await TestSolrConnectivity();
+                var healthy = solrConnectivityResult ? "Alive." : "Mostly Alive.";
+                var healthMessage = $"{healthy}\n" +
+                    $"SolrBaseUri={_solrBaseUri}.\n" +
+                    $"Solr Connectivity = {solrConnectivityResult}";
                 Log.Information(healthMessage);
                 return healthMessage;
             }
             catch (Exception ex)
             {
-                string healthMessage = $"Dead.\n" +
+                var healthMessage = $"Dead.\n" +
                     $"SolrBaseUri={_solrBaseUri}\n" +
                     $"{ex.Message} {ex.StackTrace}";
                 Log.Error(healthMessage);
                 return healthMessage;
             }
+        }
+
+        private async Task<bool> TestSolrConnectivity()
+        {
+            try
+            {
+                // Only wait 5 seconds for Solr to respond
+                using var httpClient = new HttpClient() { Timeout = new TimeSpan(0, 0, 5) };
+                var request = new HttpRequestMessage(HttpMethod.Get, _solrBaseUri);
+                var response = await httpClient.SendAsync(request);
+                return response.StatusCode == HttpStatusCode.OK;
+
+                //var searchResults = await _solrContentSearch.QueryContent("test");
+                //return searchResults != null;
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex, $"Failed to connect to Solr. {ex.Message}");
+                return false;
+            }
+
         }
     }
 }

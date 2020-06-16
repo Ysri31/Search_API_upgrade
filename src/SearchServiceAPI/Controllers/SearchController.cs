@@ -14,7 +14,7 @@ namespace IT.INS.SearchServiceAPI.Controllers
     [ApiController]
     public class SearchController : ControllerBase
     {
-        ContentSearch _solrContentSearch;
+        readonly ContentSearch _solrContentSearch;
 
         public SearchController(ContentSearch solrContentSearch)
         {
