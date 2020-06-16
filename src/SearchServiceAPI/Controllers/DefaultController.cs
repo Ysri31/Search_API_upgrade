@@ -33,17 +33,17 @@ namespace IT.INS.SearchServiceAPI.Controllers
         {
             try
             {
-                var solrPingResult = await _solrContentSearch.PingAsync();
-                Log.Information($"Solr Ping Result: {solrPingResult.Item2}");
-                var healthy = solrPingResult.Item1 ? "Alive." : "Mostly Dead.";
-                //bool solrConnectivityResult = await TestSolrConnectivity();
-                //var healthy = solrConnectivityResult ? "Alive." : "Mostly Dead.";
+                //var solrPingResult = await _solrContentSearch.PingAsync();
+                //Log.Information($"Solr Ping Result: {solrPingResult.Item2}");
+                //var healthy = solrPingResult.Item1 ? "Alive." : "Mostly Dead.";
+                bool solrConnectivityResult = await TestSolrConnectivity();
+                var healthy = solrConnectivityResult ? "Alive." : "Mostly Dead.";
 
                 var healthMessage = $"{healthy}\n" +
-                    $"Solr Ping Result: {solrPingResult}\n" +
+                    //$"Solr Ping Result: {solrPingResult}\n" +
                     $"SolrTestUri={_solrTestUri}\n" +
-                    $"SolrBaseUri={_solrBaseUri}\n";
-                    //$"Solr Connectivity = {solrConnectivityResult}" ;
+                    $"SolrBaseUri={_solrBaseUri}\n" +
+                    $"Solr Connectivity = {solrConnectivityResult}" ;
                 Log.Information(healthMessage);
                 
                 var dnsCheck = await CheckUris();
