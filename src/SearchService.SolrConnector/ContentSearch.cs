@@ -36,9 +36,16 @@ namespace SearchService.SolrConnector
         /// <returns></returns>
         public async Task<IEnumerable<ContentResult>> QueryContent(string searchQuery)
         {
+            // Must search for something
+            if (string.IsNullOrWhiteSpace(searchQuery))
+            {
+                return new List<ContentResult>();
+            }
+
             try
             {
-                var q = new SolrQuery($"article_number_t:{searchQuery} OR _name:*{searchQuery}*");
+                var trimmedQuery = searchQuery.Trim();
+                var q = new SolrQuery($"article_number_t:{trimmedQuery} OR _name:*{trimmedQuery}*");
                 var results = await _solr.QueryAsync(q, StandardQueryOptions);
                 var contentResults = ConvertSolrResultsToContentResults(results);
                 return contentResults;
@@ -57,9 +64,16 @@ namespace SearchService.SolrConnector
         /// <returns></returns>
         public async Task<IEnumerable<ContentResult>> QueryContentById(string id)
         {
+            // Must search for something
+            if (string.IsNullOrWhiteSpace(id))
+            {
+                return new List<ContentResult>();
+            }
+
             try
             {
-                var q = new SolrQueryByField("article_number_t", id);
+                var trimmedQuery = id.Trim();
+                var q = new SolrQueryByField("article_number_t", trimmedQuery);
                 var results = await _solr.QueryAsync(q, StandardQueryOptions);
                 var contentResults = ConvertSolrResultsToContentResults(results);
                 return contentResults;
@@ -78,10 +92,26 @@ namespace SearchService.SolrConnector
         /// <returns></returns>
         public async Task<IEnumerable<ContentResult>> QueryContentByTitle(string title)
         {
-            var q = new SolrQuery($"_name:*{title}*");
-            var results = await _solr.QueryAsync(q, StandardQueryOptions);
-            var contentResults = ConvertSolrResultsToContentResults(results);
-            return contentResults;
+            // Must search for something
+            if (string.IsNullOrWhiteSpace(title))
+            {
+                return new List<ContentResult>();
+            }
+
+            try
+            {
+                var trimmedQuery = title.Trim();
+                var q = new SolrQuery($"_name:*{trimmedQuery}*");
+                var results = await _solr.QueryAsync(q, StandardQueryOptions);
+                var contentResults = ConvertSolrResultsToContentResults(results);
+                return contentResults;
+
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex, "Error querying Solr");
+                throw;
+            }
         }
 
         private IEnumerable<ContentResult> ConvertSolrResultsToContentResults(SolrQueryResults<IndexedContent> results)

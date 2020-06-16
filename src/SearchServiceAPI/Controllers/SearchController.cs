@@ -31,6 +31,11 @@ namespace IT.INS.SearchServiceAPI.Controllers
             return response;
         }
 
+        /// <summary>
+        /// Search both the Content ID and Title
+        /// </summary>
+        /// <param name="searchQuery"></param>
+        /// <returns></returns>
         private async Task<ContentQueryResponse> SearchSolr(string searchQuery)
         {
             var searchResults = await _solrContentSearch.QueryContent(searchQuery);
@@ -38,6 +43,11 @@ namespace IT.INS.SearchServiceAPI.Controllers
             return response;
         }
         
+        /// <summary>
+        /// Search for an exact match on ContentID
+        /// </summary>
+        /// <param name="searchContentId"></param>
+        /// <returns></returns>
         private async Task<ContentQueryResponse> SearchSolrByContentId(string searchContentId)
         {
             var searchResults = await _solrContentSearch.QueryContentById(searchContentId);
@@ -45,6 +55,11 @@ namespace IT.INS.SearchServiceAPI.Controllers
             return response;
         }
 
+        /// <summary>
+        /// Search the Title
+        /// </summary>
+        /// <param name="title"></param>
+        /// <returns></returns>
         private async Task<ContentQueryResponse> SearchSolrByTitle(string title)
         {
             var searchResults = await _solrContentSearch.QueryContentByTitle(title);
@@ -61,7 +76,8 @@ namespace IT.INS.SearchServiceAPI.Controllers
         /// <returns></returns>
         private bool IsContentIdQuery(ContentQuery contentQuery)
         {
-            const string contentIDRegex = @"^[A-Za-z]{2}[0-9]{6}";
+            //If the formate of ContentIDs will change, this Regular Expression will need to be revised.
+            const string contentIDRegex = @"^[A-Za-z]{2}[0-9]{6,}";
             if (Regex.IsMatch(contentQuery.SearchQuery, contentIDRegex))
             {
                 return true;
