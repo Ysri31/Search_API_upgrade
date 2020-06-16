@@ -48,6 +48,7 @@ namespace IT.INS.SearchServiceAPI.Controllers
                 
                 var dnsCheck = await CheckUris();
                 healthMessage += "\n\n" + dnsCheck;
+                Log.Information(healthMessage);
                 return healthMessage;
             }
             catch (Exception ex)
