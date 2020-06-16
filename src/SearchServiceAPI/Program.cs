@@ -24,7 +24,7 @@ namespace SearchServiceAPI
                 .ConfigureWebHostDefaults(webBuilder =>
                 {
                     webBuilder
-                    .UseUrls("http://localhost:55010")
+                    //.UseUrls("http://localhost:55010")
                     .UseStartup<Startup>();
                 });
     }

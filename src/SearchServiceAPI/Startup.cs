@@ -70,10 +70,10 @@ namespace SearchServiceAPI
             var appSecrets = AppSecrets.Instance;
             string logGroupName = appSecrets.CloudWatchLogSettings.LogGroupName;
             string logStreamPrefix = $"{appSecrets.CloudWatchLogSettings.LogStreamPrefix}{appSecrets.EnvironmentName}";
-
+            string region = appSecrets.CloudWatchLogSettings.Region;
             Log.Logger = new LoggerConfiguration()
                 .ReadFrom.Configuration(Configuration)
-                .AddInformaAWSSerilog(logGroupName, logStreamPrefix)
+                .AddInformaAWSSerilog(logGroupName, logStreamPrefix, region)
                 .WriteTo.Console()
                 .CreateLogger().ForContext<Program>();
         }
