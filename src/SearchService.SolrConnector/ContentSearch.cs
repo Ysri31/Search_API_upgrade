@@ -114,23 +114,23 @@ namespace SearchService.SolrConnector
             }
         }
 
-        public async Task<string> PingAsync()
+        public async Task<Tuple<bool, string>> PingAsync()
         {
             try
             {
                 var response = await _solr.PingAsync();
                 if (response.Status == 0)
                 {
-                    return $"OK QTime={response.QTime} ms";
+                    return new Tuple<bool, string>(true, $"OK QTime={response.QTime} ms");
                 }
                 else
                 {
-                    return $"Not OK. QTime={response.QTime} ms";
+                    return new Tuple<bool, string>(false, $"Not OK QTime={response.QTime} ms");
                 }
             }
             catch (Exception ex)
             {
-                return $"Really Not OK. {ex.Message}";
+                return new Tuple<bool, string>(false, $"Really Not OK. {ex.Message}");
             }
         }
 

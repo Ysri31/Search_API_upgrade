@@ -34,16 +34,20 @@ namespace IT.INS.SearchServiceAPI.Controllers
             try
             {
                 var solrPingResult = await _solrContentSearch.PingAsync();
-                bool solrConnectivityResult = await TestSolrConnectivity();
-                var healthy = solrConnectivityResult ? "Alive." : "Mostly Dead.";
-                var dnsCheck = await CheckUris();
+                Log.Information($"Solr Ping Result: {solrPingResult.Item2}");
+                var healthy = solrPingResult.Item1 ? "Alive." : "Mostly Dead.";
+                //bool solrConnectivityResult = await TestSolrConnectivity();
+                //var healthy = solrConnectivityResult ? "Alive." : "Mostly Dead.";
+
                 var healthMessage = $"{healthy}\n" +
                     $"Solr Ping Result: {solrPingResult}\n" +
                     $"SolrTestUri={_solrTestUri}\n" +
-                    $"SolrBaseUri={_solrBaseUri}\n" +
-                    $"Solr Connectivity = {solrConnectivityResult}\n\n" +
-                    dnsCheck;
+                    $"SolrBaseUri={_solrBaseUri}\n";
+                    //$"Solr Connectivity = {solrConnectivityResult}" ;
                 Log.Information(healthMessage);
+                
+                var dnsCheck = await CheckUris();
+                healthMessage += "\n\n" + dnsCheck;
                 return healthMessage;
             }
             catch (Exception ex)
@@ -81,7 +85,7 @@ namespace IT.INS.SearchServiceAPI.Controllers
         {
             try
             {
-            using var httpClient = new HttpClient() { Timeout = new TimeSpan(0, 0, 3) };
+            using var httpClient = new HttpClient() { Timeout = new TimeSpan(0, 0, 2) };
             var request = new HttpRequestMessage(HttpMethod.Get, uri);
             var response = await httpClient.SendAsync(request);
             return response.StatusCode;
@@ -97,7 +101,7 @@ namespace IT.INS.SearchServiceAPI.Controllers
             try
             {
                 // Only wait 5 seconds for Solr to respond
-                using var httpClient = new HttpClient() { Timeout = new TimeSpan(0, 0, 3) };
+                using var httpClient = new HttpClient() { Timeout = new TimeSpan(0, 0, 2) };
                 var request = new HttpRequestMessage(HttpMethod.Get, _solrTestUri);
                 var testUriResponse = await httpClient.SendAsync(request);
                 if (testUriResponse.StatusCode == HttpStatusCode.OK)
