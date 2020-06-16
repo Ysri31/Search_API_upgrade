@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
+using System.Text;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -33,11 +34,13 @@ namespace IT.INS.SearchServiceAPI.Controllers
             try
             {
                 bool solrConnectivityResult = await TestSolrConnectivity();
-                var healthy = solrConnectivityResult ? "Alive." : "Mostly Alive.";
+                var healthy = solrConnectivityResult ? "Alive." : "Mostly Dead.";
+                var dnsCheck = await CheckUris();
                 var healthMessage = $"{healthy}\n" +
                     $"SolrTestUri={_solrTestUri}\n" +
                     $"SolrBaseUri={_solrBaseUri}\n" +
-                    $"Solr Connectivity = {solrConnectivityResult}";
+                    $"Solr Connectivity = {solrConnectivityResult}\n\n" +
+                    dnsCheck;
                 Log.Information(healthMessage);
                 return healthMessage;
             }
@@ -49,6 +52,41 @@ namespace IT.INS.SearchServiceAPI.Controllers
                     $"{ex.Message} {ex.StackTrace}";
                 Log.Error(healthMessage);
                 return healthMessage;
+            }
+        }
+
+        private async Task<string> CheckUris()
+        {
+            var uris = new List<string>()
+            {
+                "http://internal-insdevschwda1-lb-368717646.us-east-1.elb.amazonaws.com/",
+                "https://internal-insdevschwda1-lb-368717646.us-east-1.elb.amazonaws.com/",
+                "http://10.135.24.25/",
+                "https://10.135.24.25/",
+                "http://dev93-solr.informabi.com:8983/solr",
+                "https://dev93-solr.informabi.com:8983/solr"
+            };
+            var results = new StringBuilder();
+            foreach (var uri in uris)
+            {
+                var statusCode = await GetHttpStatusCode(uri);
+                results.Append($"{uri}: {statusCode}\n"); 
+            }
+            return results.ToString();
+        }
+
+        private async Task<HttpStatusCode> GetHttpStatusCode(string uri)
+        {
+            try
+            {
+            using var httpClient = new HttpClient() { Timeout = new TimeSpan(0, 0, 5) };
+            var request = new HttpRequestMessage(HttpMethod.Get, uri);
+            var response = await httpClient.SendAsync(request);
+            return response.StatusCode;
+            }
+            catch
+            {
+                return HttpStatusCode.NotFound;
             }
         }
 
