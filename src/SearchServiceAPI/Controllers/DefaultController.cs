@@ -81,7 +81,7 @@ namespace IT.INS.SearchServiceAPI.Controllers
         {
             try
             {
-            using var httpClient = new HttpClient() { Timeout = new TimeSpan(0, 0, 5) };
+            using var httpClient = new HttpClient() { Timeout = new TimeSpan(0, 0, 3) };
             var request = new HttpRequestMessage(HttpMethod.Get, uri);
             var response = await httpClient.SendAsync(request);
             return response.StatusCode;
@@ -97,7 +97,7 @@ namespace IT.INS.SearchServiceAPI.Controllers
             try
             {
                 // Only wait 5 seconds for Solr to respond
-                using var httpClient = new HttpClient() { Timeout = new TimeSpan(0, 0, 5) };
+                using var httpClient = new HttpClient() { Timeout = new TimeSpan(0, 0, 3) };
                 var request = new HttpRequestMessage(HttpMethod.Get, _solrTestUri);
                 var testUriResponse = await httpClient.SendAsync(request);
                 if (testUriResponse.StatusCode == HttpStatusCode.OK)
