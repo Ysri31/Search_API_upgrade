@@ -1,29 +1,37 @@
-# README #
+# Search Service API #
 
-This README would normally document whatever steps are necessary to get your application up and running.
+This API implements [content-api.yml](https://bitbucket.org/itmebusiness/it-ins-productmanager/src/master/content-api.yml).
 
-### What is this repository for? ###
+## Usage ##
 
-* Quick summary
-* Version
-* [Learn Markdown](https://bitbucket.org/tutorials/markdowndemo)
+### Request ###
 
-### How do I get set up? ###
+Send an HTTP POST to `/search` with a `searchQuerey` in the body. The searchQuery cna
 
-* Summary of set up
-* Configuration
-* Dependencies
-* Database configuration
-* How to run tests
-* Deployment instructions
+For example:
 
-### Contribution guidelines ###
+```
+{
+	"searchQuery": "OM984813"
+}
+```
 
-* Writing tests
-* Code review
-* Other guidelines
+### Response ###
 
-### Who do I talk to? ###
+The response will be an array of `contentResults` similar to the following.
+```
+{
+    "contentResults": [
+        {
+            "guid": "019d9ba2974e42299c2cf01010ae1e63",
+            "code": "OM984813",
+            "name": "Media and Technical Digest March 2020",
+            "status": "00000000000000000000000000000000"
+        }
+    ]
+}
+```
 
-* Repo owner or admin
-* Other community or team contact
+## Primary Developer ##
+
+V1 of this API was created by Thomas Betts <thomas.betts@informa.com>
