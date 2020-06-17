@@ -70,6 +70,8 @@ namespace IT.INS.SearchServiceAPI.Controllers
                 "https://internal-insdevschwda1-lb-368717646.us-east-1.elb.amazonaws.com/",
                 "http://10.135.24.25/",
                 "https://10.135.24.25/",
+                //"http://dev93-solr.informabi.com:8983/solr",
+                //"https://dev93-solr.informabi.com:8983/solr",
                 "http://dev93-solr.informabi.com:8983/solr",
                 "https://dev93-solr.informabi.com:8983/solr"
             };
