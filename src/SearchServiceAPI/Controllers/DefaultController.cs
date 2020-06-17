@@ -39,16 +39,19 @@ namespace IT.INS.SearchServiceAPI.Controllers
                 bool solrConnectivityResult = await TestSolrConnectivity();
                 var healthy = solrConnectivityResult ? "Alive." : "Mostly Dead.";
 
+                var environment = AppSecrets.GetEnvironmentName();
+
                 var healthMessage = $"{healthy}\n" +
+                    $"Environment={environment}\n" +
                     //$"Solr Ping Result: {solrPingResult}\n" +
                     $"SolrTestUri={_solrTestUri}\n" +
                     $"SolrBaseUri={_solrBaseUri}\n" +
                     $"Solr Connectivity = {solrConnectivityResult}" ;
                 Log.Information(healthMessage);
                 
-                var dnsCheck = await CheckUris();
-                healthMessage += "\n\n" + dnsCheck;
-                Log.Information(healthMessage);
+                //var dnsCheck = await CheckUris();
+                //healthMessage += "\n\n" + dnsCheck;
+                //Log.Information(healthMessage);
                 return healthMessage;
             }
             catch (Exception ex)
@@ -62,27 +65,27 @@ namespace IT.INS.SearchServiceAPI.Controllers
             }
         }
 
-        private async Task<string> CheckUris()
-        {
-            var uris = new List<string>()
-            {
-                "http://internal-insdevschwda1-lb-368717646.us-east-1.elb.amazonaws.com/",
-                "https://internal-insdevschwda1-lb-368717646.us-east-1.elb.amazonaws.com/",
-                "http://10.135.24.25/",
-                "https://10.135.24.25/",
-                //"http://dev93-solr.informabi.com:8983/solr",
-                //"https://dev93-solr.informabi.com:8983/solr",
-                "http://dev93-solr.informabi.com:8983/solr",
-                "https://dev93-solr.informabi.com:8983/solr"
-            };
-            var results = new StringBuilder();
-            foreach (var uri in uris)
-            {
-                var statusCode = await GetHttpStatusCode(uri);
-                results.Append($"{uri}: {statusCode}\n"); 
-            }
-            return results.ToString();
-        }
+        //private async Task<string> CheckUris()
+        //{
+        //    var uris = new List<string>()
+        //    {
+        //        "http://internal-insdevschwda1-lb-368717646.us-east-1.elb.amazonaws.com/",
+        //        "https://internal-insdevschwda1-lb-368717646.us-east-1.elb.amazonaws.com/",
+        //        "http://10.135.24.25/",
+        //        "https://10.135.24.25/",
+        //        //"http://dev93-solr.informabi.com:8983/solr",
+        //        //"https://dev93-solr.informabi.com:8983/solr",
+        //        "http://dev93-solr.informabi.com:8983/solr",
+        //        "https://dev93-solr.informabi.com:8983/solr"
+        //    };
+        //    var results = new StringBuilder();
+        //    foreach (var uri in uris)
+        //    {
+        //        var statusCode = await GetHttpStatusCode(uri);
+        //        results.Append($"{uri}: {statusCode}\n"); 
+        //    }
+        //    return results.ToString();
+        //}
 
         private async Task<HttpStatusCode> GetHttpStatusCode(string uri)
         {

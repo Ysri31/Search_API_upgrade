@@ -21,6 +21,11 @@ namespace SearchService.Config
         /// <summary>
         /// development
         /// </summary>
+        public const string Local = "local";
+
+        /// <summary>
+        /// development
+        /// </summary>
         public const string Development = "development";
 
         /// <summary>
@@ -81,7 +86,11 @@ namespace SearchService.Config
         public static string GetStandardEnvironmentName(string environmentName)
         {
             var lowerName = environmentName.ToLower();
-            if (lowerName.StartsWith("dev"))
+            if (lowerName.StartsWith("local"))
+            {
+                return Local;
+            }
+            else if (lowerName.StartsWith("dev"))
             {
                 return Development;
             }
