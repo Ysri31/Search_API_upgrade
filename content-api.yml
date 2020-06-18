@@ -1,0 +1,194 @@
+openapi: '3.0.0'
+info: 
+  contact:
+    email: leander.vanderbijl@informa.com
+    name: Leander Vanderbijl
+  description: Api description for content queries to the insights authoring (cms) platform
+  title: Insights CMS Content API
+  version: 0.0.1
+servers:
+  - url: https://api.insights.com/{basePath}/
+    variables:
+      basePath:
+        default: v1
+    description: Prod Content api
+components:
+  responses:
+    Error:
+      description: Unspecific error
+      content:
+        'application/json':
+          schema:
+            $ref: '#/components/schemas/Error'
+    Unauthorised: 
+      description: Unauthorised
+    Forbidden:
+      description: Forbidden
+    NotFound:
+      description: Not Found
+    UnsupportedMediaType:
+      description: Unsupported Media Type 
+    TooManyRequests: 
+      description: Too many requests
+  parameters:
+    taxonomyIdParam:
+      name: taxonomyId
+      in: path
+      required: true
+      schema:
+        type: integer
+  securitySchemes:
+    cmscontent_auth:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: "0.1"
+          scopes:
+            read:cmscontent_auth: read
+  schemas:
+    Taxonomy:
+      title: a taxonomy description
+      type: object
+      properties:
+        taxonomyId:
+          type: string
+        taxonomyLabel:
+          type: string
+    TaxonomyList:
+      title: a list of taxonomy values for a taxonomy
+      type: object
+      properties:
+        taxonomy:
+          $ref: '#/components/schemas/Taxonomy'
+        taxonomyValues:
+          type: array
+          maxItems: 1000
+          items:
+            type: string
+    TaxonomyQueryList:
+      title: object to represent a facet query
+      type: object
+      properties:
+        taxonomyLabel:
+          type: string
+        selectedValues:
+          type: array
+          maxItems: 1000
+          items:
+            type: string
+    Error:
+      title: Application Error
+      type: object
+      additionalProperties: false
+      properties:
+        errorCode:
+          type: integer
+        errorMessage:
+          type: string
+        stackTrace:
+          type: string
+    ContentQuery:
+      title: object to represent a content query
+      type: object
+      properties:
+        searchQuery:
+          description: Search query can contain search strings or content id
+          type: string
+        filters:
+          type: array
+          maxItems: 1000
+          items:
+            $ref: "#/components/schemas/TaxonomyQueryList"
+    ContentQueryResponse:
+      title: The list of queried content as a response
+      type: object
+      properties:
+        contentResults:
+          type: array
+          maxItems: 1000
+          items:
+            $ref: '#/components/schemas/ContentResult'
+      allOf:
+        - $ref: "common-api-objects.yml#/components/schemas/AbstractResponse"
+    ContentResult:
+      title: Content '#/components/schemas/ContentResult'
+      type: object
+      properties:
+        title:
+          type: string
+        author:
+          type: string
+        contentType:
+          type: string
+        contentId:
+          type: string
+    TaxonomyResponse:
+      title: response for a list of Taxonomy descriptions
+      properties:
+        taxonomies:
+          type: array
+          maxItems: 1000
+          items:
+            $ref: '#/components/schemas/Taxonomy'
+      allOf:
+        - $ref: 'common-api-objects.yml#/components/schemas/AbstractResponse'
+    TaxonomyValuesResponse:
+      title: response for getting list of taxonomy values
+      properties:
+        taxonomyValues:
+          $ref: '#/components/schemas/TaxonomyList'
+      allOf:
+        - $ref: 'common-api-objects.yml#/components/schemas/AbstractResponse'
+security:
+  - cmscontent_auth:
+    - read:cmscontent_auth
+paths: 
+  /search:
+    description: Query content
+    post:
+      security:
+        - cmscontent_auth: [read:cmscontent_auth]
+      requestBody:
+        content:
+          'application/json':
+            schema:
+              $ref: "#/components/schemas/ContentQuery"
+      responses:
+        '200':
+          description: Response object for ContentQuery
+          content:
+            'application/json':
+              schema:
+                $ref: "#/components/schemas/ContentQueryResponse"
+        'default':
+          $ref: '#/components/responses/Error'
+  /taxonomy:
+    get:
+      description: return a list of taxonomy labels
+      security:
+        - cmscontent_auth: [read:cmscontent_auth]
+      responses:
+        '200':
+          description: Response for getting a list of taxonomies
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/TaxonomyResponse' 
+        'default':
+          $ref: '#/components/responses/Error'               
+  /taxonomy/{taxonomyId}:
+    get:
+      description: returns a set of available filter options for the filter type
+      security:
+        - cmscontent_auth: [read:cmscontent_auth]
+      parameters:
+        - $ref: '#/components/parameters/taxonomyIdParam'
+      responses:
+        '200':
+          description: Response for getting list of filter options
+          content:
+            'application/json':
+              schema:
+                $ref: "#/components/schemas/TaxonomyValuesResponse"
+        'default':
+          $ref: '#/components/responses/Error'

@@ -141,16 +141,16 @@ namespace SearchService.SolrConnector
             {
                 contentResults.Add(new ContentResult()
                 {
-                    //Author = result.Creator,
-                    //ContentId = result.ArticleNumber,
-                    //ContentType = result.TemplateName,
+                    Author = result.Creator,
+                    ContentId = result.ArticleNumber,
+                    ContentType = result.TemplateName,
                     //Subtitle = result.Subtitle,
-                    //Title = result.Name,
+                    Title = result.Name,
 
-                    Name = result.Name,
-                    GUID = result.Group,
-                    Code = result.ArticleNumber,
-                    Status = result.WorkflowState
+                    //Name = result.Name,
+                    //GUID = result.Group,
+                    //Code = result.ArticleNumber,
+                    //Status = result.WorkflowState
                 });
             }
             return contentResults;

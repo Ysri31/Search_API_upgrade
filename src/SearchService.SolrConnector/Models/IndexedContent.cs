@@ -26,15 +26,15 @@ namespace SearchService.SolrConnector.Models
         //[SolrField("sub_title_t_en")]
         //public string Subtitle { get; set; }
 
-        ///// <summary>
-        ///// Creator = Author?
-        ///// </summary>
-        //[SolrField("_creator")]
-        //public string Creator { get; set; }
+        /// <summary>
+        /// Creator = Author
+        /// </summary>
+        [SolrField("_creator")]
+        public string Creator { get; set; }
 
 
-        //[SolrField("_templatename")]
-        //public string TemplateName { get; set; }
+        [SolrField("_templatename")]
+        public string TemplateName { get; set; }
 
         //[SolrField("_fullpath")]
         //public string FullPath { get; set; }

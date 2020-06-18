@@ -29,24 +29,24 @@ namespace SearchServiceAPI.Tests
             Assert.IsNotNull(response.ContentResults);
             Assert.IsTrue(response.ContentResults.Any());
             var firstResult = response.ContentResults.First();
-            Assert.AreEqual(queryContentId, firstResult.Code);
+            Assert.AreEqual(queryContentId, firstResult.ContentId);
         }
         
         [TestMethod]
         public void SearchByTitleReturnsCorrectResult()
         {
-            var queryContentId = "battery";
+            var searchQuery = "battery";
             var searchController = GetSearchController();
 
             var contentQuery = new ContentQuery()
             {
-                SearchQuery = queryContentId
+                SearchQuery = searchQuery
             };
             var response = searchController.Search(contentQuery).Result;
             Assert.IsNotNull(response.ContentResults);
             Assert.IsTrue(response.ContentResults.Any());
             var firstResult = response.ContentResults.First();
-            Assert.IsTrue(firstResult.Name.Contains(queryContentId, System.StringComparison.OrdinalIgnoreCase));
+            Assert.IsTrue(firstResult.Title.Contains(searchQuery, System.StringComparison.OrdinalIgnoreCase));
         }
 
         private SearchController GetSearchController()
