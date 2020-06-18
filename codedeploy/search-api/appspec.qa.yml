@@ -1,11 +1,11 @@
 version: 0.0
 os: linux
 files:
-  - source: Config/12-ins-search-api.conf
+  - source: Config/qa/12-ins-search-api.conf
     destination: /etc/nginx/conf.d/
   - source: source
     destination: /opt/ins-search-api
-  - source: Config/ins-search-api.service
+  - source: Config/qa/ins-search-api.service
     destination: /etc/systemd/system/
 hooks:
   ApplicationStop:
