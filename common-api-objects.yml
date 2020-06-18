@@ -1,0 +1,68 @@
+openapi: '3.0.0'
+info: 
+  contact:
+    email: leander.vanderbijl@informa.com
+    name: Leander Vanderbijl
+  description: Common re-useable objects for apis
+  title: Common api objects
+  version: 0.0.1
+servers:
+  - url: https://api.insights.com/{basePath}/application/{applicationId}
+    variables:
+      basePath:
+        default: v1
+      applicationId:
+        default: none
+        description: The identifier for the end user application for which to query entitlements
+    description: Prod Content api
+components:
+  responses:
+    Error:
+      description: Unspecific error
+      content:
+        'application/json':
+          schema:
+            $ref: '#/components/schemas/Error'
+    Unauthorised: 
+      description: Unauthorised
+    Forbidden:
+      description: Forbidden
+    NotFound:
+      description: Not Found
+    UnsupportedMediaType:
+      description: Unsupported Media Type 
+    TooManyRequests: 
+      description: Too many requests
+  schemas:
+    AbstractResponse:
+      title: Base Response object
+      description: The base response object
+      type: object
+      additionalProperties: false
+      discriminator:
+        propertyName: responseType
+      required:
+        - responseType
+      properties:
+        succesful:
+          type: boolean
+        errorCode:
+          type: string
+        errorMessage:
+          type: string
+        responseType:
+          type: string
+    Error:
+      title: Application Error
+      type: object
+      additionalProperties: false
+      properties:
+        errorCode:
+          type: integer
+        errorMessage:
+          type: string
+        stackTrace:
+          type: string
+paths:
+  /:
+    description: do nothing
