@@ -23,10 +23,11 @@ Contact: leander.vanderbijl@informa.com
     <TargetFramework>netstandard2.0</TargetFramework>
     <FileAlignment>512</FileAlignment>
     <DocumentationFile>bin\$(Configuration)\$(TargetFramework)\Informa.Insights.SearchApi.Client.xml</DocumentationFile>
-    <RepositoryUrl>https://github.com/GIT_USER_ID/GIT_REPO_ID.git</RepositoryUrl>
+    <RepositoryUrl>https://bitbucket.org/itmebusiness/it-ins-searchservice/src/master/</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
-    <PackageProjectUrl>https://github.com/GIT_USER_ID/GIT_REPO_ID</PackageProjectUrl>
+    <PackageProjectUrl>https://bitbucket.org/itmebusiness/it-ins-searchservice/src/master/</PackageProjectUrl>
     <PackageReleaseNotes>Minor update</PackageReleaseNotes>
+    <Version>0.0.2</Version>
   </PropertyGroup>
 
   <ItemGroup>
