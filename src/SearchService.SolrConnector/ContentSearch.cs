@@ -1,10 +1,11 @@
-﻿using SearchService.Common;
+﻿using SearchService.Common.Model;
 using SearchService.SolrConnector.Models;
 using Serilog;
 using SolrNet;
 using SolrNet.Commands.Parameters;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -12,12 +13,8 @@ namespace SearchService.SolrConnector
 {
     public class ContentSearch
     {
-        private readonly ISolrOperations<IndexedContent> _solr;
 
-        public ContentSearch(ISolrOperations<IndexedContent> solr)
-        {
-            _solr = solr;
-        }
+        private readonly ISolrOperations<IndexedContent> _solr;
 
         /// <summary>
         /// Standard Query Options.
@@ -28,91 +25,13 @@ namespace SearchService.SolrConnector
             Rows = 1000
         };
 
-        /// <summary>
-        /// Performs a query where the content ID matches <paramref name="id"/>
-        /// OR the content Title contains <paramref name="title"/>.
-        /// </summary>
-        /// <param name="searchQuery"></param>
-        /// <returns></returns>
-        public async Task<IEnumerable<ContentResult>> QueryContent(string searchQuery)
+        public ContentSearch(ISolrOperations<IndexedContent> solr)
         {
-            // Must search for something
-            if (string.IsNullOrWhiteSpace(searchQuery))
-            {
-                return new List<ContentResult>();
-            }
-
-            try
-            {
-                var trimmedQuery = searchQuery.Trim();
-                var q = new SolrQuery($"article_number_t:{trimmedQuery} OR _name:*{trimmedQuery}*");
-                var results = await _solr.QueryAsync(q, StandardQueryOptions);
-                var contentResults = ConvertSolrResultsToContentResults(results);
-                return contentResults;
-            }
-            catch (Exception ex)
-            {
-                Log.Error(ex, "Error querying Solr");
-                throw;
-            }
+            _solr = solr;
         }
 
-        /// <summary>
-        /// Performs a query where the content ID matches <paramref name="id"/>.
-        /// </summary>
-        /// <param name="id"></param>
-        /// <returns></returns>
-        public async Task<IEnumerable<ContentResult>> QueryContentById(string id)
-        {
-            // Must search for something
-            if (string.IsNullOrWhiteSpace(id))
-            {
-                return new List<ContentResult>();
-            }
 
-            try
-            {
-                var trimmedQuery = id.Trim();
-                var q = new SolrQueryByField("article_number_t", trimmedQuery);
-                var results = await _solr.QueryAsync(q, StandardQueryOptions);
-                var contentResults = ConvertSolrResultsToContentResults(results);
-                return contentResults;
-            }
-            catch (Exception ex)
-            {
-                Log.Error(ex, "Error querying Solr");
-                throw;
-            }
-        }
-
-        /// <summary>
-        /// Performs a search where the content Title contains <paramref name="title"/>.
-        /// </summary>
-        /// <param name="title"></param>
-        /// <returns></returns>
-        public async Task<IEnumerable<ContentResult>> QueryContentByTitle(string title)
-        {
-            // Must search for something
-            if (string.IsNullOrWhiteSpace(title))
-            {
-                return new List<ContentResult>();
-            }
-
-            try
-            {
-                var trimmedQuery = title.Trim();
-                var q = new SolrQuery($"_name:*{trimmedQuery}*");
-                var results = await _solr.QueryAsync(q, StandardQueryOptions);
-                var contentResults = ConvertSolrResultsToContentResults(results);
-                return contentResults;
-
-            }
-            catch (Exception ex)
-            {
-                Log.Error(ex, "Error querying Solr");
-                throw;
-            }
-        }
+        #region Ping
 
         public async Task<Tuple<bool, string>> PingAsync()
         {
@@ -134,27 +53,149 @@ namespace SearchService.SolrConnector
             }
         }
 
-        private IEnumerable<ContentResult> ConvertSolrResultsToContentResults(SolrQueryResults<IndexedContent> results)
-        {
-            var contentResults = new List<ContentResult>();
-            foreach (var result in results)
-            {
-                contentResults.Add(new ContentResult()
-                {
-                    Author = result.Creator,
-                    ContentId = result.ArticleNumber,
-                    ContentType = result.TemplateName,
-                    //Subtitle = result.Subtitle,
-                    Title = result.Name,
+        #endregion
 
-                    //Name = result.Name,
-                    //GUID = result.Group,
-                    //Code = result.ArticleNumber,
-                    //Status = result.WorkflowState
-                });
+        #region Content Query
+
+        /// <summary>
+        /// Performs a query where the content ID matches <paramref name="id"/>
+        /// OR the content Title contains <paramref name="title"/>.
+        /// </summary>
+        /// <param name="searchQuery"></param>
+        /// <returns></returns>
+        public async Task<List<ContentResult>> QueryContent(string searchQuery)
+        {
+            // Must search for something
+            if (string.IsNullOrWhiteSpace(searchQuery))
+            {
+                return new List<ContentResult>();
             }
-            return contentResults;
+
+            try
+            {
+                var trimmedQuery = searchQuery.Trim();
+                var q = new SolrQuery($"article_number_t:{trimmedQuery} OR _name:*{trimmedQuery}*");
+                var results = await _solr.QueryAsync(q, StandardQueryOptions);
+                var contentResults = results.ConvertToContentResults();
+                return contentResults;
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex, "Error querying Solr");
+                throw;
+            }
         }
+
+        /// <summary>
+        /// Performs a query where the content ID matches <paramref name="id"/>.
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
+        public async Task<List<ContentResult>> QueryContentById(string id)
+        {
+            // Must search for something
+            if (string.IsNullOrWhiteSpace(id))
+            {
+                return new List<ContentResult>();
+            }
+
+            try
+            {
+                var trimmedQuery = id.Trim();
+                var q = new SolrQueryByField("article_number_t", trimmedQuery);
+                var results = await _solr.QueryAsync(q, StandardQueryOptions);
+                var contentResults = results.ConvertToContentResults();
+                return contentResults;
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex, "Error querying Solr");
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// Performs a search where the content Title contains <paramref name="title"/>.
+        /// </summary>
+        /// <param name="title"></param>
+        /// <returns></returns>
+        public async Task<List<ContentResult>> QueryContentByTitle(string title)
+        {
+            // Must search for something
+            if (string.IsNullOrWhiteSpace(title))
+            {
+                return new List<ContentResult>();
+            }
+
+            try
+            {
+                var trimmedQuery = title.Trim();
+                var q = new SolrQuery($"_name:*{trimmedQuery}*");
+                var results = await _solr.QueryAsync(q, StandardQueryOptions);
+                var contentResults = results.ConvertToContentResults();
+                return contentResults;
+
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex, "Error querying Solr");
+                throw;
+            }
+        }
+
+        #endregion
+
+
+        #region Content Lookup
+
+        public async Task<List<ContentLookupResult>> LookupContentByIds(List<string> contentIds)
+        {
+            // Must search for something
+            if (contentIds == null || !contentIds.Any())
+            {
+                return new List<ContentLookupResult>();
+            }
+
+            try
+            {
+                var queryList = contentIds.Select(id => $"article_number_t:{id.Trim()}");
+                var queryString = string.Join(" OR ", queryList);
+                var q = new SolrQuery(queryString);
+                var results = await _solr.QueryAsync(q, StandardQueryOptions);
+                var contentResults = results.ConvertToContentLookupResults();
+                AddMissingContentIds(contentResults, contentIds);
+                return contentResults;
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex, "Error querying Solr");
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// Any Content ID in <paramref name="contentIds"/>
+        /// that does not already exist in <paramref name="contentResults"/>
+        /// will be added with Exists = false.
+        /// </summary>
+        /// <param name="contentResults"></param>
+        /// <param name="contentIds"></param>
+        private void AddMissingContentIds(List<ContentLookupResult> contentResults, List<string> contentIds)
+        {
+            // extract the found ContentIds
+            var foundIds = contentResults.Select(a=>a.ContentId).Distinct().ToList();
+
+            foreach (var contentId in contentIds)
+            {
+                if (!foundIds.Contains(contentId))
+                {
+                    contentResults.Add(new ContentLookupResult(contentId, null, false));
+                    foundIds.Add(contentId); // Just in case someone asked for the same id twice, note that we've added it already
+                }
+            }
+        }
+
+        #endregion
 
     }
 

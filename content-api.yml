@@ -143,6 +143,8 @@ components:
           maxItems: 1000
           items: 
             $ref: '#/components/schemas/ContentLookupResult'
+      allOf:
+        - $ref: "common-api-objects.yml#/components/schemas/AbstractResponse"
     ContentLookupResult:
       title: Content '#/components/schemas/ContentLookupResult'
       type: object

@@ -75,6 +75,15 @@ namespace Insights.Content.Api.Client.Test
             //Assert.IsInstanceOf<AbstractResponse>(JsonConvert.DeserializeObject<AbstractResponse>(new TaxonomyResponse().ToJson()));
         }
         /// <summary>
+        /// Test deserialize a ContentLookupResponse from type AbstractResponse
+        /// </summary>
+        [Fact]
+        public void ContentLookupResponseDeserializeFromAbstractResponseTest()
+        {
+            // TODO uncomment below to test deserialize a ContentLookupResponse from type AbstractResponse
+            //Assert.IsInstanceOf<AbstractResponse>(JsonConvert.DeserializeObject<AbstractResponse>(new ContentLookupResponse().ToJson()));
+        }
+        /// <summary>
         /// Test deserialize a TaxonomyValuesResponse from type AbstractResponse
         /// </summary>
         [Fact]

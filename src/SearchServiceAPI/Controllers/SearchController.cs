@@ -5,7 +5,7 @@ using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using SearchService.Common;
+using SearchService.Common.Model;
 using SearchService.SolrConnector;
 
 namespace IT.INS.SearchServiceAPI.Controllers

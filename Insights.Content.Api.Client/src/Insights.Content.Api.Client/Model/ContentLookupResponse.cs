@@ -29,13 +29,22 @@ namespace Insights.Content.Api.Client.Model
     /// ContentLookupResponse
     /// </summary>
     [DataContract]
-    public partial class ContentLookupResponse :  IEquatable<ContentLookupResponse>, IValidatableObject
+    public partial class ContentLookupResponse : AbstractResponse,  IEquatable<ContentLookupResponse>, IValidatableObject
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="ContentLookupResponse" /> class.
         /// </summary>
+        [JsonConstructorAttribute]
+        protected ContentLookupResponse() { }
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ContentLookupResponse" /> class.
+        /// </summary>
         /// <param name="contentLookupResults">array of content.</param>
-        public ContentLookupResponse(List<ContentLookupResult> contentLookupResults = default(List<ContentLookupResult>))
+        /// <param name="succesful">succesful.</param>
+        /// <param name="errorCode">errorCode.</param>
+        /// <param name="errorMessage">errorMessage.</param>
+        /// <param name="responseType">responseType (required).</param>
+        public ContentLookupResponse(List<ContentLookupResult> contentLookupResults = default(List<ContentLookupResult>), bool succesful = default(bool), string errorCode = default(string), string errorMessage = default(string), string responseType = default(string)) : base(succesful, errorCode, errorMessage, responseType)
         {
             this.ContentLookupResults = contentLookupResults;
         }
@@ -55,6 +64,7 @@ namespace Insights.Content.Api.Client.Model
         {
             var sb = new StringBuilder();
             sb.Append("class ContentLookupResponse {\n");
+            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  ContentLookupResults: ").Append(ContentLookupResults).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -64,7 +74,7 @@ namespace Insights.Content.Api.Client.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public virtual string ToJson()
+        public override string ToJson()
         {
             return JsonConvert.SerializeObject(this, Formatting.Indented);
         }
@@ -89,7 +99,7 @@ namespace Insights.Content.Api.Client.Model
             if (input == null)
                 return false;
 
-            return 
+            return base.Equals(input) && 
                 (
                     this.ContentLookupResults == input.ContentLookupResults ||
                     this.ContentLookupResults != null &&
@@ -106,7 +116,7 @@ namespace Insights.Content.Api.Client.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = 41;
+                int hashCode = base.GetHashCode();
                 if (this.ContentLookupResults != null)
                     hashCode = hashCode * 59 + this.ContentLookupResults.GetHashCode();
                 return hashCode;
@@ -120,6 +130,7 @@ namespace Insights.Content.Api.Client.Model
         /// <returns>Validation Result</returns>
         IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            foreach(var x in BaseValidate(validationContext)) yield return x;
             yield break;
         }
     }
