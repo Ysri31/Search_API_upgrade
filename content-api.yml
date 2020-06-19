@@ -4,8 +4,8 @@ info:
     email: leander.vanderbijl@informa.com
     name: Leander Vanderbijl
   description: Api description for content queries to the insights authoring (cms) platform
-  title: Insights CMS Content API
-  version: 0.0.1
+  title: Informa Insights CMS Search API
+  version: 0.0.2
 servers:
   - url: https://api.insights.com/{basePath}/
     variables:

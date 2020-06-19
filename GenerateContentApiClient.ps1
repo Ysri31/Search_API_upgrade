@@ -1,2 +1,2 @@
-Remove-Item .\Insights.Content.Api.Client\ -Recurse -Force
-openapi-generator generate -i .\content-api.yml -o .\Insights.Content.Api.Client -g csharp-netcore --package-name Insights.Content.Api.Client
+Remove-Item .\Informa.Insights.SearchApi.Client\ -Recurse -Force
+openapi-generator generate -i .\content-api.yml -o .\Informa.Insights.SearchApi.Client -g csharp-netcore --package-name Informa.Insights.SearchApi.Client

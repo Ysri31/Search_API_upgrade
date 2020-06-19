@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Informa Insights CMS Search API
+
+Api description for content queries to the insights authoring (cms) platform
+
+The version of the OpenAPI document: 0.0.2
+Contact: leander.vanderbijl@informa.com
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Informa.Insights.SearchApi.Client.Test</RootNamespace>
+    <AssemblyName>Informa.Insights.SearchApi.Client.Test</AssemblyName>
+    <TargetFramework>netcoreapp2.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="15.9.0" />
+    <PackageReference Include="xunit" Version="2.4.1" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.4.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Informa.Insights.SearchApi.Client\Informa.Insights.SearchApi.Client.csproj">
+      <Project>{7436AC96-FB5D-4945-81C4-B25DDFAAEFA4}</Project>
+      <Name>Informa.Insights.SearchApi.Client</Name>
+    </ProjectReference>
+  </ItemGroup>
+</Project>
+
