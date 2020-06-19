@@ -65,16 +65,16 @@ namespace Example
             config.AccessToken = "YOUR_ACCESS_TOKEN";
 
             var apiInstance = new DefaultApi(config);
-            var contentQuery = new ContentQuery(); // ContentQuery |  (optional) 
+            var contentLookupQuery = new ContentLookupQuery(); // ContentLookupQuery |  (optional) 
 
             try
             {
-                ContentQueryResponse result = apiInstance.SearchPost(contentQuery);
+                ContentLookupResponse result = apiInstance.LookupPost(contentLookupQuery);
                 Debug.WriteLine(result);
             }
             catch (ApiException e)
             {
-                Debug.Print("Exception when calling DefaultApi.SearchPost: " + e.Message );
+                Debug.Print("Exception when calling DefaultApi.LookupPost: " + e.Message );
                 Debug.Print("Status Code: "+ e.ErrorCode);
                 Debug.Print(e.StackTrace);
             }
@@ -91,6 +91,7 @@ All URIs are relative to *https://api.insights.com/v1*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
+*DefaultApi* | [**LookupPost**](docs/DefaultApi.md#lookuppost) | **POST** /lookup | 
 *DefaultApi* | [**SearchPost**](docs/DefaultApi.md#searchpost) | **POST** /search | 
 *DefaultApi* | [**TaxonomyGet**](docs/DefaultApi.md#taxonomyget) | **GET** /taxonomy | 
 *DefaultApi* | [**TaxonomyTaxonomyIdGet**](docs/DefaultApi.md#taxonomytaxonomyidget) | **GET** /taxonomy/{taxonomyId} | 
@@ -100,6 +101,9 @@ Class | Method | HTTP request | Description
 ## Documentation for Models
 
  - [Model.AbstractResponse](docs/AbstractResponse.md)
+ - [Model.ContentLookupQuery](docs/ContentLookupQuery.md)
+ - [Model.ContentLookupResponse](docs/ContentLookupResponse.md)
+ - [Model.ContentLookupResult](docs/ContentLookupResult.md)
  - [Model.ContentQuery](docs/ContentQuery.md)
  - [Model.ContentQueryResponse](docs/ContentQueryResponse.md)
  - [Model.ContentResult](docs/ContentResult.md)

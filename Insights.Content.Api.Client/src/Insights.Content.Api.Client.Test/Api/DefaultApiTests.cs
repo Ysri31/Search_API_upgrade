@@ -56,6 +56,18 @@ namespace Insights.Content.Api.Client.Test
 
         
         /// <summary>
+        /// Test LookupPost
+        /// </summary>
+        [Fact]
+        public void LookupPostTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //ContentLookupQuery contentLookupQuery = null;
+            //var response = instance.LookupPost(contentLookupQuery);
+            //Assert.IsType<ContentLookupResponse> (response, "response is ContentLookupResponse");
+        }
+        
+        /// <summary>
         /// Test SearchPost
         /// </summary>
         [Fact]

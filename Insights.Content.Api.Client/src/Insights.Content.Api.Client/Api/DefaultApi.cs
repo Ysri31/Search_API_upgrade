@@ -34,6 +34,27 @@ namespace Insights.Content.Api.Client.Api
         /// 
         /// </remarks>
         /// <exception cref="Insights.Content.Api.Client.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="contentLookupQuery"> (optional)</param>
+        /// <returns>ContentLookupResponse</returns>
+        ContentLookupResponse LookupPost (ContentLookupQuery contentLookupQuery = default(ContentLookupQuery));
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="Insights.Content.Api.Client.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="contentLookupQuery"> (optional)</param>
+        /// <returns>ApiResponse of ContentLookupResponse</returns>
+        ApiResponse<ContentLookupResponse> LookupPostWithHttpInfo (ContentLookupQuery contentLookupQuery = default(ContentLookupQuery));
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="Insights.Content.Api.Client.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="contentQuery"> (optional)</param>
         /// <returns>ContentQueryResponse</returns>
         ContentQueryResponse SearchPost (ContentQuery contentQuery = default(ContentQuery));
@@ -97,6 +118,27 @@ namespace Insights.Content.Api.Client.Api
     public interface IDefaultApiAsync : IApiAccessor
     {
         #region Asynchronous Operations
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="Insights.Content.Api.Client.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="contentLookupQuery"> (optional)</param>
+        /// <returns>Task of ContentLookupResponse</returns>
+        System.Threading.Tasks.Task<ContentLookupResponse> LookupPostAsync (ContentLookupQuery contentLookupQuery = default(ContentLookupQuery));
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="Insights.Content.Api.Client.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="contentLookupQuery"> (optional)</param>
+        /// <returns>Task of ApiResponse (ContentLookupResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<ContentLookupResponse>> LookupPostAsyncWithHttpInfo (ContentLookupQuery contentLookupQuery = default(ContentLookupQuery));
         /// <summary>
         /// 
         /// </summary>
@@ -276,6 +318,125 @@ namespace Insights.Content.Api.Client.Api
                 return _exceptionFactory;
             }
             set { _exceptionFactory = value; }
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="Insights.Content.Api.Client.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="contentLookupQuery"> (optional)</param>
+        /// <returns>ContentLookupResponse</returns>
+        public ContentLookupResponse LookupPost (ContentLookupQuery contentLookupQuery = default(ContentLookupQuery))
+        {
+             Insights.Content.Api.Client.Client.ApiResponse<ContentLookupResponse> localVarResponse = LookupPostWithHttpInfo(contentLookupQuery);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="Insights.Content.Api.Client.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="contentLookupQuery"> (optional)</param>
+        /// <returns>ApiResponse of ContentLookupResponse</returns>
+        public Insights.Content.Api.Client.Client.ApiResponse< ContentLookupResponse > LookupPostWithHttpInfo (ContentLookupQuery contentLookupQuery = default(ContentLookupQuery))
+        {
+            Insights.Content.Api.Client.Client.RequestOptions localVarRequestOptions = new Insights.Content.Api.Client.Client.RequestOptions();
+
+            String[] _contentTypes = new String[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            String[] _accepts = new String[] {
+                "application/json"
+            };
+
+            var localVarContentType = Insights.Content.Api.Client.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Insights.Content.Api.Client.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = contentLookupQuery;
+
+            // authentication (cmscontent_auth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(this.Configuration.AccessToken))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post< ContentLookupResponse >("/lookup", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("LookupPost", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="Insights.Content.Api.Client.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="contentLookupQuery"> (optional)</param>
+        /// <returns>Task of ContentLookupResponse</returns>
+        public async System.Threading.Tasks.Task<ContentLookupResponse> LookupPostAsync (ContentLookupQuery contentLookupQuery = default(ContentLookupQuery))
+        {
+             Insights.Content.Api.Client.Client.ApiResponse<ContentLookupResponse> localVarResponse = await LookupPostAsyncWithHttpInfo(contentLookupQuery);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="Insights.Content.Api.Client.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="contentLookupQuery"> (optional)</param>
+        /// <returns>Task of ApiResponse (ContentLookupResponse)</returns>
+        public async System.Threading.Tasks.Task<Insights.Content.Api.Client.Client.ApiResponse<ContentLookupResponse>> LookupPostAsyncWithHttpInfo (ContentLookupQuery contentLookupQuery = default(ContentLookupQuery))
+        {
+
+            Insights.Content.Api.Client.Client.RequestOptions localVarRequestOptions = new Insights.Content.Api.Client.Client.RequestOptions();
+
+            String[] _contentTypes = new String[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            String[] _accepts = new String[] {
+                "application/json"
+            };
+            
+            foreach (var _contentType in _contentTypes)
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", _contentType);
+            
+            foreach (var _accept in _accepts)
+                localVarRequestOptions.HeaderParameters.Add("Accept", _accept);
+            
+            localVarRequestOptions.Data = contentLookupQuery;
+
+            // authentication (cmscontent_auth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(this.Configuration.AccessToken))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ContentLookupResponse>("/lookup", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("LookupPost", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
         }
 
         /// <summary>

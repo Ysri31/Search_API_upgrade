@@ -13,7 +13,7 @@ Contact: leander.vanderbijl@informa.com
     <MinimumVisualStudioVersion>14.0</MinimumVisualStudioVersion>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{5EC82D97-0404-4B49-A0E6-751800E2928F}</ProjectGuid>
+    <ProjectGuid>{4EA2632B-9440-4979-B37A-FD1525F29B6B}</ProjectGuid>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>Insights.Content.Api.Client</RootNamespace>

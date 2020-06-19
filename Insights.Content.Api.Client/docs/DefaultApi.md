@@ -4,10 +4,82 @@ All URIs are relative to *https://api.insights.com/v1*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**LookupPost**](DefaultApi.md#lookuppost) | **POST** /lookup | 
 [**SearchPost**](DefaultApi.md#searchpost) | **POST** /search | 
 [**TaxonomyGet**](DefaultApi.md#taxonomyget) | **GET** /taxonomy | 
 [**TaxonomyTaxonomyIdGet**](DefaultApi.md#taxonomytaxonomyidget) | **GET** /taxonomy/{taxonomyId} | 
 
+
+<a name="lookuppost"></a>
+# **LookupPost**
+> ContentLookupResponse LookupPost (ContentLookupQuery contentLookupQuery = null)
+
+
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using Insights.Content.Api.Client.Api;
+using Insights.Content.Api.Client.Client;
+using Insights.Content.Api.Client.Model;
+
+namespace Example
+{
+    public class LookupPostExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://api.insights.com/v1";
+            // Configure OAuth2 access token for authorization: cmscontent_auth
+            config.AccessToken = "YOUR_ACCESS_TOKEN";
+
+            var apiInstance = new DefaultApi(config);
+            var contentLookupQuery = new ContentLookupQuery(); // ContentLookupQuery |  (optional) 
+
+            try
+            {
+                ContentLookupResponse result = apiInstance.LookupPost(contentLookupQuery);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling DefaultApi.LookupPost: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **contentLookupQuery** | [**ContentLookupQuery**](ContentLookupQuery.md)|  | [optional] 
+
+### Return type
+
+[**ContentLookupResponse**](ContentLookupResponse.md)
+
+### Authorization
+
+[cmscontent_auth](../README.md#cmscontent_auth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Response object for ContentLookupQuery |  -  |
+| **0** | Unspecific error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 <a name="searchpost"></a>
 # **SearchPost**
