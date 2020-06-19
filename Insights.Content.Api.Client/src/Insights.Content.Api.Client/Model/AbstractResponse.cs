@@ -32,9 +32,11 @@ namespace Insights.Content.Api.Client.Model
     [DataContract]
     [JsonConverter(typeof(JsonSubtypes), "ResponseType")]
     [JsonSubtypes.KnownSubType(typeof(ContentQueryResponse), "ContentQueryResponse")]
-    [JsonSubtypes.KnownSubType(typeof(TaxonomyValuesResponse), "TaxonomyValuesResponse")]
     [JsonSubtypes.KnownSubType(typeof(TaxonomyResponse), "TaxonomyResponse")]
+    [JsonSubtypes.KnownSubType(typeof(ContentLookupResponse), "ContentLookupResponse")]
+    [JsonSubtypes.KnownSubType(typeof(TaxonomyValuesResponse), "TaxonomyValuesResponse")]
     [JsonSubtypes.KnownSubType(typeof(ContentQueryResponse), "ContentQueryResponse")]
+    [JsonSubtypes.KnownSubType(typeof(ContentLookupResponse), "ContentLookupResponse")]
     [JsonSubtypes.KnownSubType(typeof(TaxonomyResponse), "TaxonomyResponse")]
     [JsonSubtypes.KnownSubType(typeof(TaxonomyValuesResponse), "TaxonomyValuesResponse")]
     public partial class AbstractResponse :  IEquatable<AbstractResponse>, IValidatableObject

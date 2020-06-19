@@ -24,7 +24,7 @@ Contact: leander.vanderbijl@informa.com
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Insights.Content.Api.Client\Insights.Content.Api.Client.csproj">
-      <Project>{5EC82D97-0404-4B49-A0E6-751800E2928F}</Project>
+      <Project>{4480D0CD-ED92-4EB7-8E9E-9CB4CF2C9B4E}</Project>
       <Name>Insights.Content.Api.Client</Name>
     </ProjectReference>
   </ItemGroup>

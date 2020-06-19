@@ -122,6 +122,39 @@ components:
           type: string
         contentId:
           type: string
+    ContentLookupQuery:
+      title: object to represent a content lookup query
+      type: object
+      properties:
+        contentIds:
+          description: array of content IDs
+          type: array
+          maxItems: 1000
+          items: 
+            description: content IDs
+            type: string
+    ContentLookupResponse:
+      title: object to represent the response for a content lookup query
+      type: object
+      properties:
+        contentLookupResults:
+          description: array of content
+          type: array
+          maxItems: 1000
+          items: 
+            $ref: '#/components/schemas/ContentLookupResult'
+      allOf:
+        - $ref: "common-api-objects.yml#/components/schemas/AbstractResponse"
+    ContentLookupResult:
+      title: Content '#/components/schemas/ContentLookupResult'
+      type: object
+      properties:
+        contentId:
+          type: string
+        title:
+          type: string
+        exists:
+          type: boolean
     TaxonomyResponse:
       title: response for a list of Taxonomy descriptions
       properties:
@@ -160,6 +193,25 @@ paths:
             'application/json':
               schema:
                 $ref: "#/components/schemas/ContentQueryResponse"
+        'default':
+          $ref: '#/components/responses/Error'
+  /lookup:
+    description: Lookup content title by Content ID, and verify existence
+    post:
+      security:
+        - cmscontent_auth: [read:cmscontent_auth]
+      requestBody:
+        content:
+          'application/json':
+            schema:
+              $ref: "#/components/schemas/ContentLookupQuery"
+      responses:
+        '200':
+          description: Response object for ContentLookupQuery
+          content:
+            'application/json':
+              schema:
+                $ref: "#/components/schemas/ContentLookupResponse"
         'default':
           $ref: '#/components/responses/Error'
   /taxonomy:

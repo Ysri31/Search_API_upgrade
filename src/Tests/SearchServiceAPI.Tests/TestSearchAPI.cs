@@ -1,7 +1,7 @@
 using IT.INS.SearchServiceAPI.Controllers;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using SearchService.Common;
+using SearchService.Common.Model;
 using SearchService.SolrConnector;
 using System.Linq;
 

@@ -1,0 +1,1 @@
+openapi-generator validate -i .\content-api.yml
