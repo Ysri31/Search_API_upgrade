@@ -1,11 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using Informa.Insights.SearchApi.Models;
+using Informa.Insights.SearchApi.SolrConnector;
+using Microsoft.AspNetCore.Mvc;
+using System;
 using System.Linq;
 using System.Threading.Tasks;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
-using SearchService.Common.Model;
-using SearchService.SolrConnector;
 
 namespace IT.INS.SearchServiceAPI.Controllers
 {
@@ -30,7 +28,10 @@ namespace IT.INS.SearchServiceAPI.Controllers
         private async Task<ContentLookupResponse> LookupContent(ContentLookupQuery lookupQuery)
         {
             var lookupResults = await _solrContentSearch.LookupContentByIds(lookupQuery.ContentIds);
-            var response = new ContentLookupResponse(lookupResults);
+            var response = new ContentLookupResponse()
+            {
+                ContentLookupResults = lookupResults
+            };
             return response;
         }
 
