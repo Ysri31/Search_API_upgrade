@@ -32,6 +32,16 @@ namespace SearchService.Config
         /// stage
         /// </summary>
         public const string Stage = "stage";
+        
+        /// <summary>
+        /// QA
+        /// </summary>
+        public const string QA = "qa";
+        
+        /// <summary>
+        /// uat
+        /// </summary>
+        public const string UAT = "uat";
 
         /// <summary>
         /// production
