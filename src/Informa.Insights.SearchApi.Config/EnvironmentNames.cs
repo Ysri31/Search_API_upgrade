@@ -67,7 +67,6 @@ namespace SearchService.Config
             {
                 // Try the ASPNETCORE_ENVIRONMENT env variable first
                 var environmentName = config.GetValue<string>(Keys.ASPNETCORE_ENVIRONMENT);
-
                 if (string.IsNullOrEmpty(environmentName))
                 {
                     // Try the "Environment" env variable second
@@ -103,6 +102,14 @@ namespace SearchService.Config
             else if (lowerName.StartsWith("dev"))
             {
                 return Development;
+            }
+            else if (lowerName.StartsWith("qa"))
+            {
+                return QA;
+            }
+            else if (lowerName.StartsWith("uat"))
+            {
+                return UAT;
             }
             else if (lowerName.StartsWith("stage") || lowerName.StartsWith("stg"))
             {
