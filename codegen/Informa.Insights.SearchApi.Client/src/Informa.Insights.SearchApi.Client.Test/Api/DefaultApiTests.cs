@@ -36,7 +36,7 @@ namespace Informa.Insights.SearchApi.Client.Test
 
         public DefaultApiTests()
         {
-            instance = new DefaultApi();
+            instance = new DefaultApi("https://localhost:5001/v1");
         }
 
         public void Dispose()
@@ -61,24 +61,53 @@ namespace Informa.Insights.SearchApi.Client.Test
         [Fact]
         public void LookupPostTest()
         {
+            var contentIds = new List<string>
+            {
+                "OM984902"
+            };
+
             // TODO uncomment below to test the method and replace null with proper value
-            //ContentLookupQuery contentLookupQuery = null;
-            //var response = instance.LookupPost(contentLookupQuery);
-            //Assert.IsType<ContentLookupResponse> (response, "response is ContentLookupResponse");
+            ContentLookupQuery contentLookupQuery = new ContentLookupQuery(contentIds);
+            var response = instance.LookupPost(contentLookupQuery);
+            Assert.IsType<ContentLookupResponse>(response);//, "response is ContentLookupResponse");
+            // NOTE: "OM984902" returns 2 items
+            Assert.True(response.ContentLookupResults.Count >= contentIds.Count);
+            foreach (var contentId in contentIds)
+            {
+                Assert.Contains(response.ContentLookupResults, clr => clr.ContentId == contentId);
+            }
         }
         
         /// <summary>
         /// Test SearchPost
         /// </summary>
         [Fact]
-        public void SearchPostTest()
+        public void SearchByContentIdTest()
         {
             // TODO uncomment below to test the method and replace null with proper value
-            //ContentQuery contentQuery = null;
-            //var response = instance.SearchPost(contentQuery);
-            //Assert.IsType<ContentQueryResponse> (response, "response is ContentQueryResponse");
+            var contentId = "OM984902";
+            ContentQuery contentQuery = new ContentQuery(contentId);
+            var response = instance.SearchPost(contentQuery);
+            Assert.IsType<ContentQueryResponse>(response);//, "response is ContentQueryResponse");
+            Assert.NotNull(response);
+            Assert.Contains(response.ContentResults, result => result.ContentId == contentId);
         }
-        
+
+        /// <summary>
+        /// Test SearchPost
+        /// </summary>
+        [Fact]
+        public void SearchByTitleTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            var title = "battery";
+            ContentQuery contentQuery = new ContentQuery(title);
+            var response = instance.SearchPost(contentQuery);
+            Assert.IsType<ContentQueryResponse>(response);//, "response is ContentQueryResponse");
+            Assert.NotNull(response);
+            Assert.Contains(response.ContentResults, result => result.Title.ToLower().Contains(title.ToLower()));
+        }
+
         /// <summary>
         /// Test TaxonomyGet
         /// </summary>
