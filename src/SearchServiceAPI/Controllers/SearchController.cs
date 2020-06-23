@@ -1,12 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using Informa.Insights.SearchApi.Models;
+using Informa.Insights.SearchApi.SolrConnector;
+using Microsoft.AspNetCore.Mvc;
+using System;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
-using SearchService.Common.Model;
-using SearchService.SolrConnector;
 
 namespace IT.INS.SearchServiceAPI.Controllers
 {
@@ -39,7 +37,10 @@ namespace IT.INS.SearchServiceAPI.Controllers
         private async Task<ContentQueryResponse> SearchSolr(string searchQuery)
         {
             var searchResults = await _solrContentSearch.QueryContent(searchQuery);
-            var response = new ContentQueryResponse(searchResults);
+            var response = new ContentQueryResponse()
+            { 
+                ContentResults = searchResults 
+            };
             return response;
         }
         
@@ -51,7 +52,10 @@ namespace IT.INS.SearchServiceAPI.Controllers
         private async Task<ContentQueryResponse> SearchSolrByContentId(string searchContentId)
         {
             var searchResults = await _solrContentSearch.QueryContentById(searchContentId);
-            var response = new ContentQueryResponse(searchResults);
+            var response = new ContentQueryResponse()
+            {
+                ContentResults = searchResults
+            };
             return response;
         }
 
@@ -63,7 +67,10 @@ namespace IT.INS.SearchServiceAPI.Controllers
         private async Task<ContentQueryResponse> SearchSolrByTitle(string title)
         {
             var searchResults = await _solrContentSearch.QueryContentByTitle(title);
-            var response = new ContentQueryResponse(searchResults);
+            var response = new ContentQueryResponse()
+            {
+                ContentResults = searchResults
+            };
             return response;
         }
 

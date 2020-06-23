@@ -19,9 +19,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\SearchService.Common\SearchService.Common.csproj" />
-    <ProjectReference Include="..\SearchService.Config\SearchService.Config.csproj" />
-    <ProjectReference Include="..\SearchService.SolrConnector\SearchService.SolrConnector.csproj" />
+    <ProjectReference Include="..\Informa.Insights.SearchApi.Config\Informa.Insights.SearchApi.Config.csproj" />
+    <ProjectReference Include="..\Informa.Insights.SearchApi.Models\Informa.Insights.SearchApi.Models.csproj" />
+    <ProjectReference Include="..\Informa.Insights.SearchApi.SolrConnector\Informa.Insights.SearchApi.SolrConnector.csproj" />
   </ItemGroup>
 
 </Project>

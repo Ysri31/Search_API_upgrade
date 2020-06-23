@@ -1,15 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using Informa.Insights.SearchApi.SolrConnector;
+using Microsoft.AspNetCore.Mvc;
+using SearchService.Config;
+using Serilog;
+using System;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
-using System.Text;
 using System.Threading.Tasks;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
-using SearchService.Config;
-using SearchService.SolrConnector;
-using Serilog;
 
 namespace IT.INS.SearchServiceAPI.Controllers
 {
