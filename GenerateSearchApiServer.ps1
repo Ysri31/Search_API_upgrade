@@ -21,5 +21,5 @@ openapi-generator generate `
 
 # Copy any new models into the models project
 # They should also be removed from the API project, if that was copied
-Copy-Item "$output\src\$packageName\Models\*.*" ".\src\$packageName.Models" -Recurse -Force
-Copy-Item "$output\src\$packageName\Converters" ".\src\$packageName.Models" -Recurse -Force
+#Copy-Item "$output\src\$packageName\Models\*.*" ".\src\$packageName.Models" -Recurse -Force
+#Copy-Item "$output\src\$packageName\Converters" ".\src\$packageName.Models" -Recurse -Force

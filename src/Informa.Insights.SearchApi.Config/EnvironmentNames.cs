@@ -9,7 +9,6 @@ namespace SearchService.Config
     /// Helper class for determining the current Environment Name.
     /// Uses ASPNETCORE_ENVIRONMENT, Environment, or DOTNET_ENVIRONMENT,
     /// in that order of preference.
-    /// Returns 
     /// </summary>
     public static class EnvironmentNames
     {
