@@ -15,7 +15,8 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
             {
                 contentResults.Add(new ContentResult()
                 {
-                    Author = result.Creator,
+                    //Author = result.Creator,
+                    Author = result.Authors.FirstOrDefault(),
                     ContentId = result.ArticleNumber,
                     ContentType = result.TemplateName,
                     //Subtitle = result.Subtitle,

@@ -1,5 +1,6 @@
 ﻿using SolrNet.Attributes;
 using System;
+using System.Collections.Generic;
 
 namespace Informa.Insights.SearchApi.SolrConnector.Models
 {
@@ -27,11 +28,17 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         //public string Subtitle { get; set; }
 
         /// <summary>
-        /// Creator = Author
+        /// Creator = Sitecore Creator (not necessarily the published author)
         /// </summary>
         [SolrField("_creator")]
         public string Creator { get; set; }
 
+        //facetauthornames_sm is an array - use the first
+        /// <summary>
+        /// List of all the Authors
+        /// </summary>
+        [SolrField("facetauthornames_sm")]
+        public List<string> Authors { get; set; }
 
         [SolrField("_templatename")]
         public string TemplateName { get; set; }
