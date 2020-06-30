@@ -40,6 +40,35 @@ namespace Informa.Insights.SearchApi.Controllers
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="b2BContentQuery"></param>
+        /// <response code="200">Response object for B2BContentQuery</response>
+        /// <response code="0">Unspecific error</response>
+        [HttpPost]
+        [Route("/v1/b2bSearch")]
+        [ValidateModelState]
+        [SwaggerOperation("B2bSearchPost")]
+        [SwaggerResponse(statusCode: 200, type: typeof(B2BContentQueryResponse), description: "Response object for B2BContentQuery")]
+        [SwaggerResponse(statusCode: 0, type: typeof(Error), description: "Unspecific error")]
+        public virtual async Task<IActionResult> B2bSearchPost([FromBody] B2BContentQuery b2BContentQuery)
+        {
+
+            //TODO: Uncomment the next line to return response 200 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
+            // return StatusCode(200, default(B2BContentQueryResponse));
+            //TODO: Uncomment the next line to return response 0 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
+            // return StatusCode(0, default(Error));
+            string exampleJson = null;
+            exampleJson = "{\r\n  \"contentResults\" : [ {\r\n    \"summary\" : \"summary\",\r\n    \"updateDate\" : \"updateDate\",\r\n    \"keywords\" : [ \"keywords\", \"keywords\" ],\r\n    \"contentId\" : \"contentId\",\r\n    \"Regions\" : [ \"Regions\", \"Regions\" ],\r\n    \"title\" : \"title\",\r\n    \"body\" : \"body\",\r\n    \"tempEntitlementCodes\" : \"tempEntitlementCodes\",\r\n    \"companies\" : [ \"companies\", \"companies\" ],\r\n    \"assets\" : \"assets\",\r\n    \"templateName\" : \"templateName\",\r\n    \"isParentArticle\" : true,\r\n    \"subtitle\" : \"subtitle\",\r\n    \"modifiedDate\" : \"modifiedDate\",\r\n    \"franceTelecomFacets\" : [ \"franceTelecomFacets\", \"franceTelecomFacets\" ],\r\n    \"contentType\" : \"contentType\",\r\n    \"authors\" : [ \"authors\", \"authors\" ],\r\n    \"serviceAreas\" : [ \"serviceAreas\", \"serviceAreas\" ]\r\n  }, {\r\n    \"summary\" : \"summary\",\r\n    \"updateDate\" : \"updateDate\",\r\n    \"keywords\" : [ \"keywords\", \"keywords\" ],\r\n    \"contentId\" : \"contentId\",\r\n    \"Regions\" : [ \"Regions\", \"Regions\" ],\r\n    \"title\" : \"title\",\r\n    \"body\" : \"body\",\r\n    \"tempEntitlementCodes\" : \"tempEntitlementCodes\",\r\n    \"companies\" : [ \"companies\", \"companies\" ],\r\n    \"assets\" : \"assets\",\r\n    \"templateName\" : \"templateName\",\r\n    \"isParentArticle\" : true,\r\n    \"subtitle\" : \"subtitle\",\r\n    \"modifiedDate\" : \"modifiedDate\",\r\n    \"franceTelecomFacets\" : [ \"franceTelecomFacets\", \"franceTelecomFacets\" ],\r\n    \"contentType\" : \"contentType\",\r\n    \"authors\" : [ \"authors\", \"authors\" ],\r\n    \"serviceAreas\" : [ \"serviceAreas\", \"serviceAreas\" ]\r\n  }, {\r\n    \"summary\" : \"summary\",\r\n    \"updateDate\" : \"updateDate\",\r\n    \"keywords\" : [ \"keywords\", \"keywords\" ],\r\n    \"contentId\" : \"contentId\",\r\n    \"Regions\" : [ \"Regions\", \"Regions\" ],\r\n    \"title\" : \"title\",\r\n    \"body\" : \"body\",\r\n    \"tempEntitlementCodes\" : \"tempEntitlementCodes\",\r\n    \"companies\" : [ \"companies\", \"companies\" ],\r\n    \"assets\" : \"assets\",\r\n    \"templateName\" : \"templateName\",\r\n    \"isParentArticle\" : true,\r\n    \"subtitle\" : \"subtitle\",\r\n    \"modifiedDate\" : \"modifiedDate\",\r\n    \"franceTelecomFacets\" : [ \"franceTelecomFacets\", \"franceTelecomFacets\" ],\r\n    \"contentType\" : \"contentType\",\r\n    \"authors\" : [ \"authors\", \"authors\" ],\r\n    \"serviceAreas\" : [ \"serviceAreas\", \"serviceAreas\" ]\r\n  }, {\r\n    \"summary\" : \"summary\",\r\n    \"updateDate\" : \"updateDate\",\r\n    \"keywords\" : [ \"keywords\", \"keywords\" ],\r\n    \"contentId\" : \"contentId\",\r\n    \"Regions\" : [ \"Regions\", \"Regions\" ],\r\n    \"title\" : \"title\",\r\n    \"body\" : \"body\",\r\n    \"tempEntitlementCodes\" : \"tempEntitlementCodes\",\r\n    \"companies\" : [ \"companies\", \"companies\" ],\r\n    \"assets\" : \"assets\",\r\n    \"templateName\" : \"templateName\",\r\n    \"isParentArticle\" : true,\r\n    \"subtitle\" : \"subtitle\",\r\n    \"modifiedDate\" : \"modifiedDate\",\r\n    \"franceTelecomFacets\" : [ \"franceTelecomFacets\", \"franceTelecomFacets\" ],\r\n    \"contentType\" : \"contentType\",\r\n    \"authors\" : [ \"authors\", \"authors\" ],\r\n    \"serviceAreas\" : [ \"serviceAreas\", \"serviceAreas\" ]\r\n  }, {\r\n    \"summary\" : \"summary\",\r\n    \"updateDate\" : \"updateDate\",\r\n    \"keywords\" : [ \"keywords\", \"keywords\" ],\r\n    \"contentId\" : \"contentId\",\r\n    \"Regions\" : [ \"Regions\", \"Regions\" ],\r\n    \"title\" : \"title\",\r\n    \"body\" : \"body\",\r\n    \"tempEntitlementCodes\" : \"tempEntitlementCodes\",\r\n    \"companies\" : [ \"companies\", \"companies\" ],\r\n    \"assets\" : \"assets\",\r\n    \"templateName\" : \"templateName\",\r\n    \"isParentArticle\" : true,\r\n    \"subtitle\" : \"subtitle\",\r\n    \"modifiedDate\" : \"modifiedDate\",\r\n    \"franceTelecomFacets\" : [ \"franceTelecomFacets\", \"franceTelecomFacets\" ],\r\n    \"contentType\" : \"contentType\",\r\n    \"authors\" : [ \"authors\", \"authors\" ],\r\n    \"serviceAreas\" : [ \"serviceAreas\", \"serviceAreas\" ]\r\n  } ]\r\n}";
+
+            var example = exampleJson != null
+            ? JsonConvert.DeserializeObject<B2BContentQueryResponse>(exampleJson)
+            : default(B2BContentQueryResponse);
+            //TODO: Change the data returned
+            return new ObjectResult(example);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
         /// <param name="contentLookupQuery"></param>
         /// <response code="200">Response object for ContentLookupQuery</response>
         /// <response code="0">Unspecific error</response>
