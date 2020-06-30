@@ -47,8 +47,48 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
                 Title = result.Name,
                 Exists = true // The query will only return found objects
             }).ToList();
-                
+
             return contentResults;
         }
+
+        public static List<B2BContentResult> ConvertToB2BContentResults(this SolrQueryResults<IndexedContent> results)
+        {
+            var contentResults = new List<B2BContentResult>();
+            foreach (var result in results)
+            {
+                if (result.IsValidB2BContent())
+                {
+                    contentResults.Add(new B2BContentResult()
+                    {
+                        ContentId = result.ArticleNumber,
+                        Title = result.Name,
+                        Subtitle = result.Subtitle,
+                        Authors = result.Authors ?? new List<string>(),
+                        Summary = result.Summary,
+                        Body = result.Body,
+                        ContentType = result.TemplateName,
+                        Regions = result.Regions ?? new List<string>(),
+                        Companies = result.Companies ?? new List<string>(),
+                        PublishedDate = result.PublishedDate.ToISO8601(),
+                        ServiceAreas = result.ServiceAreas ?? new List<string>(),
+                        FranceTelecomFacets = result.FranceTelecomFacets ?? new List<string>(),
+                        Assets = result.AssetsJson,
+                        IsParentArticle = result.IsParentArticle,
+                        TempEntitlementCodes = result.TempEntitlementCodes,
+                        Keywords = result.Keywords ?? new List<string>(),
+                        ModifiedDate = result.ModifiedDate.ToISO8601(),
+                        TemplateName = result.TemplateName,
+                        UpdateDate = result.UpdateDate.ToISO8601()
+                    });
+                }
+                else
+                {
+                    Serilog.Log.Debug($"Skipping content: {result}");
+                }
+            }
+            return contentResults;
+        }
+
+
     }
 }

@@ -90,6 +90,13 @@ namespace Informa.Insights.SearchApi.Models
         public List<string> Companies { get; set; }
 
         /// <summary>
+        /// Date when the article was initially published. ISO-8601
+        /// </summary>
+        /// <value>Date when the article was initially published. ISO-8601</value>
+        [DataMember(Name="publishedDate", EmitDefaultValue=false)]
+        public string PublishedDate { get; set; }
+
+        /// <summary>
         /// Date when the article was last modified. ISO-8601
         /// </summary>
         /// <value>Date when the article was last modified. ISO-8601</value>
@@ -168,6 +175,7 @@ namespace Informa.Insights.SearchApi.Models
             sb.Append("  ContentType: ").Append(ContentType).Append("\n");
             sb.Append("  Regions: ").Append(Regions).Append("\n");
             sb.Append("  Companies: ").Append(Companies).Append("\n");
+            sb.Append("  PublishedDate: ").Append(PublishedDate).Append("\n");
             sb.Append("  ModifiedDate: ").Append(ModifiedDate).Append("\n");
             sb.Append("  UpdateDate: ").Append(UpdateDate).Append("\n");
             sb.Append("  ServiceAreas: ").Append(ServiceAreas).Append("\n");
@@ -262,6 +270,11 @@ namespace Informa.Insights.SearchApi.Models
                     Companies.SequenceEqual(other.Companies)
                 ) && 
                 (
+                    PublishedDate == other.PublishedDate ||
+                    PublishedDate != null &&
+                    PublishedDate.Equals(other.PublishedDate)
+                ) && 
+                (
                     ModifiedDate == other.ModifiedDate ||
                     ModifiedDate != null &&
                     ModifiedDate.Equals(other.ModifiedDate)
@@ -339,6 +352,8 @@ namespace Informa.Insights.SearchApi.Models
                     hashCode = hashCode * 59 + Regions.GetHashCode();
                     if (Companies != null)
                     hashCode = hashCode * 59 + Companies.GetHashCode();
+                    if (PublishedDate != null)
+                    hashCode = hashCode * 59 + PublishedDate.GetHashCode();
                     if (ModifiedDate != null)
                     hashCode = hashCode * 59 + ModifiedDate.GetHashCode();
                     if (UpdateDate != null)

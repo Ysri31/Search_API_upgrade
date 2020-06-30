@@ -28,6 +28,10 @@ namespace Informa.Insights.SearchApi.Controllers
             _solrContentSearch = solrContentSearch;
         }
 
+        /// <summary>
+        /// Checks if the site is healthy
+        /// </summary>
+        /// <returns></returns>
         [HttpGet]
         [Route("~/HealthCheck")]
         public async Task<string> Get()
