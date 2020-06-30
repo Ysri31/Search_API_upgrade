@@ -5,7 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace SearchService.Config
+namespace Informa.Insights.SearchApi.Config
 {
     public class AppSecrets
     {

@@ -13,20 +13,27 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
             var contentResults = new List<ContentResult>();
             foreach (var result in results)
             {
-                contentResults.Add(new ContentResult()
+                if (result.IsValidContent())
                 {
-                    //Author = result.Creator,
-                    Author = result.Authors.FirstOrDefault(),
-                    ContentId = result.ArticleNumber,
-                    ContentType = result.TemplateName,
-                    //Subtitle = result.Subtitle,
-                    Title = result.Name,
+                    contentResults.Add(new ContentResult()
+                    {
+                        //Author = result.Creator,
+                        Author = result.Authors.FirstOrDefault(),
+                        ContentId = result.ArticleNumber,
+                        ContentType = result.TemplateName,
+                        //Subtitle = result.Subtitle,
+                        Title = result.Name,
 
-                    //Name = result.Name,
-                    //GUID = result.Group,
-                    //Code = result.ArticleNumber,
-                    //Status = result.WorkflowState
-                });
+                        //Name = result.Name,
+                        //GUID = result.Group,
+                        //Code = result.ArticleNumber,
+                        //Status = result.WorkflowState
+                    });
+                }
+                else
+                {
+                    Serilog.Log.Debug($"Skipping content: {result}");
+                }
             }
             return contentResults;
         }

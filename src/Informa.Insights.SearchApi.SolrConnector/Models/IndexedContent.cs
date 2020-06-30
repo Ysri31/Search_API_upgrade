@@ -1,6 +1,8 @@
 ﻿using SolrNet.Attributes;
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Net.Mime;
 
 namespace Informa.Insights.SearchApi.SolrConnector.Models
 {
@@ -61,6 +63,28 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
 
         //[SolrField("searchpublicationcode_s")]
         //public string SearchPublicationCode { get; set; }
+
+        [SolrField("modified_date_tdt")]
+        public DateTime ModifiedDate { get; set; }
+
+        [SolrField("__smallupdateddate_tdt")]
+        public DateTime UpdateDate { get; set; }
+        
+        /// <summary>
+        /// True if all the required fields are present.
+        /// </summary>
+        /// <returns></returns>
+        public bool IsValidContent()
+        {
+            if (string.IsNullOrEmpty(ArticleNumber) ||
+                string.IsNullOrEmpty(TemplateName) ||
+                string.IsNullOrEmpty(Name) ||
+                Authors == null || !Authors.Any())
+            {
+                return false;
+            }
+            return true;
+        }
 
     }
 }

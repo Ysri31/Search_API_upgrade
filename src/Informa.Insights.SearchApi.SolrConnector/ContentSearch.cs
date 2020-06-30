@@ -73,7 +73,8 @@ namespace Informa.Insights.SearchApi.SolrConnector
             try
             {
                 var trimmedQuery = searchQuery.Trim();
-                var q = new SolrQuery($"article_number_t:{trimmedQuery} OR _name:*{trimmedQuery}*");
+                // must have an article number
+                var q = new SolrQuery($"article_number_t:{trimmedQuery} OR (_name:*{trimmedQuery}* AND article_number_t:*)");
                 var results = await _solr.QueryAsync(q, StandardQueryOptions);
                 var contentResults = results.ConvertToContentResults();
                 return contentResults;

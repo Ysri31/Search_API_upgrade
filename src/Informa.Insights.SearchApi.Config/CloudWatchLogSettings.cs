@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace SearchService.Config
+namespace Informa.Insights.SearchApi.Config
 {
     public class CloudWatchLogSettings
     {

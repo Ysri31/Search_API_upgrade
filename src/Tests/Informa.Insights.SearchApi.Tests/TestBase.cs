@@ -1,8 +1,8 @@
-﻿using Informa.Insights.SearchApi.SolrConnector;
+﻿using Informa.Insights.SearchApi.Config;
+using Informa.Insights.SearchApi.SolrConnector;
 using Informa.Insights.SearchApi.SolrConnector.Models;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using SearchService.Config;
 using Serilog;
 using SolrNet;
 using System;

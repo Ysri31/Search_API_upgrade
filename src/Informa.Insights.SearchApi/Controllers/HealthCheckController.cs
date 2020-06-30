@@ -1,6 +1,6 @@
-﻿using Informa.Insights.SearchApi.SolrConnector;
+﻿using Informa.Insights.SearchApi.Config;
+using Informa.Insights.SearchApi.SolrConnector;
 using Microsoft.AspNetCore.Mvc;
-using SearchService.Config;
 using Serilog;
 using System;
 using System.Linq;
