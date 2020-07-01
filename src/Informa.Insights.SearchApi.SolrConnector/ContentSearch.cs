@@ -224,9 +224,9 @@ namespace Informa.Insights.SearchApi.SolrConnector
                 // check based on update date
                 // must have an article number
                 //var q = new SolrQuery($"article_number_t:{trimmedQuery} OR (_name:*{trimmedQuery}* AND article_number_t:*)");
-                string formattedStartDate = startDateValue.ToISO8601();
-                var formattedEndDate = endDateValue.ToISO8601();
-                var q = new SolrQuery($"modified_date_tdt:[{formattedStartDate} TO {formattedEndDate}] AND article_number_t:*)");
+                string formattedStartDate = startDateValue.ToISO8601Zulu();
+                var formattedEndDate = endDateValue.ToISO8601Zulu();
+                var q = new SolrQuery($"modified_date_tdt:[{formattedStartDate} TO {formattedEndDate}] AND article_number_t:*");
                 var results = await _solr.QueryAsync(q, StandardQueryOptions);
                 var contentResults = results.ConvertToB2BContentResults();
                 return contentResults;

@@ -69,16 +69,16 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
                         ContentType = result.TemplateName,
                         Regions = result.Regions ?? new List<string>(),
                         Companies = result.Companies ?? new List<string>(),
-                        PublishedDate = result.PublishedDate.ToISO8601(),
+                        PublishedDate = result.PublishedDate.ToISO8601_YYYYMMDD(),
                         ServiceAreas = result.ServiceAreas ?? new List<string>(),
                         FranceTelecomFacets = result.FranceTelecomFacets ?? new List<string>(),
                         Assets = result.AssetsJson,
                         IsParentArticle = result.IsParentArticle,
                         TempEntitlementCodes = result.TempEntitlementCodes,
                         Keywords = result.Keywords ?? new List<string>(),
-                        ModifiedDate = result.ModifiedDate.ToISO8601(),
+                        ModifiedDate = result.ModifiedDate.ToISO8601_YYYYMMDD(),
                         TemplateName = result.TemplateName,
-                        UpdateDate = result.UpdateDate.ToISO8601()
+                        UpdateDate = result.UpdateDate.ToISO8601_YYYYMMDD()
                     });
                 }
                 else
