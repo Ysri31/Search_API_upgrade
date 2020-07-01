@@ -182,9 +182,6 @@ components:
         endDate:
           description: End date for the date range of content to query. ISO-8601 format - YYYY-MM-DD
           type: string
-        username:
-          description: B2B customer username. Most likely an email address
-          type: string
         entitlements:
           description: List of authorized entitlements for the request.
           type: array

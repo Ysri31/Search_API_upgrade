@@ -41,13 +41,6 @@ namespace Informa.Insights.SearchApi.Models
         public string EndDate { get; set; }
 
         /// <summary>
-        /// B2B customer username. Most likely an email address
-        /// </summary>
-        /// <value>B2B customer username. Most likely an email address</value>
-        [DataMember(Name="username", EmitDefaultValue=false)]
-        public string Username { get; set; }
-
-        /// <summary>
         /// List of authorized entitlements for the request.
         /// </summary>
         /// <value>List of authorized entitlements for the request.</value>
@@ -64,7 +57,6 @@ namespace Informa.Insights.SearchApi.Models
             sb.Append("class B2BContentQuery {\n");
             sb.Append("  StartDate: ").Append(StartDate).Append("\n");
             sb.Append("  EndDate: ").Append(EndDate).Append("\n");
-            sb.Append("  Username: ").Append(Username).Append("\n");
             sb.Append("  Entitlements: ").Append(Entitlements).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -113,11 +105,6 @@ namespace Informa.Insights.SearchApi.Models
                     EndDate.Equals(other.EndDate)
                 ) && 
                 (
-                    Username == other.Username ||
-                    Username != null &&
-                    Username.Equals(other.Username)
-                ) && 
-                (
                     Entitlements == other.Entitlements ||
                     Entitlements != null &&
                     other.Entitlements != null &&
@@ -139,8 +126,6 @@ namespace Informa.Insights.SearchApi.Models
                     hashCode = hashCode * 59 + StartDate.GetHashCode();
                     if (EndDate != null)
                     hashCode = hashCode * 59 + EndDate.GetHashCode();
-                    if (Username != null)
-                    hashCode = hashCode * 59 + Username.GetHashCode();
                     if (Entitlements != null)
                     hashCode = hashCode * 59 + Entitlements.GetHashCode();
                 return hashCode;

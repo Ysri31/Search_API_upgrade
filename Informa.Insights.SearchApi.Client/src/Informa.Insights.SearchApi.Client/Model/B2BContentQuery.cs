@@ -36,13 +36,11 @@ namespace Informa.Insights.SearchApi.Client.Model
         /// </summary>
         /// <param name="startDate">Start date for the date range of content to query. ISO-8601 format - YYYY-MM-DD.</param>
         /// <param name="endDate">End date for the date range of content to query. ISO-8601 format - YYYY-MM-DD.</param>
-        /// <param name="username">B2B customer username. Most likely an email address.</param>
         /// <param name="entitlements">List of authorized entitlements for the request..</param>
-        public B2BContentQuery(string startDate = default(string), string endDate = default(string), string username = default(string), List<EntitlementCode> entitlements = default(List<EntitlementCode>))
+        public B2BContentQuery(string startDate = default(string), string endDate = default(string), List<EntitlementCode> entitlements = default(List<EntitlementCode>))
         {
             this.StartDate = startDate;
             this.EndDate = endDate;
-            this.Username = username;
             this.Entitlements = entitlements;
         }
         
@@ -61,13 +59,6 @@ namespace Informa.Insights.SearchApi.Client.Model
         public string EndDate { get; set; }
 
         /// <summary>
-        /// B2B customer username. Most likely an email address
-        /// </summary>
-        /// <value>B2B customer username. Most likely an email address</value>
-        [DataMember(Name="username", EmitDefaultValue=false)]
-        public string Username { get; set; }
-
-        /// <summary>
         /// List of authorized entitlements for the request.
         /// </summary>
         /// <value>List of authorized entitlements for the request.</value>
@@ -84,7 +75,6 @@ namespace Informa.Insights.SearchApi.Client.Model
             sb.Append("class B2BContentQuery {\n");
             sb.Append("  StartDate: ").Append(StartDate).Append("\n");
             sb.Append("  EndDate: ").Append(EndDate).Append("\n");
-            sb.Append("  Username: ").Append(Username).Append("\n");
             sb.Append("  Entitlements: ").Append(Entitlements).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -131,11 +121,6 @@ namespace Informa.Insights.SearchApi.Client.Model
                     this.EndDate.Equals(input.EndDate))
                 ) && 
                 (
-                    this.Username == input.Username ||
-                    (this.Username != null &&
-                    this.Username.Equals(input.Username))
-                ) && 
-                (
                     this.Entitlements == input.Entitlements ||
                     this.Entitlements != null &&
                     input.Entitlements != null &&
@@ -156,8 +141,6 @@ namespace Informa.Insights.SearchApi.Client.Model
                     hashCode = hashCode * 59 + this.StartDate.GetHashCode();
                 if (this.EndDate != null)
                     hashCode = hashCode * 59 + this.EndDate.GetHashCode();
-                if (this.Username != null)
-                    hashCode = hashCode * 59 + this.Username.GetHashCode();
                 if (this.Entitlements != null)
                     hashCode = hashCode * 59 + this.Entitlements.GetHashCode();
                 return hashCode;

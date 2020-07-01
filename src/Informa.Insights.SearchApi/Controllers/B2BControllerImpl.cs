@@ -13,7 +13,7 @@ namespace Informa.Insights.SearchApi.Controllers
         {
             _solrContentSearch = solrContentSearch;
         }
-        public async Task<B2BContentQueryResponse> Lookup(B2BContentQuery b2BContentQuery)
+        public async Task<B2BContentQueryResponse> B2BSearch(B2BContentQuery b2BContentQuery)
         {
             var response = await QueryB2BContent(b2BContentQuery);
             return response;
