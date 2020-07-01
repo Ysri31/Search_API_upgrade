@@ -25,7 +25,7 @@ namespace Informa.Insights.SearchApi.Controllers
                                            b2BContentQuery.Entitlements);
             var response = new B2BContentQueryResponse()
             {
-                ContentResults = contentResults
+                B2bContentResults = contentResults
             };
             return response;
         }
