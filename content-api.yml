@@ -5,7 +5,7 @@ info:
     name: Leander Vanderbijl
   description: API description for content queries to the insights authoring (cms) platform
   title: Informa Insights CMS Search API
-  version: 0.0.4
+  version: 0.0.5
 servers:
   - url: https://api.insights.com/{basePath}/
     variables:
@@ -172,6 +172,112 @@ components:
           $ref: '#/components/schemas/TaxonomyList'
       allOf:
         - $ref: 'common-api-objects.yml#/components/schemas/AbstractResponse'
+    B2BContentQuery:
+      title: object to represent a B2B content query
+      type: object
+      properties:
+        startDate:
+          description: Start date for the date range of content to query. ISO-8601 format - YYYY-MM-DD
+          type: string
+        endDate:
+          description: End date for the date range of content to query. ISO-8601 format - YYYY-MM-DD
+          type: string
+        entitlements:
+          description: List of authorized entitlements for the request.
+          type: array
+          items:
+            $ref: '#/components/schemas/EntitlementCode'
+    EntitlementCode:
+      title: object to represent a single entitlement code
+      type: object
+      properties:
+        code:
+          description: An entitlement code. Ex. AGRO
+          type: string
+    B2BContentQueryResponse:
+      title: The list of queried content as a response
+      type: object
+      properties:
+        contentResults:
+          type: array
+          maxItems: 1000
+          items:
+            $ref: '#/components/schemas/B2BContentResult'
+      allOf:
+        - $ref: "common-api-objects.yml#/components/schemas/AbstractResponse"
+    B2BContentResult:
+      title: Content '#/components/schemas/B2BContentResult'
+      type: object
+      properties:
+        contentId:
+          description: Content ID is Sitecore Article Number
+          type: string
+        title:
+          description: Name of the article
+          type: string
+        subtitle:
+          description: Subtitle of the article
+          type: string
+        authors:
+          description: List of authors
+          type: array
+          items: 
+            type: string
+        summary:
+          description: Article summary
+          type: string
+        body:
+          description: Main content
+          type: string
+        contentType:
+          description: Content Type is Facet
+          type: string
+        Regions:
+          description: List of regions
+          type: array
+          items: 
+            type: string
+        companies:
+          description: List of companies
+          type: array
+          items: 
+            type: string
+        publishedDate:
+          description: Date when the article was initially published. ISO-8601
+          type: string
+        modifiedDate:
+          description: Date when the article was last modified. ISO-8601
+          type: string
+        updateDate:
+          description: Date when the article was last updated. ISO-8601
+          type: string
+        serviceAreas:
+          description: List of service Areas
+          type: array
+          items: 
+            type: string
+        franceTelecomFacets:
+          description: List of facets specific to France Telecom
+          type: array
+          items: 
+            type: string
+        assets:
+          description: List asset links - JSON
+          type: string
+        isParentArticle:
+          type: boolean
+        tempEntitlementCodes:
+          description: This will be removed
+          type: string
+        keywords:
+          description: List of keywords
+          type: array
+          items:
+            type: string
+        templateName:
+          description: Template Name
+          type: string
+
 security:
   - cmscontent_auth:
     - read:cmscontent_auth
@@ -244,3 +350,21 @@ paths:
                 $ref: "#/components/schemas/TaxonomyValuesResponse"
         'default':
           $ref: '#/components/responses/Error'
+  /b2bSearch:
+    description: Query content for B2B API
+    post:
+      requestBody:
+        content:
+          'application/json':
+            schema:
+              $ref: "#/components/schemas/B2BContentQuery"
+      responses:
+        '200':
+          description: Response object for B2BContentQuery
+          content:
+            'application/json':
+              schema:
+                $ref: "#/components/schemas/B2BContentQueryResponse"
+        'default':
+          $ref: '#/components/responses/Error'
+    

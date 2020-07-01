@@ -73,7 +73,8 @@ namespace Informa.Insights.SearchApi.SolrConnector
             try
             {
                 var trimmedQuery = searchQuery.Trim();
-                var q = new SolrQuery($"article_number_t:{trimmedQuery} OR _name:*{trimmedQuery}*");
+                // must have an article number
+                var q = new SolrQuery($"article_number_t:{trimmedQuery} OR (_name:*{trimmedQuery}* AND article_number_t:*)");
                 var results = await _solr.QueryAsync(q, StandardQueryOptions);
                 var contentResults = results.ConvertToContentResults();
                 return contentResults;
@@ -195,6 +196,45 @@ namespace Informa.Insights.SearchApi.SolrConnector
                     });
                     foundIds.Add(contentId); // Just in case someone asked for the same id twice, note that we've added it already
                 }
+            }
+        }
+
+        #endregion
+
+        #region B2B
+
+        public async Task<List<B2BContentResult>> QueryB2BContent(string startDate, string endDate, List<EntitlementCode> entitlements)
+        {
+            // check for query validity
+            if (!DateTime.TryParse(startDate, out DateTime startDateValue))
+            {
+                return new List<B2BContentResult>();
+            }
+            if (!DateTime.TryParse(endDate, out DateTime endDateValue))
+            {
+                return new List<B2BContentResult>();
+            }
+            if (entitlements == null || !entitlements.Any())
+            {
+                return new List<B2BContentResult>();
+            }
+
+            try
+            {
+                // check based on update date
+                // must have an article number
+                //var q = new SolrQuery($"article_number_t:{trimmedQuery} OR (_name:*{trimmedQuery}* AND article_number_t:*)");
+                string formattedStartDate = startDateValue.ToISO8601Zulu();
+                var formattedEndDate = endDateValue.ToISO8601Zulu();
+                var q = new SolrQuery($"modified_date_tdt:[{formattedStartDate} TO {formattedEndDate}] AND article_number_t:*");
+                var results = await _solr.QueryAsync(q, StandardQueryOptions);
+                var contentResults = results.ConvertToB2BContentResults();
+                return contentResults;
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex, "Error querying Solr");
+                throw;
             }
         }
 

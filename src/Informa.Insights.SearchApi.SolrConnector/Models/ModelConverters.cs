@@ -13,20 +13,27 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
             var contentResults = new List<ContentResult>();
             foreach (var result in results)
             {
-                contentResults.Add(new ContentResult()
+                if (result.IsValidContent())
                 {
-                    //Author = result.Creator,
-                    Author = result.Authors.FirstOrDefault(),
-                    ContentId = result.ArticleNumber,
-                    ContentType = result.TemplateName,
-                    //Subtitle = result.Subtitle,
-                    Title = result.Name,
+                    contentResults.Add(new ContentResult()
+                    {
+                        //Author = result.Creator,
+                        Author = result.Authors.FirstOrDefault(),
+                        ContentId = result.ArticleNumber,
+                        ContentType = result.TemplateName,
+                        //Subtitle = result.Subtitle,
+                        Title = result.Name,
 
-                    //Name = result.Name,
-                    //GUID = result.Group,
-                    //Code = result.ArticleNumber,
-                    //Status = result.WorkflowState
-                });
+                        //Name = result.Name,
+                        //GUID = result.Group,
+                        //Code = result.ArticleNumber,
+                        //Status = result.WorkflowState
+                    });
+                }
+                else
+                {
+                    Serilog.Log.Debug($"Skipping content: {result}");
+                }
             }
             return contentResults;
         }
@@ -40,8 +47,48 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
                 Title = result.Name,
                 Exists = true // The query will only return found objects
             }).ToList();
-                
+
             return contentResults;
         }
+
+        public static List<B2BContentResult> ConvertToB2BContentResults(this SolrQueryResults<IndexedContent> results)
+        {
+            var contentResults = new List<B2BContentResult>();
+            foreach (var result in results)
+            {
+                if (result.IsValidB2BContent())
+                {
+                    contentResults.Add(new B2BContentResult()
+                    {
+                        ContentId = result.ArticleNumber,
+                        Title = result.Name,
+                        Subtitle = result.Subtitle,
+                        Authors = result.Authors ?? new List<string>(),
+                        Summary = result.Summary,
+                        Body = result.Body,
+                        ContentType = result.TemplateName,
+                        Regions = result.Regions ?? new List<string>(),
+                        Companies = result.Companies ?? new List<string>(),
+                        PublishedDate = result.PublishedDate.ToISO8601_YYYYMMDD(),
+                        ServiceAreas = result.ServiceAreas ?? new List<string>(),
+                        FranceTelecomFacets = result.FranceTelecomFacets ?? new List<string>(),
+                        Assets = result.AssetsJson,
+                        IsParentArticle = result.IsParentArticle,
+                        TempEntitlementCodes = result.TempEntitlementCodes,
+                        Keywords = result.Keywords ?? new List<string>(),
+                        ModifiedDate = result.ModifiedDate.ToISO8601_YYYYMMDD(),
+                        TemplateName = result.TemplateName,
+                        UpdateDate = result.UpdateDate.ToISO8601_YYYYMMDD()
+                    });
+                }
+                else
+                {
+                    Serilog.Log.Debug($"Skipping content: {result}");
+                }
+            }
+            return contentResults;
+        }
+
+
     }
 }

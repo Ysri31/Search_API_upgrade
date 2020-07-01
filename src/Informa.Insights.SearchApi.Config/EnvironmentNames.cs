@@ -3,7 +3,7 @@ using Serilog;
 using System;
 using System.Linq;
 
-namespace SearchService.Config
+namespace Informa.Insights.SearchApi.Config
 {
     /// <summary>
     /// Helper class for determining the current Environment Name.

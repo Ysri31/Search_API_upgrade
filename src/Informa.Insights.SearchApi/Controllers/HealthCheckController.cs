@@ -1,6 +1,6 @@
-﻿using Informa.Insights.SearchApi.SolrConnector;
+﻿using Informa.Insights.SearchApi.Config;
+using Informa.Insights.SearchApi.SolrConnector;
 using Microsoft.AspNetCore.Mvc;
-using SearchService.Config;
 using Serilog;
 using System;
 using System.Linq;
@@ -28,6 +28,10 @@ namespace Informa.Insights.SearchApi.Controllers
             _solrContentSearch = solrContentSearch;
         }
 
+        /// <summary>
+        /// Checks if the site is healthy
+        /// </summary>
+        /// <returns></returns>
         [HttpGet]
         [Route("~/HealthCheck")]
         public async Task<string> Get()
