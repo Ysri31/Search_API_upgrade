@@ -51,14 +51,14 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
             return contentResults;
         }
 
-        public static List<B2BContentResult> ConvertToB2BContentResults(this SolrQueryResults<IndexedContent> results)
+        public static List<B2BUpdatedContent> ConvertToB2BUpdatedContent(this SolrQueryResults<IndexedContent> results)
         {
-            var contentResults = new List<B2BContentResult>();
+            var contentResults = new List<B2BUpdatedContent>();
             foreach (var result in results)
             {
                 if (result.IsValidB2BContent())
                 {
-                    contentResults.Add(new B2BContentResult()
+                    contentResults.Add(new B2BUpdatedContent()
                     {
                         ContentId = result.ArticleNumber,
                         Title = result.Name,

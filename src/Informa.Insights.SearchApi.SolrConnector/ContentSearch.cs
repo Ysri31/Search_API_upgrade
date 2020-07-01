@@ -203,39 +203,76 @@ namespace Informa.Insights.SearchApi.SolrConnector
 
         #region B2B
 
-        public async Task<List<B2BContentResult>> QueryB2BContent(string startDate, string endDate, List<EntitlementCode> entitlements)
+        private B2BContentResults GetEmptyB2BContentResults()
+        {
+            var results = new B2BContentResults()
+            {
+                DeletedContent = new List<B2BDeletedContent>(),
+                UpdatedContent = new List<B2BUpdatedContent>()
+            };
+            return results;
+        }
+        public async Task<B2BContentResults> QueryB2BContent(string startDate, string endDate, List<EntitlementCode> entitlements)
         {
             // check for query validity
             if (!DateTime.TryParse(startDate, out DateTime startDateValue))
             {
-                return new List<B2BContentResult>();
+                return GetEmptyB2BContentResults();
             }
             if (!DateTime.TryParse(endDate, out DateTime endDateValue))
             {
-                return new List<B2BContentResult>();
+                return GetEmptyB2BContentResults();
             }
             if (entitlements == null || !entitlements.Any())
             {
-                return new List<B2BContentResult>();
+                return GetEmptyB2BContentResults();
             }
 
             try
             {
-                // check based on update date
-                // must have an article number
-                //var q = new SolrQuery($"article_number_t:{trimmedQuery} OR (_name:*{trimmedQuery}* AND article_number_t:*)");
-                string formattedStartDate = startDateValue.ToISO8601Zulu();
-                var formattedEndDate = endDateValue.ToISO8601Zulu();
-                var q = new SolrQuery($"modified_date_tdt:[{formattedStartDate} TO {formattedEndDate}] AND article_number_t:*");
-                var results = await _solr.QueryAsync(q, StandardQueryOptions);
-                var contentResults = results.ConvertToB2BContentResults();
-                return contentResults;
+                var updatedContent = await QuerySolrForUpdatedB2BContent(startDateValue, endDateValue);
+
+                var deletedContent = await QuerySolrForDeletedB2BContent(startDateValue, endDateValue);
+
+                var b2bContentResults = new B2BContentResults()
+                {
+                    DeletedContent = deletedContent,
+                    UpdatedContent = updatedContent
+                };
+                return b2bContentResults;
             }
             catch (Exception ex)
             {
                 Log.Error(ex, "Error querying Solr");
                 throw;
             }
+        }
+
+        private async Task<List<B2BUpdatedContent>> QuerySolrForUpdatedB2BContent(DateTime startDateValue, DateTime endDateValue)
+        {
+            // check based on update date
+            string formattedStartDate = startDateValue.ToISO8601Zulu();
+            var formattedEndDate = endDateValue.ToISO8601Zulu();
+            // must have an article number
+            var q = new SolrQuery($"modified_date_tdt:[{formattedStartDate} TO {formattedEndDate}] AND article_number_t:*");
+            var solrUpdatedResults = await _solr.QueryAsync(q, StandardQueryOptions);
+            var updatedContent = solrUpdatedResults.ConvertToB2BUpdatedContent();
+            return updatedContent;
+        }
+
+        private async Task<List<B2BDeletedContent>> QuerySolrForDeletedB2BContent(DateTime startDateValue, DateTime endDateValue)
+        {
+            // TODO: BIG TODO: how to find deleted content
+            return new List<B2BDeletedContent>();
+            //// check based on update date
+            //string formattedStartDate = startDateValue.ToISO8601Zulu();
+            //var formattedEndDate = endDateValue.ToISO8601Zulu();
+            //
+            //// must have an article number
+            //var q = new SolrQuery($"modified_date_tdt:[{formattedStartDate} TO {formattedEndDate}] AND article_number_t:*");
+            //var solrUpdatedResults = await _solr.QueryAsync(q, StandardQueryOptions);
+            //var updatedContent = solrUpdatedResults.ConvertToB2BUpdatedContent();
+            //return updatedContent;
         }
 
         #endregion
