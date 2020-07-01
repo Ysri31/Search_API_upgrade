@@ -228,7 +228,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
                 var formattedEndDate = endDateValue.ToISO8601Zulu();
                 var q = new SolrQuery($"modified_date_tdt:[{formattedStartDate} TO {formattedEndDate}] AND article_number_t:*");
                 var results = await _solr.QueryAsync(q, StandardQueryOptions);
-                var contentResults = results.ConvertToB2BContentResults();
+                var contentResults = results.ConvertToB2BUpdatedContent();
                 return contentResults;
             }
             catch (Exception ex)

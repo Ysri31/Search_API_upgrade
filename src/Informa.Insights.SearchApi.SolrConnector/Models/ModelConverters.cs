@@ -51,7 +51,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
             return contentResults;
         }
 
-        public static List<B2BContentResult> ConvertToB2BContentResults(this SolrQueryResults<IndexedContent> results)
+        public static List<B2BUpdatedContent> ConvertToB2BUpdatedContent(this SolrQueryResults<IndexedContent> results)
         {
             var contentResults = new List<B2BContentResult>();
             foreach (var result in results)

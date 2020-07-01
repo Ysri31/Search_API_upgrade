@@ -5,7 +5,7 @@ info:
     name: Leander Vanderbijl
   description: API description for content queries to the insights authoring (cms) platform
   title: Informa Insights CMS Search API
-  version: 0.0.5
+  version: 0.0.6
 servers:
   - url: https://api.insights.com/{basePath}/
     variables:
@@ -198,15 +198,27 @@ components:
       title: The list of queried content as a response
       type: object
       properties:
-        contentResults:
+        b2bContentResults:
+          $ref: '#/components/schemas/B2BContentResults'
+      allOf:
+        - $ref: "common-api-objects.yml#/components/schemas/AbstractResponse"
+    B2BContentResults:
+      type: object
+      description: All updated and deleted documents
+      properties:
+        updatedContent:
           type: array
           maxItems: 1000
           items:
-            $ref: '#/components/schemas/B2BContentResult'
-      allOf:
-        - $ref: "common-api-objects.yml#/components/schemas/AbstractResponse"
-    B2BContentResult:
-      title: Content '#/components/schemas/B2BContentResult'
+            $ref: '#/components/schemas/B2BUpdatedContent'
+        deletedContent:
+          type: array
+          maxItems: 1000
+          items:
+            $ref: '#/components/schemas/B2BDeletedContent'
+
+    B2BUpdatedContent:      
+      description: Updated documents
       type: object
       properties:
         contentId:
@@ -276,6 +288,13 @@ components:
             type: string
         templateName:
           description: Template Name
+          type: string
+    B2BDeletedContent:
+      description: Deleted documents
+      type: object
+      properties:
+        contentId:
+          description: Content ID is Sitecore Article Number
           type: string
 
 security:
