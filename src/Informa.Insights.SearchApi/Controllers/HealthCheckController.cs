@@ -41,8 +41,10 @@ namespace Informa.Insights.SearchApi.Controllers
                 //var solrPingResult = await _solrContentSearch.PingAsync();
                 //Log.Information($"Solr Ping Result: {solrPingResult.Item2}");
                 //var healthy = solrPingResult.Item1 ? "Alive." : "Mostly Dead.";
-                bool solrConnectivityResult = await TestSolrConnectivity();
-                var healthy = solrConnectivityResult ? "Alive." : "Mostly Dead.";
+                bool solrUrlResult = await TestSolrTestUrl();
+                bool solrSearchResult = solrUrlResult && await TestSolrSearch();
+
+                var healthy = (solrUrlResult && solrSearchResult) ? "Alive." : "Mostly Dead.";
 
                 var environment = AppSecrets.GetEnvironmentName();
 
@@ -51,7 +53,8 @@ namespace Informa.Insights.SearchApi.Controllers
                     //$"Solr Ping Result: {solrPingResult}\n" +
                     $"SolrTestUri={_solrTestUri}\n" +
                     $"SolrBaseUri={_solrBaseUri}\n" +
-                    $"Solr Connectivity = {solrConnectivityResult}";
+                    $"Solr URL test = {solrUrlResult}\n" +
+                    $"Solr Search test = {solrSearchResult}";
                 Log.Information(healthMessage);
 
                 //var dnsCheck = await CheckUris();
@@ -107,7 +110,7 @@ namespace Informa.Insights.SearchApi.Controllers
             }
         }
 
-        private async Task<bool> TestSolrConnectivity()
+        private async Task<bool> TestSolrTestUrl()
         {
             try
             {
@@ -115,16 +118,22 @@ namespace Informa.Insights.SearchApi.Controllers
                 using var httpClient = new HttpClient() { Timeout = new TimeSpan(0, 0, 2) };
                 var request = new HttpRequestMessage(HttpMethod.Get, _solrTestUri);
                 var testUriResponse = await httpClient.SendAsync(request);
-                if (testUriResponse.StatusCode == HttpStatusCode.OK)
-                {
-                    var searchResults = await _solrContentSearch.QueryContent("test");
-                    return searchResults != null;
-                }
-                else
-                {
-                    return false;
-                }
+                return testUriResponse.StatusCode == HttpStatusCode.OK;
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex, $"Failed to connect to Solr. {ex.Message}");
+                return false;
+            }
 
+        }        
+        
+        private async Task<bool> TestSolrSearch()
+        {
+            try
+            {
+                var searchResults = await _solrContentSearch.QueryContent("test");
+                return searchResults != null;
             }
             catch (Exception ex)
             {
@@ -133,5 +142,6 @@ namespace Informa.Insights.SearchApi.Controllers
             }
 
         }
+
     }
 }
