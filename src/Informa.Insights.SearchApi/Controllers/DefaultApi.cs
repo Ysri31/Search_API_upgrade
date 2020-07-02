@@ -107,6 +107,13 @@ namespace Informa.Insights.SearchApi.Controllers
         [SwaggerResponse(statusCode: 0, type: typeof(Error), description: "Unspecific error")]
         public virtual async Task<IActionResult> SearchPost([FromBody]ContentQuery contentQuery)
         {
+            // check the request
+            if (contentQuery == null || string.IsNullOrWhiteSpace(contentQuery.SearchQuery))
+            {
+                return BadRequest();
+            }
+
+
             var searchImpl = new SearchControllerImpl(_solrContentSearch);
             var results = await searchImpl.Search(contentQuery);
             var response = new ObjectResult(results);

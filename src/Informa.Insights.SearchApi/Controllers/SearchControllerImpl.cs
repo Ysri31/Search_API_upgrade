@@ -1,5 +1,6 @@
 ﻿using Informa.Insights.SearchApi.Models;
 using Informa.Insights.SearchApi.SolrConnector;
+using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Linq;
 using System.Text.RegularExpressions;
