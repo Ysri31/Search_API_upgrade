@@ -158,6 +158,18 @@ namespace Informa.Insights.SearchApi.Config
         public string SolrBaseUri => GetValue(nameof(SolrBaseUri));
 
         public string SolrTestUri => GetValue(nameof(SolrTestUri));
+        public int MaxSearchQueryLength
+        {
+            get
+            {
+                var stringValue = GetValue(nameof(MaxSearchQueryLength));
+                if (int.TryParse(stringValue, out var intValue))
+                {
+                    return intValue;
+                }
+                return 500;
+            }
+        }
 
         #endregion
     }

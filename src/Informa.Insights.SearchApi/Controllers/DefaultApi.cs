@@ -9,6 +9,7 @@
  */
 
 using Informa.Insights.SearchApi.Attributes;
+using Informa.Insights.SearchApi.Config;
 using Informa.Insights.SearchApi.Models;
 using Informa.Insights.SearchApi.SolrConnector;
 using Microsoft.AspNetCore.Mvc;
@@ -110,7 +111,12 @@ namespace Informa.Insights.SearchApi.Controllers
             // check the request
             if (contentQuery == null || string.IsNullOrWhiteSpace(contentQuery.SearchQuery))
             {
-                return BadRequest();
+                return BadRequest("searchQuery field is required.");
+            }
+
+            if (contentQuery.SearchQuery.Length > AppSecrets.Instance.MaxSearchQueryLength)
+            {
+                return BadRequest($"searchQuery field limit is {AppSecrets.Instance.MaxSearchQueryLength} characters.");
             }
 
 

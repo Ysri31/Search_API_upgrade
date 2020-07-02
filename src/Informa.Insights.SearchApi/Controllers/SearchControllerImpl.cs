@@ -20,7 +20,7 @@ namespace Informa.Insights.SearchApi.Controllers
         public async Task<ContentQueryResponse> Search(ContentQuery contentQuery)
         {
             //var response = await SearchSolr(contentQuery.SearchQuery);
-            var response = IsContentIdQuery(contentQuery)
+            var response = IsContentIdQuery(contentQuery.SearchQuery)
                             ? await SearchSolrByContentId(contentQuery.SearchQuery)
                             : await SearchSolrByTitle(contentQuery.SearchQuery);
             return response;
@@ -73,18 +73,18 @@ namespace Informa.Insights.SearchApi.Controllers
             return response;
         }
 
-        /// <summary>
-        /// Checks if the <paramref name="contentQuery"/>.SearchQuery matches the 
-        /// format of a ContentId.
-        /// Ex. AB123456
-        /// </summary>
-        /// <param name="contentQuery"></param>
+        /// <param name="searchQuery"></param>
+        /// <param name="searchQuery"></param>
         /// <returns></returns>
-        private bool IsContentIdQuery(ContentQuery contentQuery)
+        private bool IsContentIdQuery(string searchQuery)
         {
+            if (string.IsNullOrEmpty(searchQuery))
+            {
+                return false;
+            }
             //If the formate of ContentIDs will change, this Regular Expression will need to be revised.
             const string contentIDRegex = @"^[A-Za-z]{2}[0-9]{6,}";
-            if (Regex.IsMatch(contentQuery.SearchQuery, contentIDRegex))
+            if (Regex.IsMatch(searchQuery, contentIDRegex))
             {
                 return true;
             }

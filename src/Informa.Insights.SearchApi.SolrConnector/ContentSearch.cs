@@ -74,7 +74,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
             {
                 var trimmedQuery = searchQuery.Trim();
                 // must have an article number
-                var q = new SolrQuery($"article_number_t:{trimmedQuery} OR (_name:*{trimmedQuery}* AND article_number_t:*)");
+                var q = new SolrQuery($"article_number_t:{trimmedQuery} OR (_name:\"*{trimmedQuery}*\" AND article_number_t:*)");
                 var results = await _solr.QueryAsync(q, StandardQueryOptions);
                 var contentResults = results.ConvertToContentResults();
                 return contentResults;
@@ -130,7 +130,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
             try
             {
                 var trimmedQuery = title.Trim();
-                var q = new SolrQuery($"_name:*{trimmedQuery}*");
+                var q = new SolrQuery($"_name:\"*{trimmedQuery}*\" AND article_number_t:*");
                 var results = await _solr.QueryAsync(q, StandardQueryOptions);
                 var contentResults = results.ConvertToContentResults();
                 return contentResults;
