@@ -22,7 +22,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
                         ContentId = result.ArticleNumber,
                         ContentType = result.TemplateName,
                         //Subtitle = result.Subtitle,
-                        Title = result.Name,
+                        Title = result.Title,
 
                         //Name = result.Name,
                         //GUID = result.Group,
