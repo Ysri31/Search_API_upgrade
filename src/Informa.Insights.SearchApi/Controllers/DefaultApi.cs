@@ -17,6 +17,7 @@ using Newtonsoft.Json;
 using Swashbuckle.AspNetCore.Annotations;
 using System;
 using System.ComponentModel.DataAnnotations;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace Informa.Insights.SearchApi.Controllers
@@ -74,6 +75,17 @@ namespace Informa.Insights.SearchApi.Controllers
         [SwaggerResponse(statusCode: 0, type: typeof(Error), description: "Unspecific error")]
         public virtual async Task<IActionResult> LookupPost([FromBody]ContentLookupQuery contentLookupQuery)
         {
+            // check the request
+            if (contentLookupQuery == null || contentLookupQuery.ContentIds == null || !contentLookupQuery.ContentIds.Any())
+            {
+                return BadRequest("ContentIds field is required.");
+            }
+
+            if (contentLookupQuery.ContentIds.Count > AppSecrets.Instance.MaxContentIdLookupCount)
+            {
+                return BadRequest($"Cannot lookup more than {AppSecrets.Instance.MaxContentIdLookupCount} Content IDs.");
+            }
+
 
             var lookupImpl = new LookupControllerImpl(_solrContentSearch);
             var results = await lookupImpl.Lookup(contentLookupQuery);
