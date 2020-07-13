@@ -74,9 +74,8 @@ namespace Informa.Insights.SearchApi.SolrConnector
             {
                 var trimmedQuery = searchQuery.Trim();
                 // must have an article number
-                var q = new SolrQuery($"article_number_t:{trimmedQuery} OR (_name:\"*{trimmedQuery}*\" AND article_number_t:*)");
-                var results = await _solr.QueryAsync(q, StandardQueryOptions);
-                var contentResults = results.ConvertToContentResults();
+                var query = $"article_number_t:{trimmedQuery} OR (title_t:*{trimmedQuery}* AND article_number_t:*)";
+                var contentResults = await QuerySolrForContentResults(query);
                 return contentResults;
             }
             catch (Exception ex)
@@ -130,9 +129,9 @@ namespace Informa.Insights.SearchApi.SolrConnector
             try
             {
                 var trimmedQuery = title.Trim();
-                var q = new SolrQuery($"_name:\"*{trimmedQuery}*\" AND article_number_t:*");
-                var results = await _solr.QueryAsync(q, StandardQueryOptions);
-                var contentResults = results.ConvertToContentResults();
+                // must have an article number
+                var query = $"title_t:*{trimmedQuery}* AND article_number_t:*";
+                var contentResults = await QuerySolrForContentResults(query);
                 return contentResults;
 
             }
@@ -141,6 +140,14 @@ namespace Informa.Insights.SearchApi.SolrConnector
                 Log.Error(ex, "Error querying Solr");
                 throw;
             }
+        }
+
+        private async Task<List<ContentResult>> QuerySolrForContentResults(string query)
+        {
+            var solrQuery = new SolrQuery(query);
+            var results = await _solr.QueryAsync(solrQuery, StandardQueryOptions);
+            var contentResults = results.ConvertToContentResults();
+            return contentResults;
         }
 
         #endregion
@@ -159,9 +166,9 @@ namespace Informa.Insights.SearchApi.SolrConnector
             try
             {
                 var queryList = contentIds.Select(id => $"article_number_t:{id.Trim()}");
-                var queryString = string.Join(" OR ", queryList);
-                var q = new SolrQuery(queryString);
-                var results = await _solr.QueryAsync(q, StandardQueryOptions);
+                var query = string.Join(" OR ", queryList);
+                var solrQuery = new SolrQuery(query);
+                var results = await _solr.QueryAsync(solrQuery, StandardQueryOptions);
                 var contentResults = results.ConvertToContentLookupResults();
                 AddMissingContentIds(contentResults, contentIds);
                 return contentResults;
@@ -252,11 +259,12 @@ namespace Informa.Insights.SearchApi.SolrConnector
         private async Task<List<B2BUpdatedContent>> QuerySolrForUpdatedB2BContent(DateTime startDateValue, DateTime endDateValue)
         {
             // check based on update date
-            string formattedStartDate = startDateValue.ToISO8601Zulu();
+            var formattedStartDate = startDateValue.ToISO8601Zulu();
             var formattedEndDate = endDateValue.ToISO8601Zulu();
             // must have an article number
-            var q = new SolrQuery($"modified_date_tdt:[{formattedStartDate} TO {formattedEndDate}] AND article_number_t:*");
-            var solrUpdatedResults = await _solr.QueryAsync(q, StandardQueryOptions);
+            var query = $"modified_date_tdt:[{formattedStartDate} TO {formattedEndDate}] AND article_number_t:*";
+            var solrQuery = new SolrQuery(query);
+            var solrUpdatedResults = await _solr.QueryAsync(solrQuery, StandardQueryOptions);
             var updatedContent = solrUpdatedResults.ConvertToB2BUpdatedContent();
             return updatedContent;
         }
