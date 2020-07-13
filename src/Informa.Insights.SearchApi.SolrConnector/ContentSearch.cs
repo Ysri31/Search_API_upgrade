@@ -192,6 +192,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
                     contentResults.Add(new ContentLookupResult()
                     {
                         ContentId = contentId,
+                        Title = string.Empty,
                         Exists = false
                     });
                     foundIds.Add(contentId); // Just in case someone asked for the same id twice, note that we've added it already
