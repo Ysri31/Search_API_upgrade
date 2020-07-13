@@ -158,6 +158,10 @@ namespace Informa.Insights.SearchApi.Config
         public string SolrBaseUri => GetValue(nameof(SolrBaseUri));
 
         public string SolrTestUri => GetValue(nameof(SolrTestUri));
+
+        /// <summary>
+        /// Limits the number of characters in the search query.
+        /// </summary>
         public int MaxSearchQueryLength
         {
             get
@@ -168,6 +172,22 @@ namespace Informa.Insights.SearchApi.Config
                     return intValue;
                 }
                 return 500;
+            }
+        }
+        
+        /// <summary>
+        /// Limits the number of Content IDs to accept in a Lookup request.
+        /// </summary>
+        public int MaxContentIdLookupCount
+        {
+            get
+            {
+                var stringValue = GetValue(nameof(MaxContentIdLookupCount));
+                if (int.TryParse(stringValue, out var intValue))
+                {
+                    return intValue;
+                }
+                return 200;
             }
         }
 
