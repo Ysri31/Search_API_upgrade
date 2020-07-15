@@ -1,5 +1,6 @@
 # validate first
-$result = (openapi-generator validate -i .\content-api.yml)
+$openApiYaml = '.\content-api.yml'
+$result = (openapi-generator validate -i $openApiYaml)
 $anyErrors = $false
 ($result | ForEach-Object {If ($_.toLower().Contains("exception")) { $anyErrors = $true }})
 
@@ -15,11 +16,19 @@ else {
         Write-Host "Removing $output" -ForegroundColor Yellow
         Get-ChildItem -Path $output -Recurse | Remove-Item -Force -Recurse 
     }
-    $version = Get-Content .\version.txt
+    #$version = Get-Content .\version.txt
+    $version = '0.0.1'
+    foreach($line in Get-Content $openApiYaml ) {
+        if($line.TrimStart().StartsWith('version:')) {
+            $version = $line.TrimStart().Substring('version:'.Length).Trim()
+            break
+        }
+    }
+
     Write-Host "Generating Client v$version in $output" -ForegroundColor Green
     openapi-generator generate `
         -o $output `
-        -i .\content-api.yml `
+        -i $openApiYaml `
         --package-name $packageName `
         -g csharp-netcore `
         -p targetFramework=netstandard2.0 `

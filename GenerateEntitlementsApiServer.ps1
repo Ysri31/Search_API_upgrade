@@ -1,5 +1,6 @@
 # validate first
-$result = (openapi-generator validate -i .\entitlements-api.yml)
+$openApiYaml = '.\entitlements-api.yml'
+$result = (openapi-generator validate -i $openApiYaml)
 $anyErrors = $false
 ($result | ForEach-Object {If ($_.toLower().Contains("exception")) { $anyErrors = $true }})
 
@@ -14,11 +15,17 @@ else {
     if (Test-Path $output) {
         Remove-Item $output -Recurse -Force
     }
-    $version = Get-Content .\entitlements-version.txt
+    $version = '0.0.1'
+    foreach($line in Get-Content $openApiYaml ) {
+        if($line.TrimStart().StartsWith('version:')) {
+            $version = $line.TrimStart().Substring('version:'.Length).Trim()
+            break
+        }
+    }
     Write-Host "Generating Server v$version in $output" -ForegroundColor Green
     openapi-generator generate `
         -o $output `
-        -i .\entitlements-api.yml `
+        -i $openApiYaml `
         -g aspnetcore `
         --package-name $packageName `
         -p swashbuckleVersion=5.0.0 `

@@ -1,15 +1,15 @@
-# Informa.Insights.EntitlementsApi.Client.Api.DefaultApi
+# Informa.Insights.EntitlementsApi.Client.Api.EntitlementsApi
 
-All URIs are relative to *https://api.insights.com/v1/web/entitlements/entitlements*
+All URIs are relative to *https://api.insights.com/v1/web/entitlements*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**DeliverysourceDeliverySourceIdContentsPost**](DefaultApi.md#deliverysourcedeliverysourceidcontentspost) | **POST** /deliverysource/{deliverySourceId}/contents | 
+[**DeliverysourceDeliverySourceIdContentsPost**](EntitlementsApi.md#deliverysourcedeliverysourceidcontentspost) | **POST** /deliverysource/{deliverySourceId}/contents | 
 
 
 <a name="deliverysourcedeliverysourceidcontentspost"></a>
 # **DeliverysourceDeliverySourceIdContentsPost**
-> GetEntitledContentResponse DeliverysourceDeliverySourceIdContentsPost (string deliverySourceId, List<string> requestBody = null)
+> GetEntitledContentResponse DeliverysourceDeliverySourceIdContentsPost (string deliverySourceId, GetEntitledContentRequest getEntitledContentRequest = null)
 
 
 
@@ -28,22 +28,22 @@ namespace Example
         public static void Main()
         {
             Configuration config = new Configuration();
-            config.BasePath = "https://api.insights.com/v1/web/entitlements/entitlements";
+            config.BasePath = "https://api.insights.com/v1/web/entitlements";
             // Configure OAuth2 access token for authorization: insights_entitlements_auth
             config.AccessToken = "YOUR_ACCESS_TOKEN";
 
-            var apiInstance = new DefaultApi(config);
+            var apiInstance = new EntitlementsApi(config);
             var deliverySourceId = deliverySourceId_example;  // string | 
-            var requestBody = new List<string>(); // List<string> |  (optional) 
+            var getEntitledContentRequest = new GetEntitledContentRequest(); // GetEntitledContentRequest |  (optional) 
 
             try
             {
-                GetEntitledContentResponse result = apiInstance.DeliverysourceDeliverySourceIdContentsPost(deliverySourceId, requestBody);
+                GetEntitledContentResponse result = apiInstance.DeliverysourceDeliverySourceIdContentsPost(deliverySourceId, getEntitledContentRequest);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
             {
-                Debug.Print("Exception when calling DefaultApi.DeliverysourceDeliverySourceIdContentsPost: " + e.Message );
+                Debug.Print("Exception when calling EntitlementsApi.DeliverysourceDeliverySourceIdContentsPost: " + e.Message );
                 Debug.Print("Status Code: "+ e.ErrorCode);
                 Debug.Print(e.StackTrace);
             }
@@ -57,7 +57,7 @@ namespace Example
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **deliverySourceId** | **string**|  | 
- **requestBody** | [**List&lt;string&gt;**](string.md)|  | [optional] 
+ **getEntitledContentRequest** | [**GetEntitledContentRequest**](GetEntitledContentRequest.md)|  | [optional] 
 
 ### Return type
 
