@@ -156,6 +156,7 @@ namespace Informa.Insights.SearchApi.Config
             }
         }
         public string SolrBaseUri => GetValue(nameof(SolrBaseUri));
+        public string EntitlementsSolrBaseUri => GetValue(nameof(SolrBaseUri));
 
         public string SolrTestUri => GetValue(nameof(SolrTestUri));
 

@@ -8,6 +8,14 @@ using System.Net.Mime;
 
 namespace Informa.Insights.SearchApi.SolrConnector.Models
 {
+    public class EntitlementContent
+    {
+        
+        public EntitlementContent()
+        {
+            
+        }
+    }
     /// <summary>
     /// This is based on the documentation at
     /// https://itmebusiness.atlassian.net/wiki/spaces/IPP/pages/1927053397/Sitecore+and+Solr+Index

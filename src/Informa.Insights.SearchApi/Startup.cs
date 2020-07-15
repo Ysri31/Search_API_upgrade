@@ -65,6 +65,7 @@ namespace Informa.Insights.SearchApi
             services.AddSingleton(AppSecrets);
             //services.AddSolrNet(AppSecrets.SolrBaseUri);
             services.AddSolrNet<IndexedContent>(AppSecrets.SolrBaseUri);
+            services.AddSolrNet<EntitlementContent>(AppSecrets.EntitlementsSolrBaseUri);
             services.AddScoped<ContentSearch>();
 
             // Add framework services.

@@ -4,7 +4,7 @@ using System;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace Informa.Insights.SearchApi.Controllers
+namespace Informa.Insights.SearchApi.Controllers.Implementations
 {
     internal class LookupControllerImpl
     {

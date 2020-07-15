@@ -31,7 +31,7 @@ namespace Informa.Insights.SearchApi.Client.Client
         /// Version of the package.
         /// </summary>
         /// <value>Version of the package.</value>
-        public const string Version = "0.0.6";
+        public const string Version = "0.0.7";
 
         /// <summary>
         /// Identifier for ISO 8601 DateTime Format
@@ -96,7 +96,7 @@ namespace Informa.Insights.SearchApi.Client.Client
         [System.Diagnostics.CodeAnalysis.SuppressMessage("ReSharper", "VirtualMemberCallInConstructor")]
         public Configuration()
         {
-            UserAgent = "OpenAPI-Generator/0.0.6/csharp";
+            UserAgent = "OpenAPI-Generator/0.0.7/csharp";
             BasePath = "https://api.insights.com/v1";
             DefaultHeaders = new ConcurrentDictionary<string, string>();
             ApiKey = new ConcurrentDictionary<string, string>();
@@ -351,7 +351,7 @@ namespace Informa.Insights.SearchApi.Client.Client
             String report = "C# SDK (Informa.Insights.SearchApi.Client) Debug Report:\n";
             report += "    OS: " + System.Runtime.InteropServices.RuntimeInformation.OSDescription + "\n";
             report += "    Version of the API: 0.0.6\n";
-            report += "    SDK Package Version: 0.0.6\n";
+            report += "    SDK Package Version: 0.0.7\n";
 
             return report;
         }

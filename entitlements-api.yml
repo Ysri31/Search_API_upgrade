@@ -1,0 +1,113 @@
+openapi: '3.0.0'
+info: 
+  contact:
+    email: leander.vanderbijl@informa.com
+    name: Leander Vanderbijl
+  description: Api description for entitlements queries to the insights platform
+  title: Insights Entitlements API
+  version: 0.0.1
+servers:
+  - url: https://api.insights.com/{basePath}/web/entitlements
+    variables:
+      basePath:
+        default: v1
+    description: Prod entitlements api
+security:
+  - insights_entitlements_auth:
+    - read:insights_entitlements
+components:
+  securitySchemes:
+    insights_entitlements_auth:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: "0.1"
+          scopes:
+            read:insights_entitlements: read
+  schemas:
+    GetEntitledContentRequest:
+      title: Query object to get entitlements
+      description: An array of entitlement codes which the user has been granted
+      type: object
+      properties:
+        EntitlementCodes:
+          description: An array of entitlement codes which the user has been granted
+          type: array
+          maxItems: 500
+          items:
+            type: string
+            maxLength: 512
+            pattern: '^[a-zA-Z\s]*$'
+    GetEntitledContentResponse:
+      title: Entitled content query responses
+      description: An array of the allow content for a given application that can be delivered to a user
+      type: object
+      additionalProperties: false
+      properties:
+        allowedEntitlements:
+          type: array
+          maxItems: 500
+          items:
+            $ref: "#/components/schemas/ExternalApplicationContent"
+    ExternalApplicationContent:
+      title: DTO object for external application entitlements
+      type: object
+      additionalProperties: false
+      properties:
+        externalApplicationContentId:
+          type: string
+        insightsAssetId:
+          type: string
+        insightsAssetFamilyId:
+          type: string
+        insightsProductId:
+          description: in the case that an asset family has an association to multiple products, the first product that gave the user access will be shown
+          type: string
+    Error:
+      title: Application Error
+      type: object
+      additionalProperties: false
+      properties:
+        errorCode:
+          type: integer
+        errorMessage:
+          type: string
+          maxLength: 1024
+        stackTrace:
+          type: string
+  responses:
+    Error:
+      description: Unspecific error
+      content:
+        'application/json':
+          schema:
+            $ref: '#/components/schemas/Error'
+paths:
+  /deliverysource/{deliverySourceId}/contents:
+    description: Query allowed entitlements for an external application
+    parameters:
+      - name: deliverySourceId
+        in: path
+        required: true
+        schema:
+          type: string
+    post:
+      tags:
+        - entitlements
+      security:
+        - insights_entitlements: [read:insights_entitlements]
+      requestBody:
+        content:
+          'application/json':
+            schema:
+              $ref: "#/components/schemas/GetEntitledContentRequest"
+      responses:
+        '200':
+          description: Response object for GetEntitlementsRequest
+          content:
+            'application/json':
+              schema:
+                $ref: "#/components/schemas/GetEntitledContentResponse"
+        'default':
+          $ref: '#/components/responses/Error'
+

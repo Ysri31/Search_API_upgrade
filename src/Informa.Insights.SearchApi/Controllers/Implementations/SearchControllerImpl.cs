@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
-namespace Informa.Insights.SearchApi.Controllers
+namespace Informa.Insights.SearchApi.Controllers.Implementations
 {
     internal class SearchControllerImpl
     {
@@ -73,7 +73,6 @@ namespace Informa.Insights.SearchApi.Controllers
             return response;
         }
 
-        /// <param name="searchQuery"></param>
         /// <param name="searchQuery"></param>
         /// <returns></returns>
         private bool IsContentIdQuery(string searchQuery)

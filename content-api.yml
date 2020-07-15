@@ -304,6 +304,8 @@ paths:
   /search:
     description: Query content
     post:
+      tags:
+        - search
       security:
         - cmscontent_auth: [read:cmscontent_auth]
       requestBody:
@@ -323,6 +325,8 @@ paths:
   /lookup:
     description: Lookup content title by Content ID, and verify existence
     post:
+      tags:
+        - search
       security:
         - cmscontent_auth: [read:cmscontent_auth]
       requestBody:
@@ -341,6 +345,8 @@ paths:
           $ref: '#/components/responses/Error'
   /taxonomy:
     get:
+      tags:
+        - taxonomy
       description: return a list of taxonomy labels
       security:
         - cmscontent_auth: [read:cmscontent_auth]
@@ -355,6 +361,8 @@ paths:
           $ref: '#/components/responses/Error'               
   /taxonomy/{taxonomyId}:
     get:
+      tags:
+        - taxonomy
       description: returns a set of available filter options for the filter type
       security:
         - cmscontent_auth: [read:cmscontent_auth]
@@ -372,6 +380,8 @@ paths:
   /b2bSearch:
     description: Query content for B2B API
     post:
+      tags:
+        - search
       requestBody:
         content:
           'application/json':
