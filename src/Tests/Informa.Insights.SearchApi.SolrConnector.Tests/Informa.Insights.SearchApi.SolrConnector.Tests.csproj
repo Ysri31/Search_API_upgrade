@@ -13,4 +13,14 @@
     <PackageReference Include="coverlet.collector" Version="1.2.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\..\Informa.Insights.SearchApi.SolrConnector\Informa.Insights.SearchApi.SolrConnector.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="AssetsJson.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
 </Project>

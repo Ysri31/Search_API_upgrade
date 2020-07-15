@@ -1,0 +1,15 @@
+﻿{
+  "asset_1": {
+    "name": "###",
+    "url": "###",
+    "type": "binary"
+  },
+  "asset_2": {
+    "name": "Trax Sample",
+    "url": "https://apps.omdia.com/Trax?dsid=1234",
+    "type": "Trax",
+    "externalAppName": "Trax",
+    "externalAppUrlTemplate": "https://apps.omdia.com/Trax?dsid={id}",
+    "externalAppId": "1234"
+  }
+}

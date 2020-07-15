@@ -15,15 +15,6 @@ namespace Informa.Insights.SearchApi.SolrConnector
 
         private readonly ISolrOperations<IndexedContent> _solr;
 
-        /// <summary>
-        /// Standard Query Options.
-        /// Return up to 1000 results.
-        /// </summary>
-        private readonly QueryOptions StandardQueryOptions = new QueryOptions()
-        {
-            Rows = 1000
-        };
-
         public ContentSearch(ISolrOperations<IndexedContent> solr)
         {
             _solr = solr;
@@ -102,7 +93,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
             {
                 var trimmedQuery = id.Trim();
                 var q = new SolrQueryByField("article_number_t", trimmedQuery);
-                var results = await _solr.QueryAsync(q, StandardQueryOptions);
+                var results = await _solr.QueryAsync(q, SolrConfig.StandardQueryOptions);
                 var contentResults = results.ConvertToContentResults();
                 return contentResults;
             }
@@ -145,7 +136,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
         private async Task<List<ContentResult>> QuerySolrForContentResults(string query)
         {
             var solrQuery = new SolrQuery(query);
-            var results = await _solr.QueryAsync(solrQuery, StandardQueryOptions);
+            var results = await _solr.QueryAsync(solrQuery, SolrConfig.StandardQueryOptions);
             var contentResults = results.ConvertToContentResults();
             return contentResults;
         }
@@ -168,7 +159,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
                 var queryList = contentIds.Select(id => $"article_number_t:{id.Trim()}");
                 var query = string.Join(" OR ", queryList);
                 var solrQuery = new SolrQuery(query);
-                var results = await _solr.QueryAsync(solrQuery, StandardQueryOptions);
+                var results = await _solr.QueryAsync(solrQuery, SolrConfig.StandardQueryOptions);
                 var contentResults = results.ConvertToContentLookupResults();
                 AddMissingContentIds(contentResults, contentIds);
                 return contentResults;
@@ -264,7 +255,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
             // must have an article number
             var query = $"modified_date_tdt:[{formattedStartDate} TO {formattedEndDate}] AND article_number_t:*";
             var solrQuery = new SolrQuery(query);
-            var solrUpdatedResults = await _solr.QueryAsync(solrQuery, StandardQueryOptions);
+            var solrUpdatedResults = await _solr.QueryAsync(solrQuery, SolrConfig.StandardQueryOptions);
             var updatedContent = solrUpdatedResults.ConvertToB2BUpdatedContent();
             return updatedContent;
         }
@@ -287,5 +278,4 @@ namespace Informa.Insights.SearchApi.SolrConnector
         #endregion
 
     }
-
 }

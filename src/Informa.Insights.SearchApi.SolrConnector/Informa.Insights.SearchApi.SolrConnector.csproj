@@ -10,6 +10,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Informa.Insights.EntitlementsApi.Models\Informa.Insights.EntitlementsApi.Models.csproj" />
     <ProjectReference Include="..\Informa.Insights.SearchApi.Models\Informa.Insights.SearchApi.Models.csproj" />
   </ItemGroup>
 

@@ -1,4 +1,6 @@
-﻿using Informa.Insights.SearchApi.Models;
+﻿using Informa.Insights.EntitlementsApi.Models;
+using Informa.Insights.SearchApi.Models;
+using Newtonsoft.Json.Linq;
 using SolrNet;
 using System;
 using System.Collections.Generic;
@@ -90,5 +92,48 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         }
 
 
+        public static List<ExternalApplicationContent> ConvertToExternalApplicationContent(this SolrQueryResults<EntitlementContent> results, string externalAppName)
+        {
+            var contentResults = new List<ExternalApplicationContent>();
+            foreach (var result in results)
+            {
+                // There may be more than one asset in each result
+                foreach (var asset in result.GetExternalAssets(externalAppName))
+                {
+                    contentResults.Add(new ExternalApplicationContent()
+                    {
+                        ExternalApplicationContentId = asset.ExternalAppID,
+                        InsightsAssetFamilyId = result.AssetFamilyID,
+                        InsightsAssetId = result.PrimaryProductID,
+                        InsightsProductId = string.Empty // see below
+                        /*
+                         * Vanderbijl, Leander
+                         * For product id, you'll have to query that separately too - 
+                         * for each asset family, get the first PRoduct ID that gave the user access 
+                         * and then query for the product page that has that product id
+                         * 
+                         * (interested to know if we're actually storing product pages in solr... 
+                         * if not, we might need to query from sitecore...)
+                         */
+                    });
+                }
+            }
+            return contentResults;
+        }
+
+        /// <summary>
+        /// Gets all the External Assets that match <paramref name="externalAppName"/>
+        /// </summary>
+        /// <param name="externalAppName"></param>
+        /// <returns></returns>
+        public static IEnumerable<ExternalAppAsset> GetExternalAssets(string assetsJson, string externalAppName)
+        {
+            var assets = JObject.Parse(assetsJson);
+            var externalAppAssets = assets.Values()
+                .Select(item => item.ToObject<ExternalAppAsset>())
+                .Where(asset => externalAppName.Equals(asset.ExternalAppName, StringComparison.OrdinalIgnoreCase))
+                .ToList();
+            return externalAppAssets;
+        }
     }
 }
