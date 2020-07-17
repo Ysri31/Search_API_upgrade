@@ -24,7 +24,7 @@ namespace Informa.Insights.SearchApi.Client.Api
     /// <summary>
     /// Represents a collection of functions to interact with the API endpoints
     /// </summary>
-    public interface IDefaultApiSync : IApiAccessor
+    public interface ISearchApiSync : IApiAccessor
     {
         #region Synchronous Operations
         /// <summary>
@@ -90,53 +90,13 @@ namespace Informa.Insights.SearchApi.Client.Api
         /// <param name="contentQuery"> (optional)</param>
         /// <returns>ApiResponse of ContentQueryResponse</returns>
         ApiResponse<ContentQueryResponse> SearchPostWithHttpInfo (ContentQuery contentQuery = default(ContentQuery));
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <remarks>
-        /// return a list of taxonomy labels
-        /// </remarks>
-        /// <exception cref="Informa.Insights.SearchApi.Client.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <returns>TaxonomyResponse</returns>
-        TaxonomyResponse TaxonomyGet ();
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <remarks>
-        /// return a list of taxonomy labels
-        /// </remarks>
-        /// <exception cref="Informa.Insights.SearchApi.Client.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <returns>ApiResponse of TaxonomyResponse</returns>
-        ApiResponse<TaxonomyResponse> TaxonomyGetWithHttpInfo ();
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <remarks>
-        /// returns a set of available filter options for the filter type
-        /// </remarks>
-        /// <exception cref="Informa.Insights.SearchApi.Client.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="taxonomyId"></param>
-        /// <returns>TaxonomyValuesResponse</returns>
-        TaxonomyValuesResponse TaxonomyTaxonomyIdGet (int taxonomyId);
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <remarks>
-        /// returns a set of available filter options for the filter type
-        /// </remarks>
-        /// <exception cref="Informa.Insights.SearchApi.Client.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="taxonomyId"></param>
-        /// <returns>ApiResponse of TaxonomyValuesResponse</returns>
-        ApiResponse<TaxonomyValuesResponse> TaxonomyTaxonomyIdGetWithHttpInfo (int taxonomyId);
         #endregion Synchronous Operations
     }
 
     /// <summary>
     /// Represents a collection of functions to interact with the API endpoints
     /// </summary>
-    public interface IDefaultApiAsync : IApiAccessor
+    public interface ISearchApiAsync : IApiAccessor
     {
         #region Asynchronous Operations
         /// <summary>
@@ -202,53 +162,13 @@ namespace Informa.Insights.SearchApi.Client.Api
         /// <param name="contentQuery"> (optional)</param>
         /// <returns>Task of ApiResponse (ContentQueryResponse)</returns>
         System.Threading.Tasks.Task<ApiResponse<ContentQueryResponse>> SearchPostAsyncWithHttpInfo (ContentQuery contentQuery = default(ContentQuery));
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <remarks>
-        /// return a list of taxonomy labels
-        /// </remarks>
-        /// <exception cref="Informa.Insights.SearchApi.Client.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <returns>Task of TaxonomyResponse</returns>
-        System.Threading.Tasks.Task<TaxonomyResponse> TaxonomyGetAsync ();
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <remarks>
-        /// return a list of taxonomy labels
-        /// </remarks>
-        /// <exception cref="Informa.Insights.SearchApi.Client.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <returns>Task of ApiResponse (TaxonomyResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<TaxonomyResponse>> TaxonomyGetAsyncWithHttpInfo ();
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <remarks>
-        /// returns a set of available filter options for the filter type
-        /// </remarks>
-        /// <exception cref="Informa.Insights.SearchApi.Client.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="taxonomyId"></param>
-        /// <returns>Task of TaxonomyValuesResponse</returns>
-        System.Threading.Tasks.Task<TaxonomyValuesResponse> TaxonomyTaxonomyIdGetAsync (int taxonomyId);
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <remarks>
-        /// returns a set of available filter options for the filter type
-        /// </remarks>
-        /// <exception cref="Informa.Insights.SearchApi.Client.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="taxonomyId"></param>
-        /// <returns>Task of ApiResponse (TaxonomyValuesResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<TaxonomyValuesResponse>> TaxonomyTaxonomyIdGetAsyncWithHttpInfo (int taxonomyId);
         #endregion Asynchronous Operations
     }
 
     /// <summary>
     /// Represents a collection of functions to interact with the API endpoints
     /// </summary>
-    public interface IDefaultApi : IDefaultApiSync, IDefaultApiAsync
+    public interface ISearchApi : ISearchApiSync, ISearchApiAsync
     {
 
     }
@@ -256,23 +176,23 @@ namespace Informa.Insights.SearchApi.Client.Api
     /// <summary>
     /// Represents a collection of functions to interact with the API endpoints
     /// </summary>
-    public partial class DefaultApi : IDefaultApi
+    public partial class SearchApi : ISearchApi
     {
         private Informa.Insights.SearchApi.Client.Client.ExceptionFactory _exceptionFactory = (name, response) => null;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DefaultApi"/> class.
+        /// Initializes a new instance of the <see cref="SearchApi"/> class.
         /// </summary>
         /// <returns></returns>
-        public DefaultApi() : this((string) null)
+        public SearchApi() : this((string) null)
         {
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DefaultApi"/> class.
+        /// Initializes a new instance of the <see cref="SearchApi"/> class.
         /// </summary>
         /// <returns></returns>
-        public DefaultApi(String basePath)
+        public SearchApi(String basePath)
         {
             this.Configuration = Informa.Insights.SearchApi.Client.Client.Configuration.MergeConfigurations(
                 Informa.Insights.SearchApi.Client.Client.GlobalConfiguration.Instance,
@@ -284,12 +204,12 @@ namespace Informa.Insights.SearchApi.Client.Api
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DefaultApi"/> class
+        /// Initializes a new instance of the <see cref="SearchApi"/> class
         /// using Configuration object
         /// </summary>
         /// <param name="configuration">An instance of Configuration</param>
         /// <returns></returns>
-        public DefaultApi(Informa.Insights.SearchApi.Client.Client.Configuration configuration)
+        public SearchApi(Informa.Insights.SearchApi.Client.Client.Configuration configuration)
         {
             if (configuration == null) throw new ArgumentNullException("configuration");
 
@@ -303,13 +223,13 @@ namespace Informa.Insights.SearchApi.Client.Api
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DefaultApi"/> class
+        /// Initializes a new instance of the <see cref="SearchApi"/> class
         /// using a Configuration object and client instance.
         /// </summary>
         /// <param name="client">The client interface for synchronous API access.</param>
         /// <param name="asyncClient">The client interface for asynchronous API access.</param>
         /// <param name="configuration">The configuration object.</param>
-        public DefaultApi(Informa.Insights.SearchApi.Client.Client.ISynchronousClient client,Informa.Insights.SearchApi.Client.Client.IAsynchronousClient asyncClient, Informa.Insights.SearchApi.Client.Client.IReadableConfiguration configuration)
+        public SearchApi(Informa.Insights.SearchApi.Client.Client.ISynchronousClient client,Informa.Insights.SearchApi.Client.Client.IAsynchronousClient asyncClient, Informa.Insights.SearchApi.Client.Client.IReadableConfiguration configuration)
         {
             if(client == null) throw new ArgumentNullException("client");
             if(asyncClient == null) throw new ArgumentNullException("asyncClient");
@@ -713,234 +633,6 @@ namespace Informa.Insights.SearchApi.Client.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("SearchPost", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
-        ///  return a list of taxonomy labels
-        /// </summary>
-        /// <exception cref="Informa.Insights.SearchApi.Client.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <returns>TaxonomyResponse</returns>
-        public TaxonomyResponse TaxonomyGet ()
-        {
-             Informa.Insights.SearchApi.Client.Client.ApiResponse<TaxonomyResponse> localVarResponse = TaxonomyGetWithHttpInfo();
-             return localVarResponse.Data;
-        }
-
-        /// <summary>
-        ///  return a list of taxonomy labels
-        /// </summary>
-        /// <exception cref="Informa.Insights.SearchApi.Client.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <returns>ApiResponse of TaxonomyResponse</returns>
-        public Informa.Insights.SearchApi.Client.Client.ApiResponse< TaxonomyResponse > TaxonomyGetWithHttpInfo ()
-        {
-            Informa.Insights.SearchApi.Client.Client.RequestOptions localVarRequestOptions = new Informa.Insights.SearchApi.Client.Client.RequestOptions();
-
-            String[] _contentTypes = new String[] {
-            };
-
-            // to determine the Accept header
-            String[] _accepts = new String[] {
-                "application/json"
-            };
-
-            var localVarContentType = Informa.Insights.SearchApi.Client.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = Informa.Insights.SearchApi.Client.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-
-            // authentication (cmscontent_auth) required
-            // oauth required
-            if (!String.IsNullOrEmpty(this.Configuration.AccessToken))
-            {
-                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
-            }
-
-            // make the HTTP request
-            var localVarResponse = this.Client.Get< TaxonomyResponse >("/taxonomy", localVarRequestOptions, this.Configuration);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("TaxonomyGet", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
-        ///  return a list of taxonomy labels
-        /// </summary>
-        /// <exception cref="Informa.Insights.SearchApi.Client.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <returns>Task of TaxonomyResponse</returns>
-        public async System.Threading.Tasks.Task<TaxonomyResponse> TaxonomyGetAsync ()
-        {
-             Informa.Insights.SearchApi.Client.Client.ApiResponse<TaxonomyResponse> localVarResponse = await TaxonomyGetAsyncWithHttpInfo();
-             return localVarResponse.Data;
-
-        }
-
-        /// <summary>
-        ///  return a list of taxonomy labels
-        /// </summary>
-        /// <exception cref="Informa.Insights.SearchApi.Client.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <returns>Task of ApiResponse (TaxonomyResponse)</returns>
-        public async System.Threading.Tasks.Task<Informa.Insights.SearchApi.Client.Client.ApiResponse<TaxonomyResponse>> TaxonomyGetAsyncWithHttpInfo ()
-        {
-
-            Informa.Insights.SearchApi.Client.Client.RequestOptions localVarRequestOptions = new Informa.Insights.SearchApi.Client.Client.RequestOptions();
-
-            String[] _contentTypes = new String[] {
-            };
-
-            // to determine the Accept header
-            String[] _accepts = new String[] {
-                "application/json"
-            };
-            
-            foreach (var _contentType in _contentTypes)
-                localVarRequestOptions.HeaderParameters.Add("Content-Type", _contentType);
-            
-            foreach (var _accept in _accepts)
-                localVarRequestOptions.HeaderParameters.Add("Accept", _accept);
-            
-
-            // authentication (cmscontent_auth) required
-            // oauth required
-            if (!String.IsNullOrEmpty(this.Configuration.AccessToken))
-            {
-                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
-            }
-
-            // make the HTTP request
-
-            var localVarResponse = await this.AsynchronousClient.GetAsync<TaxonomyResponse>("/taxonomy", localVarRequestOptions, this.Configuration);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("TaxonomyGet", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
-        ///  returns a set of available filter options for the filter type
-        /// </summary>
-        /// <exception cref="Informa.Insights.SearchApi.Client.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="taxonomyId"></param>
-        /// <returns>TaxonomyValuesResponse</returns>
-        public TaxonomyValuesResponse TaxonomyTaxonomyIdGet (int taxonomyId)
-        {
-             Informa.Insights.SearchApi.Client.Client.ApiResponse<TaxonomyValuesResponse> localVarResponse = TaxonomyTaxonomyIdGetWithHttpInfo(taxonomyId);
-             return localVarResponse.Data;
-        }
-
-        /// <summary>
-        ///  returns a set of available filter options for the filter type
-        /// </summary>
-        /// <exception cref="Informa.Insights.SearchApi.Client.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="taxonomyId"></param>
-        /// <returns>ApiResponse of TaxonomyValuesResponse</returns>
-        public Informa.Insights.SearchApi.Client.Client.ApiResponse< TaxonomyValuesResponse > TaxonomyTaxonomyIdGetWithHttpInfo (int taxonomyId)
-        {
-            Informa.Insights.SearchApi.Client.Client.RequestOptions localVarRequestOptions = new Informa.Insights.SearchApi.Client.Client.RequestOptions();
-
-            String[] _contentTypes = new String[] {
-            };
-
-            // to determine the Accept header
-            String[] _accepts = new String[] {
-                "application/json"
-            };
-
-            var localVarContentType = Informa.Insights.SearchApi.Client.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = Informa.Insights.SearchApi.Client.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            localVarRequestOptions.PathParameters.Add("taxonomyId", Informa.Insights.SearchApi.Client.Client.ClientUtils.ParameterToString(taxonomyId)); // path parameter
-
-            // authentication (cmscontent_auth) required
-            // oauth required
-            if (!String.IsNullOrEmpty(this.Configuration.AccessToken))
-            {
-                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
-            }
-
-            // make the HTTP request
-            var localVarResponse = this.Client.Get< TaxonomyValuesResponse >("/taxonomy/{taxonomyId}", localVarRequestOptions, this.Configuration);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("TaxonomyTaxonomyIdGet", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
-        ///  returns a set of available filter options for the filter type
-        /// </summary>
-        /// <exception cref="Informa.Insights.SearchApi.Client.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="taxonomyId"></param>
-        /// <returns>Task of TaxonomyValuesResponse</returns>
-        public async System.Threading.Tasks.Task<TaxonomyValuesResponse> TaxonomyTaxonomyIdGetAsync (int taxonomyId)
-        {
-             Informa.Insights.SearchApi.Client.Client.ApiResponse<TaxonomyValuesResponse> localVarResponse = await TaxonomyTaxonomyIdGetAsyncWithHttpInfo(taxonomyId);
-             return localVarResponse.Data;
-
-        }
-
-        /// <summary>
-        ///  returns a set of available filter options for the filter type
-        /// </summary>
-        /// <exception cref="Informa.Insights.SearchApi.Client.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="taxonomyId"></param>
-        /// <returns>Task of ApiResponse (TaxonomyValuesResponse)</returns>
-        public async System.Threading.Tasks.Task<Informa.Insights.SearchApi.Client.Client.ApiResponse<TaxonomyValuesResponse>> TaxonomyTaxonomyIdGetAsyncWithHttpInfo (int taxonomyId)
-        {
-
-            Informa.Insights.SearchApi.Client.Client.RequestOptions localVarRequestOptions = new Informa.Insights.SearchApi.Client.Client.RequestOptions();
-
-            String[] _contentTypes = new String[] {
-            };
-
-            // to determine the Accept header
-            String[] _accepts = new String[] {
-                "application/json"
-            };
-            
-            foreach (var _contentType in _contentTypes)
-                localVarRequestOptions.HeaderParameters.Add("Content-Type", _contentType);
-            
-            foreach (var _accept in _accepts)
-                localVarRequestOptions.HeaderParameters.Add("Accept", _accept);
-            
-            localVarRequestOptions.PathParameters.Add("taxonomyId", Informa.Insights.SearchApi.Client.Client.ClientUtils.ParameterToString(taxonomyId)); // path parameter
-
-            // authentication (cmscontent_auth) required
-            // oauth required
-            if (!String.IsNullOrEmpty(this.Configuration.AccessToken))
-            {
-                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
-            }
-
-            // make the HTTP request
-
-            var localVarResponse = await this.AsynchronousClient.GetAsync<TaxonomyValuesResponse>("/taxonomy/{taxonomyId}", localVarRequestOptions, this.Configuration);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("TaxonomyTaxonomyIdGet", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

@@ -124,7 +124,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         public string Group { get; set; }
 
         /// <summary>
-        /// Name = content title
+        /// Name = content title (sometimes)
         /// </summary>
         [SolrField("_name")]
         public string Name { get; set; }

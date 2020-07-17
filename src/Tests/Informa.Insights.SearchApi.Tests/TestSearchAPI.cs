@@ -21,7 +21,7 @@ namespace Informa.Insights.SearchApi.Tests
         public void SearchByContentIDReturnsCorrectResult()
         {
             var queryContentId = "OM984902";
-            var searchController = GetDefaultApiController();
+            var searchController = GetSearchApiController();
             var contentQuery = new ContentQuery()
             {
                 SearchQuery = queryContentId
@@ -38,7 +38,7 @@ namespace Informa.Insights.SearchApi.Tests
         public void SearchByTitleReturnsCorrectResult()
         {
             var searchQuery = "battery";
-            var searchController = GetDefaultApiController();
+            var searchController = GetSearchApiController();
 
             var contentQuery = new ContentQuery()
             {
@@ -74,10 +74,10 @@ namespace Informa.Insights.SearchApi.Tests
             return null;
         }
 
-        private DefaultApiController GetDefaultApiController()
+        private SearchApiController GetSearchApiController()
         {
             var solrContentSearch = ServiceProvider.GetService<ContentSearch>();
-            var searchController = new DefaultApiController(solrContentSearch);
+            var searchController = new SearchApiController(solrContentSearch);
             return searchController;
         }
     }
