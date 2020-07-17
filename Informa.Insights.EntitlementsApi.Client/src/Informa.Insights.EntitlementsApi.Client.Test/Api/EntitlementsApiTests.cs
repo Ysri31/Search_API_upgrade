@@ -32,11 +32,11 @@ namespace Informa.Insights.EntitlementsApi.Client.Test
     /// </remarks>
     public class EntitlementsApiTests : IDisposable
     {
-        private EntitlementsApi instance;
+        private Api.EntitlementsApi instance;
 
         public EntitlementsApiTests()
         {
-            instance = new EntitlementsApi();
+            instance = new Api.EntitlementsApi();
         }
 
         public void Dispose()
