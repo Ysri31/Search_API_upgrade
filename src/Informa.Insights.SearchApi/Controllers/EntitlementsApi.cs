@@ -18,6 +18,11 @@ using Swashbuckle.AspNetCore.SwaggerGen;
 using Newtonsoft.Json;
 using Informa.Insights.SearchApi.Attributes;
 using Informa.Insights.EntitlementsApi.Models;
+using Informa.Insights.SearchApi.SolrConnector;
+using Informa.Insights.SearchApi.Controllers.Implementations;
+using System.Threading.Tasks;
+using System.Linq;
+using Informa.Insights.SearchApi.Config;
 
 namespace Informa.Insights.EntitlementsApi.Controllers
 { 
@@ -26,7 +31,18 @@ namespace Informa.Insights.EntitlementsApi.Controllers
     /// </summary>
     [ApiController]
     public class EntitlementsApiController : ControllerBase
-    { 
+    {
+        readonly IEntitlementSearch _entitlementsSearch;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="entitlementsSearch"></param>
+        public EntitlementsApiController(IEntitlementSearch entitlementsSearch)
+        {
+            _entitlementsSearch = entitlementsSearch;
+        }
+
         /// <summary>
         /// 
         /// </summary>
@@ -40,8 +56,32 @@ namespace Informa.Insights.EntitlementsApi.Controllers
         [SwaggerOperation("DeliverysourceDeliverySourceIdContentsPost")]
         [SwaggerResponse(statusCode: 200, type: typeof(GetEntitledContentResponse), description: "Response object for GetEntitlementsRequest")]
         [SwaggerResponse(statusCode: 0, type: typeof(Error), description: "Unspecific error")]
-        public virtual IActionResult DeliverysourceDeliverySourceIdContentsPost([FromRoute][Required]string deliverySourceId, [FromBody]GetEntitledContentRequest getEntitledContentRequest)
-        { 
+        public virtual async Task<IActionResult> DeliverysourceDeliverySourceIdContentsPost([FromRoute][Required]string deliverySourceId, [FromBody]GetEntitledContentRequest getEntitledContentRequest)
+        {
+            // check the request
+            if (string.IsNullOrWhiteSpace(deliverySourceId))
+            {
+                return BadRequest("deliverySourceId field is required.");
+            }
+
+            if (getEntitledContentRequest == null ||
+                getEntitledContentRequest.EntitlementCodes == null ||
+                !getEntitledContentRequest.EntitlementCodes.Any())
+            {
+                return BadRequest("EntitlementCodes are required.");
+            }
+
+            if (getEntitledContentRequest.EntitlementCodes.Count > AppSecrets.Instance.MaxEntitlementCodesCount)
+            {
+                return BadRequest($"Cannot lookup more than {AppSecrets.Instance.MaxContentIdLookupCount} Entitlement Codes.");
+            }
+
+
+            var entitlementsImpl = new EntitlementsControllerImpl(_entitlementsSearch);
+            var results = await entitlementsImpl.GetEntitledContent(deliverySourceId, getEntitledContentRequest.EntitlementCodes);
+            var response = new ObjectResult(results);
+            return response;
+
 
             //TODO: Uncomment the next line to return response 200 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
             // return StatusCode(200, default(GetEntitledContentResponse));

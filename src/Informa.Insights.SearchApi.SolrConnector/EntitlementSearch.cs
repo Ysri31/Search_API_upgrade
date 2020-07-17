@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace Informa.Insights.SearchApi.SolrConnector
 {
-    public class EntitlementSearch
+    public class EntitlementSearch : IEntitlementSearch
     {
 
         private readonly ISolrOperations<EntitlementContent> _solr;
@@ -24,11 +24,12 @@ namespace Informa.Insights.SearchApi.SolrConnector
         #region Content Query
 
         /// <summary>
-        /// Performs a query where the content ID matches <paramref name="id"/>
-        /// OR the content Title contains <paramref name="title"/>.
+        /// Gets all the External Application Content
+        /// for the <paramref name="deliverySourceId"/> app
+        /// associated with <paramref name="entitlementCodes"/>.
         /// </summary>
         /// <param name="deliverySourceId">External application identifier. Ex. "Trax"</param>
-        /// <param name="entitlementCodes"></param>
+        /// <param name="entitlementCodes">List of entitlement codes</param>
         /// <returns></returns>
         public async Task<List<ExternalApplicationContent>> GetEntitledExternalApplicationContent(string deliverySourceId, List<string> entitlementCodes)
         {
@@ -41,7 +42,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
             try
             {
                 // wrap each code in quotes to do an equals comparison
-                var addOnCodes = string.Join(", ", entitlementCodes.Select(code=> $"'{code}'"));
+                var addOnCodes = string.Join(", ", entitlementCodes.Select(code => $"'{code}'"));
                 var trimmedAppName = deliverySourceId.Trim();
                 // q=*:*&fq=addon_code_sm:('Code1', 'Code2') AND externalAppName:('Trax', ‘Forecaster’)
                 var query = $"*:*&fq=addon_code_sm:({addOnCodes}) AND externalAppName:('{trimmedAppName}')";

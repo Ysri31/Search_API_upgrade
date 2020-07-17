@@ -68,6 +68,8 @@ namespace Informa.Insights.SearchApi
             services.AddSolrNet<EntitlementContent>(AppSecrets.EntitlementsSolrBaseUri);
             services.AddScoped<ContentSearch>();
 
+            services.AddScoped<IEntitlementSearch, MockEntitlementSearch>();
+
             // Add framework services.
             services
                 // Don't need the full MVC stack for an API, see https://andrewlock.net/comparing-startup-between-the-asp-net-core-3-templates/
