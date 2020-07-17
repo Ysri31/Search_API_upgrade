@@ -7,7 +7,7 @@
     },
     "description" : "API description for content queries to the insights authoring (cms) platform",
     "title" : "Informa Insights CMS Search API",
-    "version" : "0.0.3"
+    "version" : "0.1.2"
   },
   "servers" : [ {
     "description" : "Prod Content API",
@@ -58,7 +58,8 @@
         },
         "security" : [ {
           "cmscontent_auth" : [ "read:cmscontent_auth" ]
-        } ]
+        } ],
+        "tags" : [ "search" ]
       }
     },
     "/lookup" : {
@@ -97,7 +98,8 @@
         },
         "security" : [ {
           "cmscontent_auth" : [ "read:cmscontent_auth" ]
-        } ]
+        } ],
+        "tags" : [ "search" ]
       }
     },
     "/taxonomy" : {
@@ -127,7 +129,8 @@
         },
         "security" : [ {
           "cmscontent_auth" : [ "read:cmscontent_auth" ]
-        } ]
+        } ],
+        "tags" : [ "taxonomy" ]
       }
     },
     "/taxonomy/{taxonomyId}" : {
@@ -167,7 +170,45 @@
         },
         "security" : [ {
           "cmscontent_auth" : [ "read:cmscontent_auth" ]
-        } ]
+        } ],
+        "tags" : [ "taxonomy" ]
+      }
+    },
+    "/b2bSearch" : {
+      "description" : "Query content for B2B API",
+      "post" : {
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/B2BContentQuery"
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/B2BContentQueryResponse"
+                }
+              }
+            },
+            "description" : "Response object for B2BContentQuery"
+          },
+          "default" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            },
+            "description" : "Unspecific error"
+          }
+        },
+        "tags" : [ "search" ]
       }
     }
   },
@@ -522,6 +563,444 @@
         },
         "title" : "response for getting list of taxonomy values"
       },
+      "B2BContentQuery" : {
+        "example" : {
+          "entitlements" : [ {
+            "code" : "code"
+          }, {
+            "code" : "code"
+          } ],
+          "endDate" : "endDate",
+          "startDate" : "startDate"
+        },
+        "properties" : {
+          "startDate" : {
+            "description" : "Start date for the date range of content to query. ISO-8601 format - YYYY-MM-DD",
+            "type" : "string"
+          },
+          "endDate" : {
+            "description" : "End date for the date range of content to query. ISO-8601 format - YYYY-MM-DD",
+            "type" : "string"
+          },
+          "entitlements" : {
+            "description" : "List of authorized entitlements for the request.",
+            "items" : {
+              "$ref" : "#/components/schemas/EntitlementCode"
+            },
+            "type" : "array"
+          }
+        },
+        "title" : "object to represent a B2B content query",
+        "type" : "object"
+      },
+      "EntitlementCode" : {
+        "example" : {
+          "code" : "code"
+        },
+        "properties" : {
+          "code" : {
+            "description" : "An entitlement code. Ex. AGRO",
+            "type" : "string"
+          }
+        },
+        "title" : "object to represent a single entitlement code",
+        "type" : "object"
+      },
+      "B2BContentQueryResponse" : {
+        "allOf" : [ {
+          "$ref" : "#/components/schemas/AbstractResponse"
+        } ],
+        "example" : {
+          "b2bContentResults" : {
+            "updatedContent" : [ {
+              "summary" : "summary",
+              "updateDate" : "updateDate",
+              "keywords" : [ "keywords", "keywords" ],
+              "contentId" : "contentId",
+              "Regions" : [ "Regions", "Regions" ],
+              "title" : "title",
+              "body" : "body",
+              "tempEntitlementCodes" : "tempEntitlementCodes",
+              "companies" : [ "companies", "companies" ],
+              "assets" : "assets",
+              "templateName" : "templateName",
+              "isParentArticle" : true,
+              "subtitle" : "subtitle",
+              "modifiedDate" : "modifiedDate",
+              "franceTelecomFacets" : [ "franceTelecomFacets", "franceTelecomFacets" ],
+              "publishedDate" : "publishedDate",
+              "contentType" : "contentType",
+              "authors" : [ "authors", "authors" ],
+              "serviceAreas" : [ "serviceAreas", "serviceAreas" ]
+            }, {
+              "summary" : "summary",
+              "updateDate" : "updateDate",
+              "keywords" : [ "keywords", "keywords" ],
+              "contentId" : "contentId",
+              "Regions" : [ "Regions", "Regions" ],
+              "title" : "title",
+              "body" : "body",
+              "tempEntitlementCodes" : "tempEntitlementCodes",
+              "companies" : [ "companies", "companies" ],
+              "assets" : "assets",
+              "templateName" : "templateName",
+              "isParentArticle" : true,
+              "subtitle" : "subtitle",
+              "modifiedDate" : "modifiedDate",
+              "franceTelecomFacets" : [ "franceTelecomFacets", "franceTelecomFacets" ],
+              "publishedDate" : "publishedDate",
+              "contentType" : "contentType",
+              "authors" : [ "authors", "authors" ],
+              "serviceAreas" : [ "serviceAreas", "serviceAreas" ]
+            }, {
+              "summary" : "summary",
+              "updateDate" : "updateDate",
+              "keywords" : [ "keywords", "keywords" ],
+              "contentId" : "contentId",
+              "Regions" : [ "Regions", "Regions" ],
+              "title" : "title",
+              "body" : "body",
+              "tempEntitlementCodes" : "tempEntitlementCodes",
+              "companies" : [ "companies", "companies" ],
+              "assets" : "assets",
+              "templateName" : "templateName",
+              "isParentArticle" : true,
+              "subtitle" : "subtitle",
+              "modifiedDate" : "modifiedDate",
+              "franceTelecomFacets" : [ "franceTelecomFacets", "franceTelecomFacets" ],
+              "publishedDate" : "publishedDate",
+              "contentType" : "contentType",
+              "authors" : [ "authors", "authors" ],
+              "serviceAreas" : [ "serviceAreas", "serviceAreas" ]
+            }, {
+              "summary" : "summary",
+              "updateDate" : "updateDate",
+              "keywords" : [ "keywords", "keywords" ],
+              "contentId" : "contentId",
+              "Regions" : [ "Regions", "Regions" ],
+              "title" : "title",
+              "body" : "body",
+              "tempEntitlementCodes" : "tempEntitlementCodes",
+              "companies" : [ "companies", "companies" ],
+              "assets" : "assets",
+              "templateName" : "templateName",
+              "isParentArticle" : true,
+              "subtitle" : "subtitle",
+              "modifiedDate" : "modifiedDate",
+              "franceTelecomFacets" : [ "franceTelecomFacets", "franceTelecomFacets" ],
+              "publishedDate" : "publishedDate",
+              "contentType" : "contentType",
+              "authors" : [ "authors", "authors" ],
+              "serviceAreas" : [ "serviceAreas", "serviceAreas" ]
+            }, {
+              "summary" : "summary",
+              "updateDate" : "updateDate",
+              "keywords" : [ "keywords", "keywords" ],
+              "contentId" : "contentId",
+              "Regions" : [ "Regions", "Regions" ],
+              "title" : "title",
+              "body" : "body",
+              "tempEntitlementCodes" : "tempEntitlementCodes",
+              "companies" : [ "companies", "companies" ],
+              "assets" : "assets",
+              "templateName" : "templateName",
+              "isParentArticle" : true,
+              "subtitle" : "subtitle",
+              "modifiedDate" : "modifiedDate",
+              "franceTelecomFacets" : [ "franceTelecomFacets", "franceTelecomFacets" ],
+              "publishedDate" : "publishedDate",
+              "contentType" : "contentType",
+              "authors" : [ "authors", "authors" ],
+              "serviceAreas" : [ "serviceAreas", "serviceAreas" ]
+            } ],
+            "deletedContent" : [ {
+              "contentId" : "contentId"
+            }, {
+              "contentId" : "contentId"
+            }, {
+              "contentId" : "contentId"
+            }, {
+              "contentId" : "contentId"
+            }, {
+              "contentId" : "contentId"
+            } ]
+          }
+        },
+        "properties" : {
+          "b2bContentResults" : {
+            "$ref" : "#/components/schemas/B2BContentResults"
+          }
+        },
+        "title" : "The list of queried content as a response",
+        "type" : "object"
+      },
+      "B2BContentResults" : {
+        "description" : "All updated and deleted documents",
+        "example" : {
+          "updatedContent" : [ {
+            "summary" : "summary",
+            "updateDate" : "updateDate",
+            "keywords" : [ "keywords", "keywords" ],
+            "contentId" : "contentId",
+            "Regions" : [ "Regions", "Regions" ],
+            "title" : "title",
+            "body" : "body",
+            "tempEntitlementCodes" : "tempEntitlementCodes",
+            "companies" : [ "companies", "companies" ],
+            "assets" : "assets",
+            "templateName" : "templateName",
+            "isParentArticle" : true,
+            "subtitle" : "subtitle",
+            "modifiedDate" : "modifiedDate",
+            "franceTelecomFacets" : [ "franceTelecomFacets", "franceTelecomFacets" ],
+            "publishedDate" : "publishedDate",
+            "contentType" : "contentType",
+            "authors" : [ "authors", "authors" ],
+            "serviceAreas" : [ "serviceAreas", "serviceAreas" ]
+          }, {
+            "summary" : "summary",
+            "updateDate" : "updateDate",
+            "keywords" : [ "keywords", "keywords" ],
+            "contentId" : "contentId",
+            "Regions" : [ "Regions", "Regions" ],
+            "title" : "title",
+            "body" : "body",
+            "tempEntitlementCodes" : "tempEntitlementCodes",
+            "companies" : [ "companies", "companies" ],
+            "assets" : "assets",
+            "templateName" : "templateName",
+            "isParentArticle" : true,
+            "subtitle" : "subtitle",
+            "modifiedDate" : "modifiedDate",
+            "franceTelecomFacets" : [ "franceTelecomFacets", "franceTelecomFacets" ],
+            "publishedDate" : "publishedDate",
+            "contentType" : "contentType",
+            "authors" : [ "authors", "authors" ],
+            "serviceAreas" : [ "serviceAreas", "serviceAreas" ]
+          }, {
+            "summary" : "summary",
+            "updateDate" : "updateDate",
+            "keywords" : [ "keywords", "keywords" ],
+            "contentId" : "contentId",
+            "Regions" : [ "Regions", "Regions" ],
+            "title" : "title",
+            "body" : "body",
+            "tempEntitlementCodes" : "tempEntitlementCodes",
+            "companies" : [ "companies", "companies" ],
+            "assets" : "assets",
+            "templateName" : "templateName",
+            "isParentArticle" : true,
+            "subtitle" : "subtitle",
+            "modifiedDate" : "modifiedDate",
+            "franceTelecomFacets" : [ "franceTelecomFacets", "franceTelecomFacets" ],
+            "publishedDate" : "publishedDate",
+            "contentType" : "contentType",
+            "authors" : [ "authors", "authors" ],
+            "serviceAreas" : [ "serviceAreas", "serviceAreas" ]
+          }, {
+            "summary" : "summary",
+            "updateDate" : "updateDate",
+            "keywords" : [ "keywords", "keywords" ],
+            "contentId" : "contentId",
+            "Regions" : [ "Regions", "Regions" ],
+            "title" : "title",
+            "body" : "body",
+            "tempEntitlementCodes" : "tempEntitlementCodes",
+            "companies" : [ "companies", "companies" ],
+            "assets" : "assets",
+            "templateName" : "templateName",
+            "isParentArticle" : true,
+            "subtitle" : "subtitle",
+            "modifiedDate" : "modifiedDate",
+            "franceTelecomFacets" : [ "franceTelecomFacets", "franceTelecomFacets" ],
+            "publishedDate" : "publishedDate",
+            "contentType" : "contentType",
+            "authors" : [ "authors", "authors" ],
+            "serviceAreas" : [ "serviceAreas", "serviceAreas" ]
+          }, {
+            "summary" : "summary",
+            "updateDate" : "updateDate",
+            "keywords" : [ "keywords", "keywords" ],
+            "contentId" : "contentId",
+            "Regions" : [ "Regions", "Regions" ],
+            "title" : "title",
+            "body" : "body",
+            "tempEntitlementCodes" : "tempEntitlementCodes",
+            "companies" : [ "companies", "companies" ],
+            "assets" : "assets",
+            "templateName" : "templateName",
+            "isParentArticle" : true,
+            "subtitle" : "subtitle",
+            "modifiedDate" : "modifiedDate",
+            "franceTelecomFacets" : [ "franceTelecomFacets", "franceTelecomFacets" ],
+            "publishedDate" : "publishedDate",
+            "contentType" : "contentType",
+            "authors" : [ "authors", "authors" ],
+            "serviceAreas" : [ "serviceAreas", "serviceAreas" ]
+          } ],
+          "deletedContent" : [ {
+            "contentId" : "contentId"
+          }, {
+            "contentId" : "contentId"
+          }, {
+            "contentId" : "contentId"
+          }, {
+            "contentId" : "contentId"
+          }, {
+            "contentId" : "contentId"
+          } ]
+        },
+        "properties" : {
+          "updatedContent" : {
+            "items" : {
+              "$ref" : "#/components/schemas/B2BUpdatedContent"
+            },
+            "maxItems" : 1000,
+            "type" : "array"
+          },
+          "deletedContent" : {
+            "items" : {
+              "$ref" : "#/components/schemas/B2BDeletedContent"
+            },
+            "maxItems" : 1000,
+            "type" : "array"
+          }
+        },
+        "type" : "object"
+      },
+      "B2BUpdatedContent" : {
+        "description" : "Updated documents",
+        "example" : {
+          "summary" : "summary",
+          "updateDate" : "updateDate",
+          "keywords" : [ "keywords", "keywords" ],
+          "contentId" : "contentId",
+          "Regions" : [ "Regions", "Regions" ],
+          "title" : "title",
+          "body" : "body",
+          "tempEntitlementCodes" : "tempEntitlementCodes",
+          "companies" : [ "companies", "companies" ],
+          "assets" : "assets",
+          "templateName" : "templateName",
+          "isParentArticle" : true,
+          "subtitle" : "subtitle",
+          "modifiedDate" : "modifiedDate",
+          "franceTelecomFacets" : [ "franceTelecomFacets", "franceTelecomFacets" ],
+          "publishedDate" : "publishedDate",
+          "contentType" : "contentType",
+          "authors" : [ "authors", "authors" ],
+          "serviceAreas" : [ "serviceAreas", "serviceAreas" ]
+        },
+        "properties" : {
+          "contentId" : {
+            "description" : "Content ID is Sitecore Article Number",
+            "type" : "string"
+          },
+          "title" : {
+            "description" : "Name of the article",
+            "type" : "string"
+          },
+          "subtitle" : {
+            "description" : "Subtitle of the article",
+            "type" : "string"
+          },
+          "authors" : {
+            "description" : "List of authors",
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array"
+          },
+          "summary" : {
+            "description" : "Article summary",
+            "type" : "string"
+          },
+          "body" : {
+            "description" : "Main content",
+            "type" : "string"
+          },
+          "contentType" : {
+            "description" : "Content Type is Facet",
+            "type" : "string"
+          },
+          "Regions" : {
+            "description" : "List of regions",
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array"
+          },
+          "companies" : {
+            "description" : "List of companies",
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array"
+          },
+          "publishedDate" : {
+            "description" : "Date when the article was initially published. ISO-8601",
+            "type" : "string"
+          },
+          "modifiedDate" : {
+            "description" : "Date when the article was last modified. ISO-8601",
+            "type" : "string"
+          },
+          "updateDate" : {
+            "description" : "Date when the article was last updated. ISO-8601",
+            "type" : "string"
+          },
+          "serviceAreas" : {
+            "description" : "List of service Areas",
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array"
+          },
+          "franceTelecomFacets" : {
+            "description" : "List of facets specific to France Telecom",
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array"
+          },
+          "assets" : {
+            "description" : "List asset links - JSON",
+            "type" : "string"
+          },
+          "isParentArticle" : {
+            "type" : "boolean"
+          },
+          "tempEntitlementCodes" : {
+            "description" : "This will be removed",
+            "type" : "string"
+          },
+          "keywords" : {
+            "description" : "List of keywords",
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array"
+          },
+          "templateName" : {
+            "description" : "Template Name",
+            "type" : "string"
+          }
+        },
+        "type" : "object"
+      },
+      "B2BDeletedContent" : {
+        "description" : "Deleted documents",
+        "example" : {
+          "contentId" : "contentId"
+        },
+        "properties" : {
+          "contentId" : {
+            "description" : "Content ID is Sitecore Article Number",
+            "type" : "string"
+          }
+        },
+        "type" : "object"
+      },
       "AbstractResponse" : {
         "additionalProperties" : false,
         "description" : "The base response object",
@@ -529,7 +1008,7 @@
           "propertyName" : "responseType"
         },
         "properties" : {
-          "succesful" : {
+          "successful" : {
             "type" : "boolean"
           },
           "errorCode" : {
