@@ -192,6 +192,21 @@ namespace Informa.Insights.SearchApi.Config
             }
         }
 
+        /// <summary>
+        /// Limits the number of Entitlement Codes to accept in an Entitlements request.
+        /// </summary>
+        public int MaxEntitlementCodesCount
+        {
+            get
+            {
+                var stringValue = GetValue(nameof(MaxEntitlementCodesCount));
+                if (int.TryParse(stringValue, out var intValue))
+                {
+                    return intValue;
+                }
+                return 500;
+            }
+        }
         #endregion
     }
 }
