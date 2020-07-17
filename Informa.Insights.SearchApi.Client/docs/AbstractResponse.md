@@ -4,7 +4,7 @@ The base response object
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Succesful** | **bool** |  | [optional] 
+**Successful** | **bool** |  | [optional] 
 **ErrorCode** | **string** |  | [optional] 
 **ErrorMessage** | **string** |  | [optional] 
 **ResponseType** | **string** |  | 
