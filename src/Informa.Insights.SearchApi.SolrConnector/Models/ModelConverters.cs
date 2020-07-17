@@ -104,17 +104,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
                     {
                         ExternalApplicationContentId = asset.ExternalAppID,
                         InsightsAssetFamilyId = result.AssetFamilyID,
-                        InsightsAssetId = result.PrimaryProductID,
-                        InsightsProductId = string.Empty // see below
-                        /*
-                         * Vanderbijl, Leander
-                         * For product id, you'll have to query that separately too - 
-                         * for each asset family, get the first PRoduct ID that gave the user access 
-                         * and then query for the product page that has that product id
-                         * 
-                         * (interested to know if we're actually storing product pages in solr... 
-                         * if not, we might need to query from sitecore...)
-                         */
+                        InsightsAssetId = result.PrimaryProductID
                     });
                 }
             }
