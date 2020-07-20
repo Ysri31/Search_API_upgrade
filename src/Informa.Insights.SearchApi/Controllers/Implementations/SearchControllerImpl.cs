@@ -1,6 +1,7 @@
 ﻿using Informa.Insights.SearchApi.Models;
 using Informa.Insights.SearchApi.SolrConnector;
 using Microsoft.AspNetCore.Mvc;
+using Serilog;
 using System;
 using System.Linq;
 using System.Text.RegularExpressions;
@@ -33,12 +34,18 @@ namespace Informa.Insights.SearchApi.Controllers.Implementations
         /// <returns></returns>
         private async Task<ContentQueryResponse> SearchSolr(string searchQuery)
         {
-            var searchResults = await _solrContentSearch.QueryContent(searchQuery);
-            var response = new ContentQueryResponse()
+            try
             {
-                ContentResults = searchResults
-            };
-            return response;
+                var searchResults = await _solrContentSearch.QueryContent(searchQuery);
+                var response = ContentQueryResponse.SuccessfulResponse(searchResults);
+                return response;
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex, $"Error querying Solr for Content. {ex.Message}");
+                var exResponse = ContentQueryResponse.UnsuccessfulResponse("500", ex.Message);
+                return exResponse;
+            }
         }
 
         /// <summary>
@@ -48,13 +55,19 @@ namespace Informa.Insights.SearchApi.Controllers.Implementations
         /// <returns></returns>
         private async Task<ContentQueryResponse> SearchSolrByContentId(string searchContentId)
         {
-            var searchResults = await _solrContentSearch.QueryContentById(searchContentId);
-            var response = new ContentQueryResponse()
+            try
             {
-                ContentResults = searchResults
-            };
+                var searchResults = await _solrContentSearch.QueryContentById(searchContentId);
+                var response = ContentQueryResponse.SuccessfulResponse(searchResults);
 
-            return response;
+                return response;
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex, $"Error querying Solr by Content ID. {ex.Message}");
+                var exResponse = ContentQueryResponse.UnsuccessfulResponse("500", ex.Message);
+                return exResponse;
+            }
         }
 
         /// <summary>
@@ -64,13 +77,19 @@ namespace Informa.Insights.SearchApi.Controllers.Implementations
         /// <returns></returns>
         private async Task<ContentQueryResponse> SearchSolrByTitle(string title)
         {
-            var searchResults = await _solrContentSearch.QueryContentByTitle(title);
-            var response = new ContentQueryResponse()
+            try
             {
-                ContentResults = searchResults
-            };
+                var searchResults = await _solrContentSearch.QueryContentByTitle(title);
+                var response = ContentQueryResponse.SuccessfulResponse(searchResults);
 
-            return response;
+                return response;
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex, $"Error querying Solr by Content Title. {ex.Message}");
+                var exResponse = ContentQueryResponse.UnsuccessfulResponse("500", ex.Message);
+                return exResponse;
+            }
         }
 
         /// <param name="searchQuery"></param>

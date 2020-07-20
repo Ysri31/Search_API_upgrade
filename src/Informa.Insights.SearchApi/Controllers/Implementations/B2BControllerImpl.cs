@@ -1,5 +1,6 @@
 ﻿using Informa.Insights.SearchApi.Models;
 using Informa.Insights.SearchApi.SolrConnector;
+using Serilog;
 using System;
 using System.Linq;
 using System.Threading.Tasks;
@@ -20,14 +21,21 @@ namespace Informa.Insights.SearchApi.Controllers.Implementations
         }
         private async Task<B2BContentQueryResponse> QueryB2BContent(B2BContentQuery b2BContentQuery)
         {
-            var contentResults = await _solrContentSearch.QueryB2BContent(b2BContentQuery.StartDate, 
-                                           b2BContentQuery.EndDate, 
-                                           b2BContentQuery.Entitlements);
-            var response = new B2BContentQueryResponse()
+            try
             {
-                B2bContentResults = contentResults
-            };
-            return response;
+                var contentResults = await _solrContentSearch.QueryB2BContent(b2BContentQuery.StartDate,
+                                               b2BContentQuery.EndDate,
+                                               b2BContentQuery.Entitlements);
+                var response = B2BContentQueryResponse.SuccessfulResponse(contentResults);
+                return response;
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex, $"Error querying B2B Content. {ex.Message}");
+                var exResponse = B2BContentQueryResponse.UnsuccessfulResponse("500", ex.Message);
+                return exResponse;
+            }
+
         }
     }
 }

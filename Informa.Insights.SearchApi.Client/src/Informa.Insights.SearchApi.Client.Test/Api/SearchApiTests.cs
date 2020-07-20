@@ -36,7 +36,8 @@ namespace Informa.Insights.SearchApi.Client.Test
 
         public SearchApiTests()
         {
-            instance = new Api.SearchApi("https://localhost:5001/v1");
+            //instance = new Api.SearchApi("https://localhost:5001/v1");
+            instance = new Api.SearchApi("https://search-api.insightsdev.informatech.com/v1");
         }
 
         public void Dispose()
@@ -62,9 +63,11 @@ namespace Informa.Insights.SearchApi.Client.Test
         public void B2bSearchPostTest()
         {
             // TODO uncomment below to test the method and replace null with proper value
-            //B2BContentQuery b2BContentQuery = null;
-            //var response = instance.B2bSearchPost(b2BContentQuery);
+            B2BContentQuery b2BContentQuery = new B2BContentQuery("2020-01-01", "2020-06-01", new List<EntitlementCode>());
+            var response = instance.B2bSearchPost(b2BContentQuery);
             //Assert.IsType<B2BContentQueryResponse> (response, "response is B2BContentQueryResponse");
+            Assert.NotNull(response);
+            Assert.NotNull(response.B2bContentResults);
         }
         
         /// <summary>
