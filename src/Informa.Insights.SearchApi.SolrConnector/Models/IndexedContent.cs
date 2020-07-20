@@ -160,6 +160,12 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         public DateTime UpdateDate { get; set; }
 
         /// <summary>
+        /// List of Hot Topics
+        /// </summary>
+        [SolrField("facethottopics_sm")]
+        public List<string> HotTopics { get; set; }
+
+        /// <summary>
         /// List of Product Types
         /// </summary>
         [SolrField("facetproducttype_sm")]

@@ -80,7 +80,9 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
                         Keywords = result.Keywords ?? new List<string>(),
                         ModifiedDate = result.ModifiedDate.ToISO8601_YYYYMMDD(),
                         TemplateName = result.TemplateName,
-                        UpdateDate = result.UpdateDate.ToISO8601_YYYYMMDD()
+                        UpdateDate = result.UpdateDate.ToISO8601_YYYYMMDD(),
+                        HotTopics = result.HotTopics,
+                        ProductTypes = result.ProductTypes
                     });
                 }
                 else
