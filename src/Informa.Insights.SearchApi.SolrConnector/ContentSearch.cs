@@ -229,9 +229,11 @@ namespace Informa.Insights.SearchApi.SolrConnector
 
             try
             {
-                var updatedContent = await QuerySolrForUpdatedB2BContent(startDateValue, endDateValue);
+                var entitlementCodes = entitlements.Select(e => $"'{e.Code}'");
 
-                var deletedContent = await QuerySolrForDeletedB2BContent(startDateValue, endDateValue);
+                var updatedContent = await QuerySolrForUpdatedB2BContent(startDateValue, endDateValue, entitlementCodes);
+
+                var deletedContent = await QuerySolrForDeletedB2BContent(startDateValue, endDateValue, entitlementCodes);
 
                 var b2bContentResults = new B2BContentResults()
                 {
@@ -247,32 +249,40 @@ namespace Informa.Insights.SearchApi.SolrConnector
             }
         }
 
-        private async Task<List<B2BUpdatedContent>> QuerySolrForUpdatedB2BContent(DateTime startDateValue, DateTime endDateValue)
+        private async Task<List<B2BUpdatedContent>> QuerySolrForUpdatedB2BContent(DateTime startDateValue, 
+            DateTime endDateValue, 
+            IEnumerable<string> entitlementCodes)
         {
             // check based on update date
             var formattedStartDate = startDateValue.ToISO8601Zulu();
             var formattedEndDate = endDateValue.ToISO8601Zulu();
-            // must have an article number
+
+            // entitlements are temporarily in tbd_entitlementcodes_t
+            // ex: "tbd_entitlementcodes_t":"PROD.FI,SPROD.FRI,TPROD.AP1",
+            // but will eventually be in addon_code_sm
+            // q=*:*&fq=addon_code_sm:('Code1', 'Code2') AND externalAppName:('Trax', ‘Forecaster’)
+
+            var addOnCodes = string.Join(", ", entitlementCodes.Select(code => $"'{code}'"));
+            // q=*:*&fq=addon_code_sm:('Code1', 'Code2')
+
+            // must have an article number to be valid content
             var query = $"modified_date_tdt:[{formattedStartDate} TO {formattedEndDate}] AND article_number_t:*";
+            // TODO: change the query once add on code is available
+            //var query = $"modified_date_tdt:[{formattedStartDate} TO {formattedEndDate}] AND addon_code_sm:({addOnCodes}) AND article_number_t:*";
+
             var solrQuery = new SolrQuery(query);
             var solrUpdatedResults = await _solr.QueryAsync(solrQuery, SolrConfig.StandardQueryOptions);
             var updatedContent = solrUpdatedResults.ConvertToB2BUpdatedContent();
             return updatedContent;
         }
 
-        private async Task<List<B2BDeletedContent>> QuerySolrForDeletedB2BContent(DateTime startDateValue, DateTime endDateValue)
+        private async Task<List<B2BDeletedContent>> QuerySolrForDeletedB2BContent(DateTime startDateValue, 
+            DateTime endDateValue, 
+            IEnumerable<string> entitlementCodes)
         {
             // TODO: BIG TODO: how to find deleted content
+            // see https://itmebusiness.atlassian.net/browse/IPP-4099
             return new List<B2BDeletedContent>();
-            //// check based on update date
-            //string formattedStartDate = startDateValue.ToISO8601Zulu();
-            //var formattedEndDate = endDateValue.ToISO8601Zulu();
-            //
-            //// must have an article number
-            //var q = new SolrQuery($"modified_date_tdt:[{formattedStartDate} TO {formattedEndDate}] AND article_number_t:*");
-            //var solrUpdatedResults = await _solr.QueryAsync(q, StandardQueryOptions);
-            //var updatedContent = solrUpdatedResults.ConvertToB2BUpdatedContent();
-            //return updatedContent;
         }
 
         #endregion

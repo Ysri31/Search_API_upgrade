@@ -160,44 +160,10 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         public DateTime UpdateDate { get; set; }
 
         /// <summary>
-        /// True if all the required fields are present.
+        /// List of Product Types
         /// </summary>
-        /// <returns></returns>
-        public bool IsValidContent()
-        {
-            // TODO: review this content
-            if (string.IsNullOrEmpty(ArticleNumber) ||
-                string.IsNullOrEmpty(TemplateName) ||
-                string.IsNullOrEmpty(Name) ||
-                string.IsNullOrEmpty(Title) ||
-                Authors == null || !Authors.Any())
-            {
-                Log.Warning($"Invalid Solr result. {GetJson()}");
-                return false;
-            }
-            return true;
-        }
-        
-        /// <summary>
-        /// True if all the required fields are present for a B2B result
-        /// </summary>
-        /// <returns></returns>
-        public bool IsValidB2BContent()
-        {
-            // TODO: review this content
-            if (string.IsNullOrEmpty(ArticleNumber) ||
-                string.IsNullOrEmpty(Title))
-            {
-                Log.Warning($"Invalid Solr result. {GetJson()}");
-                return false;
-            }
-            return true;
-        }
+        [SolrField("facetproducttype_sm")]
+        public List<string> ProductTypes { get; set; }
 
-        public string GetJson()
-        {
-            var json = JsonConvert.SerializeObject(this);
-            return json;
-        }
     }
 }
