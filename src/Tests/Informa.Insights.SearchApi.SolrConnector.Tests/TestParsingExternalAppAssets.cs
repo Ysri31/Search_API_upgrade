@@ -20,9 +20,9 @@ namespace Informa.Insights.SearchApi.SolrConnector.Tests
         }
 
         [TestMethod]
-        public void TestParseAssetsJson()
+        public void TestParseExternalAssetsJson()
         {
-            var assetsJson = GetSampleAssetsJson();
+            var assetsJson = GetSampleExternalAssetsJson();
             var assets = JObject.Parse(assetsJson);
             Assert.IsNotNull(assets);
             //var externalAppAssets = new List<ExternalAppAsset>();
@@ -32,18 +32,18 @@ namespace Informa.Insights.SearchApi.SolrConnector.Tests
         }
 
         [TestMethod]
-        public void TestParseAssetsJsonForExternalApp()
+        public void TestParseExternalAssetsJsonForExternalApp()
         {
             var externalAppName = "Trax";
-            var assetsJson = GetSampleAssetsJson();
+            var assetsJson = GetSampleExternalAssetsJson();
             var externalAppAssets = ModelConverters.GetExternalAssets(assetsJson, externalAppName);
 
             Assert.AreEqual(1, externalAppAssets.Count());
         }
 
-        private static string GetSampleAssetsJson()
+        private static string GetSampleExternalAssetsJson()
         {
-            var assetsJsonFile = "assetsjson.json";
+            var assetsJsonFile = "ExternalAssetsJson.json";
             var assetsText = File.ReadAllText(assetsJsonFile);
             return assetsText;
         }

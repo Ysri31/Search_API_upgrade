@@ -74,7 +74,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
                         PublishedDate = result.PublishedDate.ToISO8601_YYYYMMDD(),
                         ServiceAreas = result.ServiceAreas ?? new List<string>(),
                         FranceTelecomFacets = result.FranceTelecomFacets ?? new List<string>(),
-                        Assets = result.AssetsJson,
+                        Assets = GetAssets(result.AssetsJson),
                         IsParentArticle = result.IsParentArticle,
                         TempEntitlementCodes = result.TempEntitlementCodes,
                         Keywords = result.Keywords ?? new List<string>(),
@@ -132,13 +132,28 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         /// Converts the Solr Assets JSON into a collection of <see cref="Asset"/>s.
         /// </summary>
         /// <returns></returns>
-        public static IEnumerable<Asset> GetAssets(string assetsJson)
+        public static List<Asset> GetAssets(string assetsJson)
         {
-            var assets = JObject.Parse(assetsJson);
-            var externalAppAssets = assets.Values()
-                .Select(item => item.ToObject<Asset>())
-                .ToList();
-            return externalAppAssets;
+            if (string.IsNullOrEmpty(assetsJson))
+            {
+                return new List<Asset>();
+            }
+            var assetsJObject = JObject.Parse(assetsJson);
+            if (assetsJObject == null)
+            {
+                return new List<Asset>();
+            }
+            var assetArray = assetsJObject.Values().FirstOrDefault();
+            if (assetArray == null)
+            {
+                return new List<Asset>();
+            }
+            var assets = assetArray.ToObject<List<Asset>>();
+            if (assets == null)
+            {
+                return new List<Asset>();
+            }
+            return assets;
         }
     }
 }
