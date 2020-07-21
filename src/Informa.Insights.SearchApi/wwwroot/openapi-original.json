@@ -7,7 +7,7 @@
     },
     "description" : "API description for content queries to the insights authoring (cms) platform",
     "title" : "Informa Insights CMS Search API",
-    "version" : "0.1.2"
+    "version" : "0.1.4"
   },
   "servers" : [ {
     "description" : "Prod Content API",
@@ -618,17 +618,29 @@
               "keywords" : [ "keywords", "keywords" ],
               "contentId" : "contentId",
               "Regions" : [ "Regions", "Regions" ],
+              "productTypes" : [ "productTypes", "productTypes" ],
               "title" : "title",
               "body" : "body",
               "tempEntitlementCodes" : "tempEntitlementCodes",
               "companies" : [ "companies", "companies" ],
-              "assets" : "assets",
+              "assets" : [ {
+                "extension" : "extension",
+                "size" : "size",
+                "name" : "name",
+                "url" : "url"
+              }, {
+                "extension" : "extension",
+                "size" : "size",
+                "name" : "name",
+                "url" : "url"
+              } ],
               "templateName" : "templateName",
               "isParentArticle" : true,
               "subtitle" : "subtitle",
               "modifiedDate" : "modifiedDate",
               "franceTelecomFacets" : [ "franceTelecomFacets", "franceTelecomFacets" ],
               "publishedDate" : "publishedDate",
+              "hotTopics" : [ "hotTopics", "hotTopics" ],
               "contentType" : "contentType",
               "authors" : [ "authors", "authors" ],
               "serviceAreas" : [ "serviceAreas", "serviceAreas" ]
@@ -638,17 +650,29 @@
               "keywords" : [ "keywords", "keywords" ],
               "contentId" : "contentId",
               "Regions" : [ "Regions", "Regions" ],
+              "productTypes" : [ "productTypes", "productTypes" ],
               "title" : "title",
               "body" : "body",
               "tempEntitlementCodes" : "tempEntitlementCodes",
               "companies" : [ "companies", "companies" ],
-              "assets" : "assets",
+              "assets" : [ {
+                "extension" : "extension",
+                "size" : "size",
+                "name" : "name",
+                "url" : "url"
+              }, {
+                "extension" : "extension",
+                "size" : "size",
+                "name" : "name",
+                "url" : "url"
+              } ],
               "templateName" : "templateName",
               "isParentArticle" : true,
               "subtitle" : "subtitle",
               "modifiedDate" : "modifiedDate",
               "franceTelecomFacets" : [ "franceTelecomFacets", "franceTelecomFacets" ],
               "publishedDate" : "publishedDate",
+              "hotTopics" : [ "hotTopics", "hotTopics" ],
               "contentType" : "contentType",
               "authors" : [ "authors", "authors" ],
               "serviceAreas" : [ "serviceAreas", "serviceAreas" ]
@@ -658,17 +682,29 @@
               "keywords" : [ "keywords", "keywords" ],
               "contentId" : "contentId",
               "Regions" : [ "Regions", "Regions" ],
+              "productTypes" : [ "productTypes", "productTypes" ],
               "title" : "title",
               "body" : "body",
               "tempEntitlementCodes" : "tempEntitlementCodes",
               "companies" : [ "companies", "companies" ],
-              "assets" : "assets",
+              "assets" : [ {
+                "extension" : "extension",
+                "size" : "size",
+                "name" : "name",
+                "url" : "url"
+              }, {
+                "extension" : "extension",
+                "size" : "size",
+                "name" : "name",
+                "url" : "url"
+              } ],
               "templateName" : "templateName",
               "isParentArticle" : true,
               "subtitle" : "subtitle",
               "modifiedDate" : "modifiedDate",
               "franceTelecomFacets" : [ "franceTelecomFacets", "franceTelecomFacets" ],
               "publishedDate" : "publishedDate",
+              "hotTopics" : [ "hotTopics", "hotTopics" ],
               "contentType" : "contentType",
               "authors" : [ "authors", "authors" ],
               "serviceAreas" : [ "serviceAreas", "serviceAreas" ]
@@ -678,17 +714,29 @@
               "keywords" : [ "keywords", "keywords" ],
               "contentId" : "contentId",
               "Regions" : [ "Regions", "Regions" ],
+              "productTypes" : [ "productTypes", "productTypes" ],
               "title" : "title",
               "body" : "body",
               "tempEntitlementCodes" : "tempEntitlementCodes",
               "companies" : [ "companies", "companies" ],
-              "assets" : "assets",
+              "assets" : [ {
+                "extension" : "extension",
+                "size" : "size",
+                "name" : "name",
+                "url" : "url"
+              }, {
+                "extension" : "extension",
+                "size" : "size",
+                "name" : "name",
+                "url" : "url"
+              } ],
               "templateName" : "templateName",
               "isParentArticle" : true,
               "subtitle" : "subtitle",
               "modifiedDate" : "modifiedDate",
               "franceTelecomFacets" : [ "franceTelecomFacets", "franceTelecomFacets" ],
               "publishedDate" : "publishedDate",
+              "hotTopics" : [ "hotTopics", "hotTopics" ],
               "contentType" : "contentType",
               "authors" : [ "authors", "authors" ],
               "serviceAreas" : [ "serviceAreas", "serviceAreas" ]
@@ -698,17 +746,29 @@
               "keywords" : [ "keywords", "keywords" ],
               "contentId" : "contentId",
               "Regions" : [ "Regions", "Regions" ],
+              "productTypes" : [ "productTypes", "productTypes" ],
               "title" : "title",
               "body" : "body",
               "tempEntitlementCodes" : "tempEntitlementCodes",
               "companies" : [ "companies", "companies" ],
-              "assets" : "assets",
+              "assets" : [ {
+                "extension" : "extension",
+                "size" : "size",
+                "name" : "name",
+                "url" : "url"
+              }, {
+                "extension" : "extension",
+                "size" : "size",
+                "name" : "name",
+                "url" : "url"
+              } ],
               "templateName" : "templateName",
               "isParentArticle" : true,
               "subtitle" : "subtitle",
               "modifiedDate" : "modifiedDate",
               "franceTelecomFacets" : [ "franceTelecomFacets", "franceTelecomFacets" ],
               "publishedDate" : "publishedDate",
+              "hotTopics" : [ "hotTopics", "hotTopics" ],
               "contentType" : "contentType",
               "authors" : [ "authors", "authors" ],
               "serviceAreas" : [ "serviceAreas", "serviceAreas" ]
@@ -743,17 +803,29 @@
             "keywords" : [ "keywords", "keywords" ],
             "contentId" : "contentId",
             "Regions" : [ "Regions", "Regions" ],
+            "productTypes" : [ "productTypes", "productTypes" ],
             "title" : "title",
             "body" : "body",
             "tempEntitlementCodes" : "tempEntitlementCodes",
             "companies" : [ "companies", "companies" ],
-            "assets" : "assets",
+            "assets" : [ {
+              "extension" : "extension",
+              "size" : "size",
+              "name" : "name",
+              "url" : "url"
+            }, {
+              "extension" : "extension",
+              "size" : "size",
+              "name" : "name",
+              "url" : "url"
+            } ],
             "templateName" : "templateName",
             "isParentArticle" : true,
             "subtitle" : "subtitle",
             "modifiedDate" : "modifiedDate",
             "franceTelecomFacets" : [ "franceTelecomFacets", "franceTelecomFacets" ],
             "publishedDate" : "publishedDate",
+            "hotTopics" : [ "hotTopics", "hotTopics" ],
             "contentType" : "contentType",
             "authors" : [ "authors", "authors" ],
             "serviceAreas" : [ "serviceAreas", "serviceAreas" ]
@@ -763,17 +835,29 @@
             "keywords" : [ "keywords", "keywords" ],
             "contentId" : "contentId",
             "Regions" : [ "Regions", "Regions" ],
+            "productTypes" : [ "productTypes", "productTypes" ],
             "title" : "title",
             "body" : "body",
             "tempEntitlementCodes" : "tempEntitlementCodes",
             "companies" : [ "companies", "companies" ],
-            "assets" : "assets",
+            "assets" : [ {
+              "extension" : "extension",
+              "size" : "size",
+              "name" : "name",
+              "url" : "url"
+            }, {
+              "extension" : "extension",
+              "size" : "size",
+              "name" : "name",
+              "url" : "url"
+            } ],
             "templateName" : "templateName",
             "isParentArticle" : true,
             "subtitle" : "subtitle",
             "modifiedDate" : "modifiedDate",
             "franceTelecomFacets" : [ "franceTelecomFacets", "franceTelecomFacets" ],
             "publishedDate" : "publishedDate",
+            "hotTopics" : [ "hotTopics", "hotTopics" ],
             "contentType" : "contentType",
             "authors" : [ "authors", "authors" ],
             "serviceAreas" : [ "serviceAreas", "serviceAreas" ]
@@ -783,17 +867,29 @@
             "keywords" : [ "keywords", "keywords" ],
             "contentId" : "contentId",
             "Regions" : [ "Regions", "Regions" ],
+            "productTypes" : [ "productTypes", "productTypes" ],
             "title" : "title",
             "body" : "body",
             "tempEntitlementCodes" : "tempEntitlementCodes",
             "companies" : [ "companies", "companies" ],
-            "assets" : "assets",
+            "assets" : [ {
+              "extension" : "extension",
+              "size" : "size",
+              "name" : "name",
+              "url" : "url"
+            }, {
+              "extension" : "extension",
+              "size" : "size",
+              "name" : "name",
+              "url" : "url"
+            } ],
             "templateName" : "templateName",
             "isParentArticle" : true,
             "subtitle" : "subtitle",
             "modifiedDate" : "modifiedDate",
             "franceTelecomFacets" : [ "franceTelecomFacets", "franceTelecomFacets" ],
             "publishedDate" : "publishedDate",
+            "hotTopics" : [ "hotTopics", "hotTopics" ],
             "contentType" : "contentType",
             "authors" : [ "authors", "authors" ],
             "serviceAreas" : [ "serviceAreas", "serviceAreas" ]
@@ -803,17 +899,29 @@
             "keywords" : [ "keywords", "keywords" ],
             "contentId" : "contentId",
             "Regions" : [ "Regions", "Regions" ],
+            "productTypes" : [ "productTypes", "productTypes" ],
             "title" : "title",
             "body" : "body",
             "tempEntitlementCodes" : "tempEntitlementCodes",
             "companies" : [ "companies", "companies" ],
-            "assets" : "assets",
+            "assets" : [ {
+              "extension" : "extension",
+              "size" : "size",
+              "name" : "name",
+              "url" : "url"
+            }, {
+              "extension" : "extension",
+              "size" : "size",
+              "name" : "name",
+              "url" : "url"
+            } ],
             "templateName" : "templateName",
             "isParentArticle" : true,
             "subtitle" : "subtitle",
             "modifiedDate" : "modifiedDate",
             "franceTelecomFacets" : [ "franceTelecomFacets", "franceTelecomFacets" ],
             "publishedDate" : "publishedDate",
+            "hotTopics" : [ "hotTopics", "hotTopics" ],
             "contentType" : "contentType",
             "authors" : [ "authors", "authors" ],
             "serviceAreas" : [ "serviceAreas", "serviceAreas" ]
@@ -823,17 +931,29 @@
             "keywords" : [ "keywords", "keywords" ],
             "contentId" : "contentId",
             "Regions" : [ "Regions", "Regions" ],
+            "productTypes" : [ "productTypes", "productTypes" ],
             "title" : "title",
             "body" : "body",
             "tempEntitlementCodes" : "tempEntitlementCodes",
             "companies" : [ "companies", "companies" ],
-            "assets" : "assets",
+            "assets" : [ {
+              "extension" : "extension",
+              "size" : "size",
+              "name" : "name",
+              "url" : "url"
+            }, {
+              "extension" : "extension",
+              "size" : "size",
+              "name" : "name",
+              "url" : "url"
+            } ],
             "templateName" : "templateName",
             "isParentArticle" : true,
             "subtitle" : "subtitle",
             "modifiedDate" : "modifiedDate",
             "franceTelecomFacets" : [ "franceTelecomFacets", "franceTelecomFacets" ],
             "publishedDate" : "publishedDate",
+            "hotTopics" : [ "hotTopics", "hotTopics" ],
             "contentType" : "contentType",
             "authors" : [ "authors", "authors" ],
             "serviceAreas" : [ "serviceAreas", "serviceAreas" ]
@@ -876,17 +996,29 @@
           "keywords" : [ "keywords", "keywords" ],
           "contentId" : "contentId",
           "Regions" : [ "Regions", "Regions" ],
+          "productTypes" : [ "productTypes", "productTypes" ],
           "title" : "title",
           "body" : "body",
           "tempEntitlementCodes" : "tempEntitlementCodes",
           "companies" : [ "companies", "companies" ],
-          "assets" : "assets",
+          "assets" : [ {
+            "extension" : "extension",
+            "size" : "size",
+            "name" : "name",
+            "url" : "url"
+          }, {
+            "extension" : "extension",
+            "size" : "size",
+            "name" : "name",
+            "url" : "url"
+          } ],
           "templateName" : "templateName",
           "isParentArticle" : true,
           "subtitle" : "subtitle",
           "modifiedDate" : "modifiedDate",
           "franceTelecomFacets" : [ "franceTelecomFacets", "franceTelecomFacets" ],
           "publishedDate" : "publishedDate",
+          "hotTopics" : [ "hotTopics", "hotTopics" ],
           "contentType" : "contentType",
           "authors" : [ "authors", "authors" ],
           "serviceAreas" : [ "serviceAreas", "serviceAreas" ]
@@ -964,8 +1096,11 @@
             "type" : "array"
           },
           "assets" : {
-            "description" : "List asset links - JSON",
-            "type" : "string"
+            "description" : "Lists asset details",
+            "items" : {
+              "$ref" : "#/components/schemas/Asset"
+            },
+            "type" : "array"
           },
           "isParentArticle" : {
             "type" : "boolean"
@@ -984,6 +1119,20 @@
           "templateName" : {
             "description" : "Template Name",
             "type" : "string"
+          },
+          "hotTopics" : {
+            "description" : "List of Hot Topics",
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array"
+          },
+          "productTypes" : {
+            "description" : "List of Product Types",
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array"
           }
         },
         "type" : "object"
@@ -996,6 +1145,34 @@
         "properties" : {
           "contentId" : {
             "description" : "Content ID is Sitecore Article Number",
+            "type" : "string"
+          }
+        },
+        "type" : "object"
+      },
+      "Asset" : {
+        "description" : "A binary file available to download",
+        "example" : {
+          "extension" : "extension",
+          "size" : "size",
+          "name" : "name",
+          "url" : "url"
+        },
+        "properties" : {
+          "name" : {
+            "description" : "Name of the asset",
+            "type" : "string"
+          },
+          "url" : {
+            "description" : "relative URL to download the file from Sitecore",
+            "type" : "string"
+          },
+          "extension" : {
+            "description" : "File extension - can be used to determine MIME type",
+            "type" : "string"
+          },
+          "size" : {
+            "description" : "Size of the file in KB",
             "type" : "string"
           }
         },
