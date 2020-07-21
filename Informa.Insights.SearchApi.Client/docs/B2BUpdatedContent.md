@@ -18,11 +18,13 @@ Name | Type | Description | Notes
 **UpdateDate** | **string** | Date when the article was last updated. ISO-8601 | [optional] 
 **ServiceAreas** | **List&lt;string&gt;** | List of service Areas | [optional] 
 **FranceTelecomFacets** | **List&lt;string&gt;** | List of facets specific to France Telecom | [optional] 
-**Assets** | **string** | List asset links - JSON | [optional] 
+**Assets** | [**List&lt;Asset&gt;**](Asset.md) | Lists asset details | [optional] 
 **IsParentArticle** | **bool** |  | [optional] 
 **TempEntitlementCodes** | **string** | This will be removed | [optional] 
 **Keywords** | **List&lt;string&gt;** | List of keywords | [optional] 
 **TemplateName** | **string** | Template Name | [optional] 
+**HotTopics** | **List&lt;string&gt;** | List of Hot Topics | [optional] 
+**ProductTypes** | **List&lt;string&gt;** | List of Product Types | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

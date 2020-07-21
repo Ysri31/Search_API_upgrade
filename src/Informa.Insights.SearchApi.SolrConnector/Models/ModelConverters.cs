@@ -127,5 +127,18 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
                 .ToList();
             return externalAppAssets;
         }
+
+        /// <summary>
+        /// Converts the Solr Assets JSON into a collection of <see cref="Asset"/>s.
+        /// </summary>
+        /// <returns></returns>
+        public static IEnumerable<Asset> GetAssets(string assetsJson)
+        {
+            var assets = JObject.Parse(assetsJson);
+            var externalAppAssets = assets.Values()
+                .Select(item => item.ToObject<Asset>())
+                .ToList();
+            return externalAppAssets;
+        }
     }
 }
