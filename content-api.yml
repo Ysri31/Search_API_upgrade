@@ -5,7 +5,7 @@ info:
     name: Leander Vanderbijl
   description: API description for content queries to the insights authoring (cms) platform
   title: Informa Insights CMS Search API
-  version: 0.1.4
+  version: 0.1.5
 servers:
   - url: https://api.insights.com/{basePath}/
     variables:
@@ -323,6 +323,30 @@ components:
         size:
           description: Size of the file in KB
           type: string
+    B2BContentAssetQuery:
+      title: object to represent a B2B Content Asset query
+      type: object
+      properties:
+        contentId:
+          description: A sitecore Content ID, aka Article Number. Ex OM123456
+          type: string
+    B2BContentAssetQueryResponse:
+      title: The list of assets associated with a piece of Content
+      type: object
+      properties:
+        b2bContentAssetResults:
+          $ref: '#/components/schemas/B2BContentAssetResults'
+      allOf:
+        - $ref: "common-api-objects.yml#/components/schemas/AbstractResponse"
+    B2BContentAssetResults:
+      title: List of content assets
+      type: object
+      properties:
+        assets:
+          description: Lists asset details
+          type: array
+          items:
+            $ref: '#/components/schemas/Asset'
 
 security:
   - cmscontent_auth:
@@ -423,4 +447,22 @@ paths:
                 $ref: "#/components/schemas/B2BContentQueryResponse"
         'default':
           $ref: '#/components/responses/Error'
-    
+  /b2bContentAssets:
+    description: Get the Assets for a Content item
+    post:
+      tags:
+        - search
+      requestBody:
+        content:
+          'application/json':
+            schema:
+              $ref: "#/components/schemas/B2BContentAssetQuery"
+      responses:
+        '200':
+          description: Response object for B2BContentAssetQuery
+          content:
+            'application/json':
+              schema:
+                $ref: "#/components/schemas/B2BContentAssetQueryResponse"
+        'default':
+          $ref: '#/components/responses/Error'
