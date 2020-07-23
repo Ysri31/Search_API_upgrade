@@ -30,7 +30,7 @@ namespace Informa.Insights.SearchApi.Models
         /// Gets or Sets B2bContentAssetResults
         /// </summary>
         [DataMember(Name="b2bContentAssetResults", EmitDefaultValue=false)]
-        public B2BContentAssetResults B2bContentAssetResults { get; set; }
+        public List<B2BContentAssetResult> B2bContentAssetResults { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -80,7 +80,8 @@ namespace Informa.Insights.SearchApi.Models
                 (
                     B2bContentAssetResults == other.B2bContentAssetResults ||
                     B2bContentAssetResults != null &&
-                    B2bContentAssetResults.Equals(other.B2bContentAssetResults)
+                    other.B2bContentAssetResults != null &&
+                    B2bContentAssetResults.SequenceEqual(other.B2bContentAssetResults)
                 );
         }
 

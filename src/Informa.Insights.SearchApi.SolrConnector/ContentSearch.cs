@@ -287,5 +287,29 @@ namespace Informa.Insights.SearchApi.SolrConnector
 
         #endregion
 
+        public async Task<List<B2BContentAssetResult>> LookupContentAssets(string contentId)
+        {
+            // Must search for something
+            if (contentId == null)
+            {
+                return new List<B2BContentAssetResult>();
+            }
+
+            try
+            {
+                var query = $"article_number_t:{contentId.Trim()}";
+                var solrQuery = new SolrQuery(query);
+                var results = await _solr.QueryAsync(solrQuery, SolrConfig.StandardQueryOptions);
+                var searchResults = results.ConvertToB2BContentAssetResults();
+                return searchResults;
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex, "Error querying Solr");
+                throw;
+            }
+        }
+
+
     }
 }

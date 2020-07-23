@@ -24,8 +24,15 @@ namespace Informa.Insights.SearchApi.Models
     /// 
     /// </summary>
     [DataContract]
-    public partial class B2BContentAssetResults : IEquatable<B2BContentAssetResults>
+    public partial class B2BContentAssetResult : IEquatable<B2BContentAssetResult>
     {
+        /// <summary>
+        /// A sitecore Content ID, aka Article Number. Ex OM123456
+        /// </summary>
+        /// <value>A sitecore Content ID, aka Article Number. Ex OM123456</value>
+        [DataMember(Name="contentId", EmitDefaultValue=false)]
+        public string ContentId { get; set; }
+
         /// <summary>
         /// Lists asset details
         /// </summary>
@@ -40,7 +47,8 @@ namespace Informa.Insights.SearchApi.Models
         public override string ToString()
         {
             var sb = new StringBuilder();
-            sb.Append("class B2BContentAssetResults {\n");
+            sb.Append("class B2BContentAssetResult {\n");
+            sb.Append("  ContentId: ").Append(ContentId).Append("\n");
             sb.Append("  Assets: ").Append(Assets).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -64,20 +72,25 @@ namespace Informa.Insights.SearchApi.Models
         {
             if (obj is null) return false;
             if (ReferenceEquals(this, obj)) return true;
-            return obj.GetType() == GetType() && Equals((B2BContentAssetResults)obj);
+            return obj.GetType() == GetType() && Equals((B2BContentAssetResult)obj);
         }
 
         /// <summary>
-        /// Returns true if B2BContentAssetResults instances are equal
+        /// Returns true if B2BContentAssetResult instances are equal
         /// </summary>
-        /// <param name="other">Instance of B2BContentAssetResults to be compared</param>
+        /// <param name="other">Instance of B2BContentAssetResult to be compared</param>
         /// <returns>Boolean</returns>
-        public bool Equals(B2BContentAssetResults other)
+        public bool Equals(B2BContentAssetResult other)
         {
             if (other is null) return false;
             if (ReferenceEquals(this, other)) return true;
 
             return 
+                (
+                    ContentId == other.ContentId ||
+                    ContentId != null &&
+                    ContentId.Equals(other.ContentId)
+                ) && 
                 (
                     Assets == other.Assets ||
                     Assets != null &&
@@ -96,6 +109,8 @@ namespace Informa.Insights.SearchApi.Models
             {
                 var hashCode = 41;
                 // Suitable nullity checks etc, of course :)
+                    if (ContentId != null)
+                    hashCode = hashCode * 59 + ContentId.GetHashCode();
                     if (Assets != null)
                     hashCode = hashCode * 59 + Assets.GetHashCode();
                 return hashCode;
@@ -105,12 +120,12 @@ namespace Informa.Insights.SearchApi.Models
         #region Operators
         #pragma warning disable 1591
 
-        public static bool operator ==(B2BContentAssetResults left, B2BContentAssetResults right)
+        public static bool operator ==(B2BContentAssetResult left, B2BContentAssetResult right)
         {
             return Equals(left, right);
         }
 
-        public static bool operator !=(B2BContentAssetResults left, B2BContentAssetResults right)
+        public static bool operator !=(B2BContentAssetResult left, B2BContentAssetResult right)
         {
             return !Equals(left, right);
         }

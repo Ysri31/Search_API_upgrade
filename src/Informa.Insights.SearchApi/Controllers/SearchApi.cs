@@ -51,21 +51,12 @@ namespace Informa.Insights.SearchApi.Controllers
         [SwaggerOperation("B2bContentAssetsPost")]
         [SwaggerResponse(statusCode: 200, type: typeof(B2BContentAssetQueryResponse), description: "Response object for B2BContentAssetQuery")]
         [SwaggerResponse(statusCode: 0, type: typeof(Error), description: "Unspecific error")]
-        public virtual IActionResult B2bContentAssetsPost([FromBody]B2BContentAssetQuery b2BContentAssetQuery)
-        { 
-
-            //TODO: Uncomment the next line to return response 200 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
-            // return StatusCode(200, default(B2BContentAssetQueryResponse));
-            //TODO: Uncomment the next line to return response 0 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
-            // return StatusCode(0, default(Error));
-            string exampleJson = null;
-            exampleJson = "{\r\n  \"b2bContentAssetResults\" : {\r\n    \"assets\" : [ {\r\n      \"extension\" : \"extension\",\r\n      \"size\" : \"size\",\r\n      \"name\" : \"name\",\r\n      \"url\" : \"url\"\r\n    }, {\r\n      \"extension\" : \"extension\",\r\n      \"size\" : \"size\",\r\n      \"name\" : \"name\",\r\n      \"url\" : \"url\"\r\n    } ]\r\n  }\r\n}";
-            
-            var example = exampleJson != null
-            ? JsonConvert.DeserializeObject<B2BContentAssetQueryResponse>(exampleJson)
-            : default(B2BContentAssetQueryResponse);
-            //TODO: Change the data returned
-            return new ObjectResult(example);
+        public virtual async Task<IActionResult> B2bContentAssetsPost([FromBody]B2BContentAssetQuery b2BContentAssetQuery)
+        {
+            var b2bImpl = new B2BControllerImpl(_solrContentSearch);
+            var results = await b2bImpl.B2bContentAssets(b2BContentAssetQuery);
+            var response = new ObjectResult(results);
+            return response;
         }
 
         /// <summary>

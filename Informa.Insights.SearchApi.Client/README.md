@@ -106,7 +106,7 @@ Class | Method | HTTP request | Description
  - [Model.Asset](docs/Asset.md)
  - [Model.B2BContentAssetQuery](docs/B2BContentAssetQuery.md)
  - [Model.B2BContentAssetQueryResponse](docs/B2BContentAssetQueryResponse.md)
- - [Model.B2BContentAssetResults](docs/B2BContentAssetResults.md)
+ - [Model.B2BContentAssetResult](docs/B2BContentAssetResult.md)
  - [Model.B2BContentQuery](docs/B2BContentQuery.md)
  - [Model.B2BContentQueryResponse](docs/B2BContentQueryResponse.md)
  - [Model.B2BContentResults](docs/B2BContentResults.md)
