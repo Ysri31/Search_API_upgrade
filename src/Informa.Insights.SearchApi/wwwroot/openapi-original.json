@@ -7,7 +7,7 @@
     },
     "description" : "API description for content queries to the insights authoring (cms) platform",
     "title" : "Informa Insights CMS Search API",
-    "version" : "0.1.4"
+    "version" : "0.1.5"
   },
   "servers" : [ {
     "description" : "Prod Content API",
@@ -196,6 +196,43 @@
               }
             },
             "description" : "Response object for B2BContentQuery"
+          },
+          "default" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            },
+            "description" : "Unspecific error"
+          }
+        },
+        "tags" : [ "search" ]
+      }
+    },
+    "/b2bContentAssets" : {
+      "description" : "Get the Assets for a Content item",
+      "post" : {
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/B2BContentAssetQuery"
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/B2BContentAssetQueryResponse"
+                }
+              }
+            },
+            "description" : "Response object for B2BContentAssetQuery"
           },
           "default" : {
             "content" : {
@@ -1176,6 +1213,134 @@
             "type" : "string"
           }
         },
+        "type" : "object"
+      },
+      "B2BContentAssetQuery" : {
+        "example" : {
+          "contentId" : "contentId"
+        },
+        "properties" : {
+          "contentId" : {
+            "description" : "A sitecore Content ID, aka Article Number. Ex OM123456",
+            "type" : "string"
+          }
+        },
+        "title" : "object to represent a B2B Content Asset query",
+        "type" : "object"
+      },
+      "B2BContentAssetQueryResponse" : {
+        "allOf" : [ {
+          "$ref" : "#/components/schemas/AbstractResponse"
+        } ],
+        "example" : {
+          "b2bContentAssetResults" : [ {
+            "assets" : [ {
+              "extension" : "extension",
+              "size" : "size",
+              "name" : "name",
+              "url" : "url"
+            }, {
+              "extension" : "extension",
+              "size" : "size",
+              "name" : "name",
+              "url" : "url"
+            } ],
+            "contentId" : "contentId"
+          }, {
+            "assets" : [ {
+              "extension" : "extension",
+              "size" : "size",
+              "name" : "name",
+              "url" : "url"
+            }, {
+              "extension" : "extension",
+              "size" : "size",
+              "name" : "name",
+              "url" : "url"
+            } ],
+            "contentId" : "contentId"
+          }, {
+            "assets" : [ {
+              "extension" : "extension",
+              "size" : "size",
+              "name" : "name",
+              "url" : "url"
+            }, {
+              "extension" : "extension",
+              "size" : "size",
+              "name" : "name",
+              "url" : "url"
+            } ],
+            "contentId" : "contentId"
+          }, {
+            "assets" : [ {
+              "extension" : "extension",
+              "size" : "size",
+              "name" : "name",
+              "url" : "url"
+            }, {
+              "extension" : "extension",
+              "size" : "size",
+              "name" : "name",
+              "url" : "url"
+            } ],
+            "contentId" : "contentId"
+          }, {
+            "assets" : [ {
+              "extension" : "extension",
+              "size" : "size",
+              "name" : "name",
+              "url" : "url"
+            }, {
+              "extension" : "extension",
+              "size" : "size",
+              "name" : "name",
+              "url" : "url"
+            } ],
+            "contentId" : "contentId"
+          } ]
+        },
+        "properties" : {
+          "b2bContentAssetResults" : {
+            "items" : {
+              "$ref" : "#/components/schemas/B2BContentAssetResult"
+            },
+            "maxItems" : 1000,
+            "type" : "array"
+          }
+        },
+        "title" : "The list of assets associated with a piece of Content",
+        "type" : "object"
+      },
+      "B2BContentAssetResult" : {
+        "example" : {
+          "assets" : [ {
+            "extension" : "extension",
+            "size" : "size",
+            "name" : "name",
+            "url" : "url"
+          }, {
+            "extension" : "extension",
+            "size" : "size",
+            "name" : "name",
+            "url" : "url"
+          } ],
+          "contentId" : "contentId"
+        },
+        "properties" : {
+          "contentId" : {
+            "description" : "A sitecore Content ID, aka Article Number. Ex OM123456",
+            "type" : "string"
+          },
+          "assets" : {
+            "description" : "Lists asset details",
+            "items" : {
+              "$ref" : "#/components/schemas/Asset"
+            },
+            "type" : "array"
+          }
+        },
+        "title" : "List of content assets for a content ID",
         "type" : "object"
       },
       "AbstractResponse" : {

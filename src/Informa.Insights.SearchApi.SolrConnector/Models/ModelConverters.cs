@@ -93,6 +93,27 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
             return contentResults;
         }
 
+        public static List<B2BContentAssetResult> ConvertToB2BContentAssetResults(this SolrQueryResults<IndexedContent> results)
+        {
+            var contentAssetResults = new List<B2BContentAssetResult>();
+            foreach (var result in results)
+            {
+                if (result.IsValidB2BContent())
+                {
+                    contentAssetResults.Add(new B2BContentAssetResult()
+                    {
+                        ContentId = result.ArticleNumber,
+                        Assets = GetAssets(result.AssetsJson),
+                    });
+                }
+                else
+                {
+                    Serilog.Log.Debug($"Skipping content: {result}");
+                }
+            }
+            return contentAssetResults;
+        }
+
 
         public static List<ExternalApplicationContent> ConvertToExternalApplicationContent(this SolrQueryResults<EntitlementContent> results, string externalAppName)
         {
