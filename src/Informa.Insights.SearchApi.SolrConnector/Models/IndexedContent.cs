@@ -9,10 +9,27 @@ using System.Net.Mime;
 namespace Informa.Insights.SearchApi.SolrConnector.Models
 {
     /// <summary>
+    /// Used to access published content in the Web index
+    /// </summary>
+    public class PublishedContent : IndexedContent
+    {
+
+    }
+
+    /// <summary>
+    /// Used to access all content, published, draft, etc. From the master index
+    /// </summary>
+
+    public class AllContent : IndexedContent
+    {
+
+    }
+
+    /// <summary>
     /// This is based on the documentation at
     /// https://itmebusiness.atlassian.net/wiki/spaces/IPP/pages/1927053397/Sitecore+and+Solr+Index
     /// </summary>
-    public class IndexedContent
+    public abstract class IndexedContent
     {
         /// <summary>
         /// Sitecore ContentId

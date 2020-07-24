@@ -155,8 +155,14 @@ namespace Informa.Insights.SearchApi.Config
                 return _cloudWatchLogSettings;
             }
         }
-        public string SolrBaseUri => GetValue(nameof(SolrBaseUri));
-        public string EntitlementsSolrBaseUri => GetValue(nameof(SolrBaseUri));
+        /// <summary>
+        /// The Web index is for _published_ content
+        /// </summary>
+        public string WebSolrBaseUri => GetValue(nameof(WebSolrBaseUri));
+        /// <summary>
+        /// The Master index is for _all_ content, published and draft
+        /// </summary>
+        public string MasterSolrBaseUri => GetValue(nameof(MasterSolrBaseUri));
 
         public string SolrTestUri => GetValue(nameof(SolrTestUri));
 

@@ -10,7 +10,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
 {
     public static class ModelConverters
     {
-        public static List<ContentResult> ConvertToContentResults(this SolrQueryResults<IndexedContent> results)
+        public static List<ContentResult> ConvertToContentResults(this SolrQueryResults<PublishedContent> results)
         {
             var contentResults = new List<ContentResult>();
             foreach (var result in results)
@@ -40,7 +40,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
             return contentResults;
         }
 
-        public static List<ContentLookupResult> ConvertToContentLookupResults(this SolrQueryResults<IndexedContent> results)
+        public static List<ContentLookupResult> ConvertToContentLookupResults(this SolrQueryResults<AllContent> results)
         {
             var contentResults = results.Select(result =>
             new ContentLookupResult()
@@ -53,7 +53,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
             return contentResults;
         }
 
-        public static List<B2BUpdatedContent> ConvertToB2BUpdatedContent(this SolrQueryResults<IndexedContent> results)
+        public static List<B2BUpdatedContent> ConvertToB2BUpdatedContent(this SolrQueryResults<PublishedContent> results)
         {
             var contentResults = new List<B2BUpdatedContent>();
             foreach (var result in results)
@@ -93,7 +93,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
             return contentResults;
         }
 
-        public static List<B2BContentAssetResult> ConvertToB2BContentAssetResults(this SolrQueryResults<IndexedContent> results)
+        public static List<B2BContentAssetResult> ConvertToB2BContentAssetResults(this SolrQueryResults<PublishedContent> results)
         {
             var contentAssetResults = new List<B2BContentAssetResult>();
             foreach (var result in results)
@@ -113,7 +113,6 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
             }
             return contentAssetResults;
         }
-
 
         public static List<ExternalApplicationContent> ConvertToExternalApplicationContent(this SolrQueryResults<EntitlementContent> results, string externalAppName)
         {
