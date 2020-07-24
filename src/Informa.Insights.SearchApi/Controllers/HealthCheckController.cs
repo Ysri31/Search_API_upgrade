@@ -23,7 +23,7 @@ namespace Informa.Insights.SearchApi.Controllers
         ///
         public HealthCheckController(AppSecrets appSecrets, ContentSearch solrContentSearch)
         {
-            _solrBaseUri = appSecrets.SolrBaseUri;
+            _solrBaseUri = appSecrets.WebSolrBaseUri;
             _solrTestUri = appSecrets.SolrTestUri;
             _solrContentSearch = solrContentSearch;
         }

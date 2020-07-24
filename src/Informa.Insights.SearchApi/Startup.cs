@@ -64,8 +64,8 @@ namespace Informa.Insights.SearchApi
             services.AddAntiforgery();
             services.AddSingleton(AppSecrets);
             //services.AddSolrNet(AppSecrets.SolrBaseUri);
-            services.AddSolrNet<IndexedContent>(AppSecrets.SolrBaseUri);
-            services.AddSolrNet<EntitlementContent>(AppSecrets.EntitlementsSolrBaseUri);
+            services.AddSolrNet<IndexedContent>(AppSecrets.WebSolrBaseUri);
+            services.AddSolrNet<EntitlementContent>(AppSecrets.WebSolrBaseUri);
             services.AddScoped<ContentSearch>();
 
             services.AddScoped<IEntitlementSearch, MockEntitlementSearch>();
