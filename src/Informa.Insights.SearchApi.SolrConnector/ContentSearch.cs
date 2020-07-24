@@ -13,11 +13,13 @@ namespace Informa.Insights.SearchApi.SolrConnector
     public class ContentSearch
     {
 
-        private readonly ISolrOperations<IndexedContent> _solr;
+        private readonly ISolrOperations<PublishedContent> _solrPublishedContent;
+        private readonly ISolrOperations<AllContent> _solrAllContent;
 
-        public ContentSearch(ISolrOperations<IndexedContent> solr)
+        public ContentSearch(ISolrOperations<PublishedContent> solrPublishedContent, ISolrOperations<AllContent> solrAllContent)
         {
-            _solr = solr;
+            _solrPublishedContent = solrPublishedContent;
+            _solrAllContent = solrAllContent;
         }
 
 
@@ -27,7 +29,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
         {
             try
             {
-                var response = await _solr.PingAsync();
+                var response = await _solrPublishedContent.PingAsync();
                 if (response.Status == 0)
                 {
                     return new Tuple<bool, string>(true, $"OK QTime={response.QTime} ms");
@@ -93,7 +95,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
             {
                 var trimmedQuery = id.Trim();
                 var q = new SolrQueryByField("article_number_t", trimmedQuery);
-                var results = await _solr.QueryAsync(q, SolrConfig.StandardQueryOptions);
+                var results = await _solrPublishedContent.QueryAsync(q, SolrConfig.StandardQueryOptions);
                 var contentResults = results.ConvertToContentResults();
                 return contentResults;
             }
@@ -136,7 +138,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
         private async Task<List<ContentResult>> QuerySolrForContentResults(string query)
         {
             var solrQuery = new SolrQuery(query);
-            var results = await _solr.QueryAsync(solrQuery, SolrConfig.StandardQueryOptions);
+            var results = await _solrPublishedContent.QueryAsync(solrQuery, SolrConfig.StandardQueryOptions);
             var contentResults = results.ConvertToContentResults();
             return contentResults;
         }
@@ -159,7 +161,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
                 var queryList = contentIds.Select(id => $"article_number_t:{id.Trim()}");
                 var query = string.Join(" OR ", queryList);
                 var solrQuery = new SolrQuery(query);
-                var results = await _solr.QueryAsync(solrQuery, SolrConfig.StandardQueryOptions);
+                var results = await _solrAllContent.QueryAsync(solrQuery, SolrConfig.StandardQueryOptions);
                 var contentResults = results.ConvertToContentLookupResults();
                 AddMissingContentIds(contentResults, contentIds);
                 return contentResults;
@@ -271,7 +273,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
             //var query = $"modified_date_tdt:[{formattedStartDate} TO {formattedEndDate}] AND addon_code_sm:({addOnCodes}) AND article_number_t:*";
 
             var solrQuery = new SolrQuery(query);
-            var solrUpdatedResults = await _solr.QueryAsync(solrQuery, SolrConfig.StandardQueryOptions);
+            var solrUpdatedResults = await _solrPublishedContent.QueryAsync(solrQuery, SolrConfig.StandardQueryOptions);
             var updatedContent = solrUpdatedResults.ConvertToB2BUpdatedContent();
             return updatedContent;
         }
@@ -299,7 +301,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
             {
                 var query = $"article_number_t:{contentId.Trim()}";
                 var solrQuery = new SolrQuery(query);
-                var results = await _solr.QueryAsync(solrQuery, SolrConfig.StandardQueryOptions);
+                var results = await _solrPublishedContent.QueryAsync(solrQuery, SolrConfig.StandardQueryOptions);
                 var searchResults = results.ConvertToB2BContentAssetResults();
                 return searchResults;
             }
