@@ -89,7 +89,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         /// <summary>
         /// Used for Date based filtering on Search page
         /// </summary>
-        [SolrField("actual_published_date_tdt")]
+        [SolrField("actual_publish_date_tdt")]
         public DateTime PublishedDate { get; set; }
 
         /// <summary>
