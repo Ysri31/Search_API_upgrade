@@ -83,6 +83,30 @@ namespace Informa.Insights.SearchApi.Client.Test
         }
         
         /// <summary>
+        /// Test LookupLegacyContentLegacyContentIdGet
+        /// </summary>
+        [Fact]
+        public void LookupLegacyContentLegacyContentIdGetTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string legacyContentId = null;
+            //var response = instance.LookupLegacyContentLegacyContentIdGet(legacyContentId);
+            //Assert.IsType<LegacyContentLookupResponse> (response, "response is LegacyContentLookupResponse");
+        }
+        
+        /// <summary>
+        /// Test LookupLegacyContentPost
+        /// </summary>
+        [Fact]
+        public void LookupLegacyContentPostTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //LegacyContentLookupQuery legacyContentLookupQuery = null;
+            //var response = instance.LookupLegacyContentPost(legacyContentLookupQuery);
+            //Assert.IsType<LegacyContentLookupResponse> (response, "response is LegacyContentLookupResponse");
+        }
+        
+        /// <summary>
         /// Test LookupPost
         /// </summary>
         [Fact]

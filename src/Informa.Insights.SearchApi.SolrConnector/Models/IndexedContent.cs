@@ -188,5 +188,11 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         [SolrField("facetproducttype_sm")]
         public List<string> ProductTypes { get; set; }
 
+        /// <summary>
+        /// Legacy Content ID - escenic_id_t
+        /// </summary>
+        [SolrField("escenic_id_t")]
+        public string LegacyContentId { get; set; }
+
     }
 }
