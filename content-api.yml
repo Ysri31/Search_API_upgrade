@@ -5,7 +5,7 @@ info:
     name: Leander Vanderbijl
   description: API description for content queries to the insights authoring (cms) platform
   title: Informa Insights CMS Search API
-  version: 0.1.5
+  version: 0.1.6
 servers:
   - url: https://api.insights.com/{basePath}/
     variables:
@@ -132,6 +132,17 @@ components:
           maxItems: 1000
           items: 
             description: content IDs
+            type: string
+    LegacyContentLookupQuery:
+      title: object to represent a content lookup query by legacy Content ID
+      type: object
+      properties:
+        legacyContentIds:
+          description: array of legacy content IDs
+          type: array
+          maxItems: 1000
+          items: 
+            description: legacy content IDs
             type: string
     ContentLookupResponse:
       title: object to represent the response for a content lookup query
@@ -471,3 +482,50 @@ paths:
                 $ref: "#/components/schemas/B2BContentAssetQueryResponse"
         'default':
           $ref: '#/components/responses/Error'
+  /lookupLegacyContent/{legacyContentId}:
+    get:
+      tags:
+        - search
+      description: Looks up new Content ID for a legacyContentId
+      security:
+        - cmscontent_auth: [read:cmscontent_auth]
+      parameters:
+        - in: path
+          name: legacyContentId
+          description: Legacy Content ID
+          schema:
+            type: string
+          required: true
+          example: "123456"
+      responses:
+        '200':
+          description: Response for looking up Content by legacy Content ID
+          content:
+            'application/json':
+              schema:
+                $ref: "#/components/schemas/ContentLookupResponse"
+        'default':
+          $ref: '#/components/responses/Error'
+  /lookupLegacyContent:
+    post:
+      tags:
+        - search
+      description: returns the new Content ID for a legacyContentId
+      security:
+        - cmscontent_auth: [read:cmscontent_auth]
+      requestBody:
+        content:
+          'application/json':
+            schema:
+              $ref: "#/components/schemas/LegacyContentLookupQuery"
+      responses:
+        '200':
+          description: Response for looking up Content by legacy Content ID
+          content:
+            'application/json':
+              schema:
+                $ref: "#/components/schemas/ContentLookupResponse"
+        'default':
+          $ref: '#/components/responses/Error'
+
+

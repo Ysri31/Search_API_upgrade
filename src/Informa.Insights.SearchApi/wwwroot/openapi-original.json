@@ -7,7 +7,7 @@
     },
     "description" : "API description for content queries to the insights authoring (cms) platform",
     "title" : "Informa Insights CMS Search API",
-    "version" : "0.1.5"
+    "version" : "0.1.6"
   },
   "servers" : [ {
     "description" : "Prod Content API",
@@ -245,6 +245,89 @@
             "description" : "Unspecific error"
           }
         },
+        "tags" : [ "search" ]
+      }
+    },
+    "/lookupLegacyContent/{legacyContentId}" : {
+      "get" : {
+        "description" : "Looks up new Content ID for a legacyContentId",
+        "parameters" : [ {
+          "description" : "Legacy Content ID",
+          "example" : "123456",
+          "explode" : false,
+          "in" : "path",
+          "name" : "legacyContentId",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          },
+          "style" : "simple"
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ContentLookupResponse"
+                }
+              }
+            },
+            "description" : "Response for looking up Content by legacy Content ID"
+          },
+          "default" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            },
+            "description" : "Unspecific error"
+          }
+        },
+        "security" : [ {
+          "cmscontent_auth" : [ "read:cmscontent_auth" ]
+        } ],
+        "tags" : [ "search" ]
+      }
+    },
+    "/lookupLegacyContent" : {
+      "post" : {
+        "description" : "returns the new Content ID for a legacyContentId",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/LegacyContentLookupQuery"
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ContentLookupResponse"
+                }
+              }
+            },
+            "description" : "Response for looking up Content by legacy Content ID"
+          },
+          "default" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            },
+            "description" : "Unspecific error"
+          }
+        },
+        "security" : [ {
+          "cmscontent_auth" : [ "read:cmscontent_auth" ]
+        } ],
         "tags" : [ "search" ]
       }
     }
@@ -485,6 +568,24 @@
           }
         },
         "title" : "object to represent a content lookup query",
+        "type" : "object"
+      },
+      "LegacyContentLookupQuery" : {
+        "example" : {
+          "legacyContentIds" : [ "legacyContentIds", "legacyContentIds", "legacyContentIds", "legacyContentIds", "legacyContentIds" ]
+        },
+        "properties" : {
+          "legacyContentIds" : {
+            "description" : "array of legacy content IDs",
+            "items" : {
+              "description" : "legacy content IDs",
+              "type" : "string"
+            },
+            "maxItems" : 1000,
+            "type" : "array"
+          }
+        },
+        "title" : "object to represent a content lookup query by legacy Content ID",
         "type" : "object"
       },
       "ContentLookupResponse" : {
