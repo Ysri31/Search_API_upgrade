@@ -53,6 +53,19 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
             return contentResults;
         }
 
+        public static List<LegacyContentLookupResult> ConvertToLegacyContentLookupResults(this SolrQueryResults<AllContent> results)
+        {
+            var contentResults = results.Select(result =>
+            new LegacyContentLookupResult()
+            {
+                LegacyContentId = result.LegacyContentId,
+                ContentId = result.ArticleNumber,
+                Title = result.Name,
+                Exists = true // The query will only return found objects
+            }).ToList();
+
+            return contentResults;
+        }
         public static List<B2BUpdatedContent> ConvertToB2BUpdatedContent(this SolrQueryResults<PublishedContent> results)
         {
             var contentResults = new List<B2BUpdatedContent>();

@@ -91,7 +91,7 @@ namespace Informa.Insights.SearchApi.Client.Test
             // TODO uncomment below to test the method and replace null with proper value
             //string legacyContentId = null;
             //var response = instance.LookupLegacyContentLegacyContentIdGet(legacyContentId);
-            //Assert.IsType<ContentLookupResponse> (response, "response is ContentLookupResponse");
+            //Assert.IsType<LegacyContentLookupResponse> (response, "response is LegacyContentLookupResponse");
         }
         
         /// <summary>
@@ -103,7 +103,7 @@ namespace Informa.Insights.SearchApi.Client.Test
             // TODO uncomment below to test the method and replace null with proper value
             //LegacyContentLookupQuery legacyContentLookupQuery = null;
             //var response = instance.LookupLegacyContentPost(legacyContentLookupQuery);
-            //Assert.IsType<ContentLookupResponse> (response, "response is ContentLookupResponse");
+            //Assert.IsType<LegacyContentLookupResponse> (response, "response is LegacyContentLookupResponse");
         }
         
         /// <summary>

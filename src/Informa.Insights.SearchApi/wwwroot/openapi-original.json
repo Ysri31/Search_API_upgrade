@@ -268,7 +268,7 @@
             "content" : {
               "application/json" : {
                 "schema" : {
-                  "$ref" : "#/components/schemas/ContentLookupResponse"
+                  "$ref" : "#/components/schemas/LegacyContentLookupResponse"
                 }
               }
             },
@@ -308,7 +308,7 @@
             "content" : {
               "application/json" : {
                 "schema" : {
-                  "$ref" : "#/components/schemas/ContentLookupResponse"
+                  "$ref" : "#/components/schemas/LegacyContentLookupResponse"
                 }
               }
             },
@@ -570,24 +570,6 @@
         "title" : "object to represent a content lookup query",
         "type" : "object"
       },
-      "LegacyContentLookupQuery" : {
-        "example" : {
-          "legacyContentIds" : [ "legacyContentIds", "legacyContentIds", "legacyContentIds", "legacyContentIds", "legacyContentIds" ]
-        },
-        "properties" : {
-          "legacyContentIds" : {
-            "description" : "array of legacy content IDs",
-            "items" : {
-              "description" : "legacy content IDs",
-              "type" : "string"
-            },
-            "maxItems" : 1000,
-            "type" : "array"
-          }
-        },
-        "title" : "object to represent a content lookup query by legacy Content ID",
-        "type" : "object"
-      },
       "ContentLookupResponse" : {
         "allOf" : [ {
           "$ref" : "#/components/schemas/AbstractResponse"
@@ -646,6 +628,93 @@
           }
         },
         "title" : "Content '#/components/schemas/ContentLookupResult'",
+        "type" : "object"
+      },
+      "LegacyContentLookupQuery" : {
+        "example" : {
+          "legacyContentIds" : [ "legacyContentIds", "legacyContentIds", "legacyContentIds", "legacyContentIds", "legacyContentIds" ]
+        },
+        "properties" : {
+          "legacyContentIds" : {
+            "description" : "array of legacy content IDs",
+            "items" : {
+              "description" : "legacy content IDs",
+              "type" : "string"
+            },
+            "maxItems" : 1000,
+            "type" : "array"
+          }
+        },
+        "title" : "object to represent a content lookup query by legacy Content ID",
+        "type" : "object"
+      },
+      "LegacyContentLookupResponse" : {
+        "allOf" : [ {
+          "$ref" : "#/components/schemas/AbstractResponse"
+        } ],
+        "example" : {
+          "contentLookupResults" : [ {
+            "legacyContentId" : "legacyContentId",
+            "contentId" : "contentId",
+            "exists" : true,
+            "title" : "title"
+          }, {
+            "legacyContentId" : "legacyContentId",
+            "contentId" : "contentId",
+            "exists" : true,
+            "title" : "title"
+          }, {
+            "legacyContentId" : "legacyContentId",
+            "contentId" : "contentId",
+            "exists" : true,
+            "title" : "title"
+          }, {
+            "legacyContentId" : "legacyContentId",
+            "contentId" : "contentId",
+            "exists" : true,
+            "title" : "title"
+          }, {
+            "legacyContentId" : "legacyContentId",
+            "contentId" : "contentId",
+            "exists" : true,
+            "title" : "title"
+          } ]
+        },
+        "properties" : {
+          "contentLookupResults" : {
+            "description" : "array of content",
+            "items" : {
+              "$ref" : "#/components/schemas/LegacyContentLookupResult"
+            },
+            "maxItems" : 1000,
+            "type" : "array"
+          }
+        },
+        "title" : "object to represent the response for a Legacy content lookup query",
+        "type" : "object"
+      },
+      "LegacyContentLookupResult" : {
+        "example" : {
+          "legacyContentId" : "legacyContentId",
+          "contentId" : "contentId",
+          "exists" : true,
+          "title" : "title"
+        },
+        "properties" : {
+          "legacyContentId" : {
+            "type" : "string"
+          },
+          "contentId" : {
+            "type" : "string"
+          },
+          "title" : {
+            "type" : "string"
+          },
+          "exists" : {
+            "type" : "boolean"
+          }
+        },
+        "title" : "Legacy Content Lookup Result",
         "type" : "object"
       },
       "TaxonomyResponse" : {

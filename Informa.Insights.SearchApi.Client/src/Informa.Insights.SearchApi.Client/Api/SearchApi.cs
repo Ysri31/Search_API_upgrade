@@ -77,8 +77,8 @@ namespace Informa.Insights.SearchApi.Client.Api
         /// </remarks>
         /// <exception cref="Informa.Insights.SearchApi.Client.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="legacyContentId">Legacy Content ID</param>
-        /// <returns>ContentLookupResponse</returns>
-        ContentLookupResponse LookupLegacyContentLegacyContentIdGet (string legacyContentId);
+        /// <returns>LegacyContentLookupResponse</returns>
+        LegacyContentLookupResponse LookupLegacyContentLegacyContentIdGet (string legacyContentId);
 
         /// <summary>
         /// 
@@ -88,8 +88,8 @@ namespace Informa.Insights.SearchApi.Client.Api
         /// </remarks>
         /// <exception cref="Informa.Insights.SearchApi.Client.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="legacyContentId">Legacy Content ID</param>
-        /// <returns>ApiResponse of ContentLookupResponse</returns>
-        ApiResponse<ContentLookupResponse> LookupLegacyContentLegacyContentIdGetWithHttpInfo (string legacyContentId);
+        /// <returns>ApiResponse of LegacyContentLookupResponse</returns>
+        ApiResponse<LegacyContentLookupResponse> LookupLegacyContentLegacyContentIdGetWithHttpInfo (string legacyContentId);
         /// <summary>
         /// 
         /// </summary>
@@ -98,8 +98,8 @@ namespace Informa.Insights.SearchApi.Client.Api
         /// </remarks>
         /// <exception cref="Informa.Insights.SearchApi.Client.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="legacyContentLookupQuery"> (optional)</param>
-        /// <returns>ContentLookupResponse</returns>
-        ContentLookupResponse LookupLegacyContentPost (LegacyContentLookupQuery legacyContentLookupQuery = default(LegacyContentLookupQuery));
+        /// <returns>LegacyContentLookupResponse</returns>
+        LegacyContentLookupResponse LookupLegacyContentPost (LegacyContentLookupQuery legacyContentLookupQuery = default(LegacyContentLookupQuery));
 
         /// <summary>
         /// 
@@ -109,8 +109,8 @@ namespace Informa.Insights.SearchApi.Client.Api
         /// </remarks>
         /// <exception cref="Informa.Insights.SearchApi.Client.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="legacyContentLookupQuery"> (optional)</param>
-        /// <returns>ApiResponse of ContentLookupResponse</returns>
-        ApiResponse<ContentLookupResponse> LookupLegacyContentPostWithHttpInfo (LegacyContentLookupQuery legacyContentLookupQuery = default(LegacyContentLookupQuery));
+        /// <returns>ApiResponse of LegacyContentLookupResponse</returns>
+        ApiResponse<LegacyContentLookupResponse> LookupLegacyContentPostWithHttpInfo (LegacyContentLookupQuery legacyContentLookupQuery = default(LegacyContentLookupQuery));
         /// <summary>
         /// 
         /// </summary>
@@ -212,8 +212,8 @@ namespace Informa.Insights.SearchApi.Client.Api
         /// </remarks>
         /// <exception cref="Informa.Insights.SearchApi.Client.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="legacyContentId">Legacy Content ID</param>
-        /// <returns>Task of ContentLookupResponse</returns>
-        System.Threading.Tasks.Task<ContentLookupResponse> LookupLegacyContentLegacyContentIdGetAsync (string legacyContentId);
+        /// <returns>Task of LegacyContentLookupResponse</returns>
+        System.Threading.Tasks.Task<LegacyContentLookupResponse> LookupLegacyContentLegacyContentIdGetAsync (string legacyContentId);
 
         /// <summary>
         /// 
@@ -223,8 +223,8 @@ namespace Informa.Insights.SearchApi.Client.Api
         /// </remarks>
         /// <exception cref="Informa.Insights.SearchApi.Client.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="legacyContentId">Legacy Content ID</param>
-        /// <returns>Task of ApiResponse (ContentLookupResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<ContentLookupResponse>> LookupLegacyContentLegacyContentIdGetAsyncWithHttpInfo (string legacyContentId);
+        /// <returns>Task of ApiResponse (LegacyContentLookupResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<LegacyContentLookupResponse>> LookupLegacyContentLegacyContentIdGetAsyncWithHttpInfo (string legacyContentId);
         /// <summary>
         /// 
         /// </summary>
@@ -233,8 +233,8 @@ namespace Informa.Insights.SearchApi.Client.Api
         /// </remarks>
         /// <exception cref="Informa.Insights.SearchApi.Client.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="legacyContentLookupQuery"> (optional)</param>
-        /// <returns>Task of ContentLookupResponse</returns>
-        System.Threading.Tasks.Task<ContentLookupResponse> LookupLegacyContentPostAsync (LegacyContentLookupQuery legacyContentLookupQuery = default(LegacyContentLookupQuery));
+        /// <returns>Task of LegacyContentLookupResponse</returns>
+        System.Threading.Tasks.Task<LegacyContentLookupResponse> LookupLegacyContentPostAsync (LegacyContentLookupQuery legacyContentLookupQuery = default(LegacyContentLookupQuery));
 
         /// <summary>
         /// 
@@ -244,8 +244,8 @@ namespace Informa.Insights.SearchApi.Client.Api
         /// </remarks>
         /// <exception cref="Informa.Insights.SearchApi.Client.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="legacyContentLookupQuery"> (optional)</param>
-        /// <returns>Task of ApiResponse (ContentLookupResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<ContentLookupResponse>> LookupLegacyContentPostAsyncWithHttpInfo (LegacyContentLookupQuery legacyContentLookupQuery = default(LegacyContentLookupQuery));
+        /// <returns>Task of ApiResponse (LegacyContentLookupResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<LegacyContentLookupResponse>> LookupLegacyContentPostAsyncWithHttpInfo (LegacyContentLookupQuery legacyContentLookupQuery = default(LegacyContentLookupQuery));
         /// <summary>
         /// 
         /// </summary>
@@ -651,10 +651,10 @@ namespace Informa.Insights.SearchApi.Client.Api
         /// </summary>
         /// <exception cref="Informa.Insights.SearchApi.Client.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="legacyContentId">Legacy Content ID</param>
-        /// <returns>ContentLookupResponse</returns>
-        public ContentLookupResponse LookupLegacyContentLegacyContentIdGet (string legacyContentId)
+        /// <returns>LegacyContentLookupResponse</returns>
+        public LegacyContentLookupResponse LookupLegacyContentLegacyContentIdGet (string legacyContentId)
         {
-             Informa.Insights.SearchApi.Client.Client.ApiResponse<ContentLookupResponse> localVarResponse = LookupLegacyContentLegacyContentIdGetWithHttpInfo(legacyContentId);
+             Informa.Insights.SearchApi.Client.Client.ApiResponse<LegacyContentLookupResponse> localVarResponse = LookupLegacyContentLegacyContentIdGetWithHttpInfo(legacyContentId);
              return localVarResponse.Data;
         }
 
@@ -663,8 +663,8 @@ namespace Informa.Insights.SearchApi.Client.Api
         /// </summary>
         /// <exception cref="Informa.Insights.SearchApi.Client.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="legacyContentId">Legacy Content ID</param>
-        /// <returns>ApiResponse of ContentLookupResponse</returns>
-        public Informa.Insights.SearchApi.Client.Client.ApiResponse< ContentLookupResponse > LookupLegacyContentLegacyContentIdGetWithHttpInfo (string legacyContentId)
+        /// <returns>ApiResponse of LegacyContentLookupResponse</returns>
+        public Informa.Insights.SearchApi.Client.Client.ApiResponse< LegacyContentLookupResponse > LookupLegacyContentLegacyContentIdGetWithHttpInfo (string legacyContentId)
         {
             // verify the required parameter 'legacyContentId' is set
             if (legacyContentId == null)
@@ -696,7 +696,7 @@ namespace Informa.Insights.SearchApi.Client.Api
             }
 
             // make the HTTP request
-            var localVarResponse = this.Client.Get< ContentLookupResponse >("/lookupLegacyContent/{legacyContentId}", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Get< LegacyContentLookupResponse >("/lookupLegacyContent/{legacyContentId}", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -712,10 +712,10 @@ namespace Informa.Insights.SearchApi.Client.Api
         /// </summary>
         /// <exception cref="Informa.Insights.SearchApi.Client.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="legacyContentId">Legacy Content ID</param>
-        /// <returns>Task of ContentLookupResponse</returns>
-        public async System.Threading.Tasks.Task<ContentLookupResponse> LookupLegacyContentLegacyContentIdGetAsync (string legacyContentId)
+        /// <returns>Task of LegacyContentLookupResponse</returns>
+        public async System.Threading.Tasks.Task<LegacyContentLookupResponse> LookupLegacyContentLegacyContentIdGetAsync (string legacyContentId)
         {
-             Informa.Insights.SearchApi.Client.Client.ApiResponse<ContentLookupResponse> localVarResponse = await LookupLegacyContentLegacyContentIdGetAsyncWithHttpInfo(legacyContentId);
+             Informa.Insights.SearchApi.Client.Client.ApiResponse<LegacyContentLookupResponse> localVarResponse = await LookupLegacyContentLegacyContentIdGetAsyncWithHttpInfo(legacyContentId);
              return localVarResponse.Data;
 
         }
@@ -725,8 +725,8 @@ namespace Informa.Insights.SearchApi.Client.Api
         /// </summary>
         /// <exception cref="Informa.Insights.SearchApi.Client.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="legacyContentId">Legacy Content ID</param>
-        /// <returns>Task of ApiResponse (ContentLookupResponse)</returns>
-        public async System.Threading.Tasks.Task<Informa.Insights.SearchApi.Client.Client.ApiResponse<ContentLookupResponse>> LookupLegacyContentLegacyContentIdGetAsyncWithHttpInfo (string legacyContentId)
+        /// <returns>Task of ApiResponse (LegacyContentLookupResponse)</returns>
+        public async System.Threading.Tasks.Task<Informa.Insights.SearchApi.Client.Client.ApiResponse<LegacyContentLookupResponse>> LookupLegacyContentLegacyContentIdGetAsyncWithHttpInfo (string legacyContentId)
         {
             // verify the required parameter 'legacyContentId' is set
             if (legacyContentId == null)
@@ -760,7 +760,7 @@ namespace Informa.Insights.SearchApi.Client.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.GetAsync<ContentLookupResponse>("/lookupLegacyContent/{legacyContentId}", localVarRequestOptions, this.Configuration);
+            var localVarResponse = await this.AsynchronousClient.GetAsync<LegacyContentLookupResponse>("/lookupLegacyContent/{legacyContentId}", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -776,10 +776,10 @@ namespace Informa.Insights.SearchApi.Client.Api
         /// </summary>
         /// <exception cref="Informa.Insights.SearchApi.Client.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="legacyContentLookupQuery"> (optional)</param>
-        /// <returns>ContentLookupResponse</returns>
-        public ContentLookupResponse LookupLegacyContentPost (LegacyContentLookupQuery legacyContentLookupQuery = default(LegacyContentLookupQuery))
+        /// <returns>LegacyContentLookupResponse</returns>
+        public LegacyContentLookupResponse LookupLegacyContentPost (LegacyContentLookupQuery legacyContentLookupQuery = default(LegacyContentLookupQuery))
         {
-             Informa.Insights.SearchApi.Client.Client.ApiResponse<ContentLookupResponse> localVarResponse = LookupLegacyContentPostWithHttpInfo(legacyContentLookupQuery);
+             Informa.Insights.SearchApi.Client.Client.ApiResponse<LegacyContentLookupResponse> localVarResponse = LookupLegacyContentPostWithHttpInfo(legacyContentLookupQuery);
              return localVarResponse.Data;
         }
 
@@ -788,8 +788,8 @@ namespace Informa.Insights.SearchApi.Client.Api
         /// </summary>
         /// <exception cref="Informa.Insights.SearchApi.Client.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="legacyContentLookupQuery"> (optional)</param>
-        /// <returns>ApiResponse of ContentLookupResponse</returns>
-        public Informa.Insights.SearchApi.Client.Client.ApiResponse< ContentLookupResponse > LookupLegacyContentPostWithHttpInfo (LegacyContentLookupQuery legacyContentLookupQuery = default(LegacyContentLookupQuery))
+        /// <returns>ApiResponse of LegacyContentLookupResponse</returns>
+        public Informa.Insights.SearchApi.Client.Client.ApiResponse< LegacyContentLookupResponse > LookupLegacyContentPostWithHttpInfo (LegacyContentLookupQuery legacyContentLookupQuery = default(LegacyContentLookupQuery))
         {
             Informa.Insights.SearchApi.Client.Client.RequestOptions localVarRequestOptions = new Informa.Insights.SearchApi.Client.Client.RequestOptions();
 
@@ -818,7 +818,7 @@ namespace Informa.Insights.SearchApi.Client.Api
             }
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post< ContentLookupResponse >("/lookupLegacyContent", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post< LegacyContentLookupResponse >("/lookupLegacyContent", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -834,10 +834,10 @@ namespace Informa.Insights.SearchApi.Client.Api
         /// </summary>
         /// <exception cref="Informa.Insights.SearchApi.Client.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="legacyContentLookupQuery"> (optional)</param>
-        /// <returns>Task of ContentLookupResponse</returns>
-        public async System.Threading.Tasks.Task<ContentLookupResponse> LookupLegacyContentPostAsync (LegacyContentLookupQuery legacyContentLookupQuery = default(LegacyContentLookupQuery))
+        /// <returns>Task of LegacyContentLookupResponse</returns>
+        public async System.Threading.Tasks.Task<LegacyContentLookupResponse> LookupLegacyContentPostAsync (LegacyContentLookupQuery legacyContentLookupQuery = default(LegacyContentLookupQuery))
         {
-             Informa.Insights.SearchApi.Client.Client.ApiResponse<ContentLookupResponse> localVarResponse = await LookupLegacyContentPostAsyncWithHttpInfo(legacyContentLookupQuery);
+             Informa.Insights.SearchApi.Client.Client.ApiResponse<LegacyContentLookupResponse> localVarResponse = await LookupLegacyContentPostAsyncWithHttpInfo(legacyContentLookupQuery);
              return localVarResponse.Data;
 
         }
@@ -847,8 +847,8 @@ namespace Informa.Insights.SearchApi.Client.Api
         /// </summary>
         /// <exception cref="Informa.Insights.SearchApi.Client.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="legacyContentLookupQuery"> (optional)</param>
-        /// <returns>Task of ApiResponse (ContentLookupResponse)</returns>
-        public async System.Threading.Tasks.Task<Informa.Insights.SearchApi.Client.Client.ApiResponse<ContentLookupResponse>> LookupLegacyContentPostAsyncWithHttpInfo (LegacyContentLookupQuery legacyContentLookupQuery = default(LegacyContentLookupQuery))
+        /// <returns>Task of ApiResponse (LegacyContentLookupResponse)</returns>
+        public async System.Threading.Tasks.Task<Informa.Insights.SearchApi.Client.Client.ApiResponse<LegacyContentLookupResponse>> LookupLegacyContentPostAsyncWithHttpInfo (LegacyContentLookupQuery legacyContentLookupQuery = default(LegacyContentLookupQuery))
         {
 
             Informa.Insights.SearchApi.Client.Client.RequestOptions localVarRequestOptions = new Informa.Insights.SearchApi.Client.Client.RequestOptions();
@@ -879,7 +879,7 @@ namespace Informa.Insights.SearchApi.Client.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<ContentLookupResponse>("/lookupLegacyContent", localVarRequestOptions, this.Configuration);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<LegacyContentLookupResponse>("/lookupLegacyContent", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {

@@ -148,6 +148,11 @@ namespace Informa.Insights.SearchApi.SolrConnector
 
         #region Content Lookup
 
+        /// <summary>
+        /// Finds all content in the MASTER index that has a matching Content ID
+        /// </summary>
+        /// <param name="contentIds"></param>
+        /// <returns></returns>
         public async Task<List<ContentLookupResult>> LookupContentByIds(List<string> contentIds)
         {
             // Must search for something
@@ -192,6 +197,63 @@ namespace Informa.Insights.SearchApi.SolrConnector
                     contentResults.Add(new ContentLookupResult()
                     {
                         ContentId = contentId,
+                        Title = string.Empty,
+                        Exists = false
+                    });
+                    foundIds.Add(contentId); // Just in case someone asked for the same id twice, note that we've added it already
+                }
+            }
+        }
+
+        /// <summary>
+        /// Finds all content in the MASTER index that has a matching Legacy Content ID
+        /// </summary>
+        /// <param name="legacyContentIds"></param>
+        /// <returns></returns>
+        public async Task<List<LegacyContentLookupResult>> LookupContentByLegacyIds(List<string> legacyContentIds)
+        {
+            if (legacyContentIds == null || !legacyContentIds.Any())
+            {
+                return new List<LegacyContentLookupResult>();
+            }
+
+            try
+            {
+                var queryList = legacyContentIds.Select(id => $"escenic_id_t:{id.Trim()}");
+                var query = string.Join(" OR ", queryList);
+                var solrQuery = new SolrQuery(query);
+                var results = await _solrAllContent.QueryAsync(solrQuery, SolrConfig.StandardQueryOptions);
+                var legacyContentResults = results.ConvertToLegacyContentLookupResults();
+                AddMissingLegacyContentIds(legacyContentResults, legacyContentIds);
+                return legacyContentResults;
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex, "Error querying Solr");
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// Any Content ID in <paramref name="legacyContentIds"/>
+        /// that does not already exist in <paramref name="legacyContentResults"/>
+        /// will be added with Exists = false.
+        /// </summary>
+        /// <param name="legacyContentResults"></param>
+        /// <param name="legacyContentIds"></param>
+        private void AddMissingLegacyContentIds(List<LegacyContentLookupResult> legacyContentResults, List<string> legacyContentIds)
+        {
+            // extract the found ContentIds
+            var foundIds = legacyContentResults.Select(a => a.LegacyContentId).Distinct().ToList();
+
+            foreach (var contentId in legacyContentIds)
+            {
+                if (!foundIds.Contains(contentId))
+                {
+                    legacyContentResults.Add(new LegacyContentLookupResult()
+                    {
+                        LegacyContentId = contentId,
+                        ContentId = string.Empty,
                         Title = string.Empty,
                         Exists = false
                     });
@@ -311,6 +373,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
                 throw;
             }
         }
+
 
 
     }

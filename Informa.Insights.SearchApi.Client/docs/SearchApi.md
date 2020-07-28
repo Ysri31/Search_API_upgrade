@@ -156,7 +156,7 @@ Name | Type | Description  | Notes
 
 <a name="lookuplegacycontentlegacycontentidget"></a>
 # **LookupLegacyContentLegacyContentIdGet**
-> ContentLookupResponse LookupLegacyContentLegacyContentIdGet (string legacyContentId)
+> LegacyContentLookupResponse LookupLegacyContentLegacyContentIdGet (string legacyContentId)
 
 
 
@@ -186,7 +186,7 @@ namespace Example
 
             try
             {
-                ContentLookupResponse result = apiInstance.LookupLegacyContentLegacyContentIdGet(legacyContentId);
+                LegacyContentLookupResponse result = apiInstance.LookupLegacyContentLegacyContentIdGet(legacyContentId);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -208,7 +208,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**ContentLookupResponse**](ContentLookupResponse.md)
+[**LegacyContentLookupResponse**](LegacyContentLookupResponse.md)
 
 ### Authorization
 
@@ -229,7 +229,7 @@ Name | Type | Description  | Notes
 
 <a name="lookuplegacycontentpost"></a>
 # **LookupLegacyContentPost**
-> ContentLookupResponse LookupLegacyContentPost (LegacyContentLookupQuery legacyContentLookupQuery = null)
+> LegacyContentLookupResponse LookupLegacyContentPost (LegacyContentLookupQuery legacyContentLookupQuery = null)
 
 
 
@@ -259,7 +259,7 @@ namespace Example
 
             try
             {
-                ContentLookupResponse result = apiInstance.LookupLegacyContentPost(legacyContentLookupQuery);
+                LegacyContentLookupResponse result = apiInstance.LookupLegacyContentPost(legacyContentLookupQuery);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -281,7 +281,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**ContentLookupResponse**](ContentLookupResponse.md)
+[**LegacyContentLookupResponse**](LegacyContentLookupResponse.md)
 
 ### Authorization
 

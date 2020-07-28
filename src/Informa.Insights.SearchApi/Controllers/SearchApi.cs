@@ -92,23 +92,19 @@ namespace Informa.Insights.SearchApi.Controllers
         [Route("/v1/lookupLegacyContent/{legacyContentId}")]
         [ValidateModelState]
         [SwaggerOperation("LookupLegacyContentLegacyContentIdGet")]
-        [SwaggerResponse(statusCode: 200, type: typeof(ContentLookupResponse), description: "Response for looking up Content by legacy Content ID")]
+        [SwaggerResponse(statusCode: 200, type: typeof(LegacyContentLookupResponse), description: "Response for looking up Content by legacy Content ID")]
         [SwaggerResponse(statusCode: 0, type: typeof(Error), description: "Unspecific error")]
         public virtual async Task<IActionResult> LookupLegacyContentLegacyContentIdGet([FromRoute][Required]string legacyContentId)
         { 
+            if (string.IsNullOrEmpty(legacyContentId))
+            {
+                return BadRequest("legacyContentId is required.");
+            }
 
-            //TODO: Uncomment the next line to return response 200 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
-            // return StatusCode(200, default(ContentLookupResponse));
-            //TODO: Uncomment the next line to return response 0 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
-            // return StatusCode(0, default(Error));
-            string exampleJson = null;
-            exampleJson = "{\r\n  \"contentLookupResults\" : [ {\r\n    \"contentId\" : \"contentId\",\r\n    \"exists\" : true,\r\n    \"title\" : \"title\"\r\n  }, {\r\n    \"contentId\" : \"contentId\",\r\n    \"exists\" : true,\r\n    \"title\" : \"title\"\r\n  }, {\r\n    \"contentId\" : \"contentId\",\r\n    \"exists\" : true,\r\n    \"title\" : \"title\"\r\n  }, {\r\n    \"contentId\" : \"contentId\",\r\n    \"exists\" : true,\r\n    \"title\" : \"title\"\r\n  }, {\r\n    \"contentId\" : \"contentId\",\r\n    \"exists\" : true,\r\n    \"title\" : \"title\"\r\n  } ]\r\n}";
-            
-            var example = exampleJson != null
-            ? JsonConvert.DeserializeObject<ContentLookupResponse>(exampleJson)
-            : default(ContentLookupResponse);
-            //TODO: Change the data returned
-            return new ObjectResult(example);
+            var lookupImpl = new LookupControllerImpl(_solrContentSearch);
+            var results = await lookupImpl.LookupLegacyContentId(legacyContentId);
+            var response = new ObjectResult(results);
+            return response;
         }
 
         /// <summary>
@@ -122,23 +118,28 @@ namespace Informa.Insights.SearchApi.Controllers
         [Route("/v1/lookupLegacyContent")]
         [ValidateModelState]
         [SwaggerOperation("LookupLegacyContentPost")]
-        [SwaggerResponse(statusCode: 200, type: typeof(ContentLookupResponse), description: "Response for looking up Content by legacy Content ID")]
+        [SwaggerResponse(statusCode: 200, type: typeof(LegacyContentLookupResponse), description: "Response for looking up Content by legacy Content ID")]
         [SwaggerResponse(statusCode: 0, type: typeof(Error), description: "Unspecific error")]
         public virtual async Task<IActionResult> LookupLegacyContentPost([FromBody]LegacyContentLookupQuery legacyContentLookupQuery)
-        { 
+        {
+            // check the request
+            if (legacyContentLookupQuery == null || 
+                legacyContentLookupQuery.LegacyContentIds == null || 
+                !legacyContentLookupQuery.LegacyContentIds.Any())
+            {
+                return BadRequest("LegacyContentIds field is required.");
+            }
 
-            //TODO: Uncomment the next line to return response 200 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
-            // return StatusCode(200, default(ContentLookupResponse));
-            //TODO: Uncomment the next line to return response 0 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
-            // return StatusCode(0, default(Error));
-            string exampleJson = null;
-            exampleJson = "{\r\n  \"contentLookupResults\" : [ {\r\n    \"contentId\" : \"contentId\",\r\n    \"exists\" : true,\r\n    \"title\" : \"title\"\r\n  }, {\r\n    \"contentId\" : \"contentId\",\r\n    \"exists\" : true,\r\n    \"title\" : \"title\"\r\n  }, {\r\n    \"contentId\" : \"contentId\",\r\n    \"exists\" : true,\r\n    \"title\" : \"title\"\r\n  }, {\r\n    \"contentId\" : \"contentId\",\r\n    \"exists\" : true,\r\n    \"title\" : \"title\"\r\n  }, {\r\n    \"contentId\" : \"contentId\",\r\n    \"exists\" : true,\r\n    \"title\" : \"title\"\r\n  } ]\r\n}";
-            
-            var example = exampleJson != null
-            ? JsonConvert.DeserializeObject<ContentLookupResponse>(exampleJson)
-            : default(ContentLookupResponse);
-            //TODO: Change the data returned
-            return new ObjectResult(example);
+            if (legacyContentLookupQuery.LegacyContentIds.Count > AppSecrets.Instance.MaxContentIdLookupCount)
+            {
+                return BadRequest($"Cannot lookup more than {AppSecrets.Instance.MaxContentIdLookupCount} Legacy Content IDs.");
+            }
+
+
+            var lookupImpl = new LookupControllerImpl(_solrContentSearch);
+            var results = await lookupImpl.LookupLegacyContentIds(legacyContentLookupQuery);
+            var response = new ObjectResult(results);
+            return response;
         }
 
         /// <summary>
@@ -171,19 +172,6 @@ namespace Informa.Insights.SearchApi.Controllers
             var results = await lookupImpl.Lookup(contentLookupQuery);
             var response = new ObjectResult(results);
             return response;
-
-            ////TODO: Uncomment the next line to return response 200 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
-            //// return StatusCode(200, default(ContentLookupResponse));
-            ////TODO: Uncomment the next line to return response 0 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
-            //// return StatusCode(0, default(Error));
-            //string exampleJson = null;
-            //exampleJson = "{\r\n  \"contentLookupResults\" : [ {\r\n    \"contentId\" : \"contentId\",\r\n    \"exists\" : true,\r\n    \"title\" : \"title\"\r\n  }, {\r\n    \"contentId\" : \"contentId\",\r\n    \"exists\" : true,\r\n    \"title\" : \"title\"\r\n  }, {\r\n    \"contentId\" : \"contentId\",\r\n    \"exists\" : true,\r\n    \"title\" : \"title\"\r\n  }, {\r\n    \"contentId\" : \"contentId\",\r\n    \"exists\" : true,\r\n    \"title\" : \"title\"\r\n  }, {\r\n    \"contentId\" : \"contentId\",\r\n    \"exists\" : true,\r\n    \"title\" : \"title\"\r\n  } ]\r\n}";
-            //
-            //var example = exampleJson != null
-            //? JsonConvert.DeserializeObject<ContentLookupResponse>(exampleJson)
-            //: default(ContentLookupResponse);
-            ////TODO: Change the data returned
-            //return new ObjectResult(example);
         }
 
         /// <summary>

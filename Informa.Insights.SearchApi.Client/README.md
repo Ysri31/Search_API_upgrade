@@ -123,6 +123,8 @@ Class | Method | HTTP request | Description
  - [Model.EntitlementCode](docs/EntitlementCode.md)
  - [Model.Error](docs/Error.md)
  - [Model.LegacyContentLookupQuery](docs/LegacyContentLookupQuery.md)
+ - [Model.LegacyContentLookupResponse](docs/LegacyContentLookupResponse.md)
+ - [Model.LegacyContentLookupResult](docs/LegacyContentLookupResult.md)
  - [Model.Taxonomy](docs/Taxonomy.md)
  - [Model.TaxonomyList](docs/TaxonomyList.md)
  - [Model.TaxonomyQueryList](docs/TaxonomyQueryList.md)
