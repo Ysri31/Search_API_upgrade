@@ -29,19 +29,19 @@ namespace Informa.Insights.SearchApi.Models
         /// <summary>
         /// Gets or Sets ContentId
         /// </summary>
-        [DataMember(Name="contentId", EmitDefaultValue=false)]
+        [DataMember(Name="contentId", EmitDefaultValue= true)]
         public string ContentId { get; set; }
 
         /// <summary>
         /// Gets or Sets Title
         /// </summary>
-        [DataMember(Name="title", EmitDefaultValue=false)]
+        [DataMember(Name="title", EmitDefaultValue= true)]
         public string Title { get; set; }
 
         /// <summary>
         /// Gets or Sets Exists
         /// </summary>
-        [DataMember(Name="exists", EmitDefaultValue=false)]
+        [DataMember(Name="exists", EmitDefaultValue=true)]
         public bool Exists { get; set; }
 
         /// <summary>
