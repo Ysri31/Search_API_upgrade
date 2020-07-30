@@ -27,11 +27,11 @@ namespace Informa.Insights.SearchApi.Models
     public partial class ContentUpdates : IEquatable<ContentUpdates>
     {
         /// <summary>
-        /// Lists indidvidual content updates
+        /// Lists individual content updates
         /// </summary>
-        /// <value>Lists indidvidual content updates</value>
-        [DataMember(Name="contentUpdates", EmitDefaultValue=false)]
-        public List<ContentUpdate> _ContentUpdates { get; set; }
+        /// <value>Lists individual content updates</value>
+        [DataMember(Name="updates", EmitDefaultValue=false)]
+        public List<ContentUpdate> Updates { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -41,7 +41,7 @@ namespace Informa.Insights.SearchApi.Models
         {
             var sb = new StringBuilder();
             sb.Append("class ContentUpdates {\n");
-            sb.Append("  _ContentUpdates: ").Append(_ContentUpdates).Append("\n");
+            sb.Append("  Updates: ").Append(Updates).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -79,10 +79,10 @@ namespace Informa.Insights.SearchApi.Models
 
             return 
                 (
-                    _ContentUpdates == other._ContentUpdates ||
-                    _ContentUpdates != null &&
-                    other._ContentUpdates != null &&
-                    _ContentUpdates.SequenceEqual(other._ContentUpdates)
+                    Updates == other.Updates ||
+                    Updates != null &&
+                    other.Updates != null &&
+                    Updates.SequenceEqual(other.Updates)
                 );
         }
 
@@ -96,8 +96,8 @@ namespace Informa.Insights.SearchApi.Models
             {
                 var hashCode = 41;
                 // Suitable nullity checks etc, of course :)
-                    if (_ContentUpdates != null)
-                    hashCode = hashCode * 59 + _ContentUpdates.GetHashCode();
+                    if (Updates != null)
+                    hashCode = hashCode * 59 + Updates.GetHashCode();
                 return hashCode;
             }
         }

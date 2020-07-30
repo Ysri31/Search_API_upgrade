@@ -3,6 +3,7 @@ using Informa.Insights.SearchApi.SolrConnector;
 using Microsoft.AspNetCore.Mvc;
 using Serilog;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
@@ -15,14 +16,17 @@ namespace Informa.Insights.SearchApi.Controllers.Implementations
     public class SearchControllerImpl : ISearchControllerImpl
     {
         readonly ContentSearch _solrContentSearch;
+        readonly ContentUpdater _contentUpdater;
 
         /// <summary>
         /// 
         /// </summary>
         /// <param name="solrContentSearch"></param>
-        public SearchControllerImpl(ContentSearch solrContentSearch)
+        /// <param name="contentUpdater"></param>
+        public SearchControllerImpl(ContentSearch solrContentSearch, ContentUpdater contentUpdater)
         {
             _solrContentSearch = solrContentSearch;
+            _contentUpdater = contentUpdater;
         }
 
         #region Public methods
@@ -40,6 +44,36 @@ namespace Informa.Insights.SearchApi.Controllers.Implementations
                             : await SearchSolrByTitle(contentQuery.SearchQuery);
             return response;
         }
+
+        /// <summary>
+        /// Implementation of the /updateContent endpoint
+        /// </summary>
+        /// <param name="contentUpdates"></param>
+        /// <returns></returns>
+        public async Task<ContentUpdateResponse> UpdateContent(ContentUpdates contentUpdates)
+        {
+            try
+            {
+                var results = new List<ContentUpdateResult>();
+                foreach (var update in contentUpdates.Updates)
+                {
+                    var contentUpdateResult = await UpdateSolr(update);
+                    results.Add(contentUpdateResult);
+                }
+
+                var response = new ContentUpdateResponse()
+                {
+                    ContentUpdateResults = results
+                };
+                return response;
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex, $"Error updating content. {ex.Message}");
+                throw;
+            }
+        }
+
 
         #endregion
 
@@ -125,6 +159,19 @@ namespace Informa.Insights.SearchApi.Controllers.Implementations
                 return true;
             }
             return false;
+        }
+
+        private async Task<ContentUpdateResult> UpdateSolr(ContentUpdate update)
+        {
+            var solrResult = await _contentUpdater.UpdateContentProductCodesAndAddOnCodes(update.ContentId, update.ProductCodes, update.AddOnCodes);
+            //return result;
+            var result = new ContentUpdateResult()
+            {
+                ContentId = solrResult.ContentId,
+                Exists = solrResult.Exists,
+                Updated = solrResult.Updated
+            };
+            return result;
         }
 
         #endregion

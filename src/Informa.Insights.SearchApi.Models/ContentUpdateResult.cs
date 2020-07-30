@@ -30,21 +30,21 @@ namespace Informa.Insights.SearchApi.Models
         /// Sitecore Content ID - Article Number
         /// </summary>
         /// <value>Sitecore Content ID - Article Number</value>
-        [DataMember(Name="contentId", EmitDefaultValue=false)]
+        [DataMember(Name="contentId", EmitDefaultValue=true)]
         public string ContentId { get; set; }
 
         /// <summary>
         /// True if content ID was found in solr.
         /// </summary>
         /// <value>True if content ID was found in solr.</value>
-        [DataMember(Name="exists", EmitDefaultValue=false)]
+        [DataMember(Name="exists", EmitDefaultValue=true)]
         public bool Exists { get; set; }
 
         /// <summary>
         /// True if content was updated. False if Content ID failed to update. Only applies if exists is true.
         /// </summary>
         /// <value>True if content was updated. False if Content ID failed to update. Only applies if exists is true.</value>
-        [DataMember(Name="updated", EmitDefaultValue=false)]
+        [DataMember(Name="updated", EmitDefaultValue=true)]
         public bool Updated { get; set; }
 
         /// <summary>

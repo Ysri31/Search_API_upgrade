@@ -78,7 +78,8 @@ namespace Informa.Insights.SearchApi.Tests
         private SearchApiController GetSearchApiController()
         {
             var solrContentSearch = ServiceProvider.GetService<ContentSearch>();
-            var searchImpl = new SearchControllerImpl(solrContentSearch);
+            var contentUpdater = ServiceProvider.GetService<ContentUpdater>();
+            var searchImpl = new SearchControllerImpl(solrContentSearch, contentUpdater);
             var lookupImpl = new LookupControllerImpl(solrContentSearch);
             var b2BImpl = new B2BControllerImpl(solrContentSearch);
             var searchController = new SearchApiController(searchImpl, lookupImpl, b2BImpl);

@@ -2,6 +2,7 @@
 using Informa.Insights.SearchApi.SolrConnector.Models;
 using Serilog;
 using SolrNet;
+using SolrNet.Commands;
 using SolrNet.Commands.Parameters;
 using System;
 using System.Collections.Generic;
@@ -188,7 +189,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
         private void AddMissingContentIds(List<ContentLookupResult> contentResults, List<string> contentIds)
         {
             // extract the found ContentIds
-            var foundIds = contentResults.Select(a=>a.ContentId).Distinct().ToList();
+            var foundIds = contentResults.Select(a => a.ContentId).Distinct().ToList();
 
             foreach (var contentId in contentIds)
             {
@@ -262,6 +263,29 @@ namespace Informa.Insights.SearchApi.SolrConnector
             }
         }
 
+        public async Task<List<B2BContentAssetResult>> LookupContentAssets(string contentId)
+        {
+            // Must search for something
+            if (contentId == null)
+            {
+                return new List<B2BContentAssetResult>();
+            }
+
+            try
+            {
+                var query = $"article_number_t:{contentId.Trim()}";
+                var solrQuery = new SolrQuery(query);
+                var results = await _solrPublishedContent.QueryAsync(solrQuery, SolrConfig.StandardQueryOptions);
+                var searchResults = results.ConvertToB2BContentAssetResults();
+                return searchResults;
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex, "Error querying Solr");
+                throw;
+            }
+        }
+
         #endregion
 
         #region B2B
@@ -313,8 +337,8 @@ namespace Informa.Insights.SearchApi.SolrConnector
             }
         }
 
-        private async Task<List<B2BUpdatedContent>> QuerySolrForUpdatedB2BContent(DateTime startDateValue, 
-            DateTime endDateValue, 
+        private async Task<List<B2BUpdatedContent>> QuerySolrForUpdatedB2BContent(DateTime startDateValue,
+            DateTime endDateValue,
             IEnumerable<string> entitlementCodes)
         {
             // check based on update date
@@ -333,15 +357,14 @@ namespace Informa.Insights.SearchApi.SolrConnector
             var query = $"modified_date_tdt:[{formattedStartDate} TO {formattedEndDate}] AND article_number_t:*";
             // TODO: change the query once add on code is available
             //var query = $"modified_date_tdt:[{formattedStartDate} TO {formattedEndDate}] AND addon_code_sm:({addOnCodes}) AND article_number_t:*";
-
             var solrQuery = new SolrQuery(query);
             var solrUpdatedResults = await _solrPublishedContent.QueryAsync(solrQuery, SolrConfig.StandardQueryOptions);
             var updatedContent = solrUpdatedResults.ConvertToB2BUpdatedContent();
             return updatedContent;
         }
 
-        private async Task<List<B2BDeletedContent>> QuerySolrForDeletedB2BContent(DateTime startDateValue, 
-            DateTime endDateValue, 
+        private async Task<List<B2BDeletedContent>> QuerySolrForDeletedB2BContent(DateTime startDateValue,
+            DateTime endDateValue,
             IEnumerable<string> entitlementCodes)
         {
             // TODO: BIG TODO: how to find deleted content
@@ -350,31 +373,6 @@ namespace Informa.Insights.SearchApi.SolrConnector
         }
 
         #endregion
-
-        public async Task<List<B2BContentAssetResult>> LookupContentAssets(string contentId)
-        {
-            // Must search for something
-            if (contentId == null)
-            {
-                return new List<B2BContentAssetResult>();
-            }
-
-            try
-            {
-                var query = $"article_number_t:{contentId.Trim()}";
-                var solrQuery = new SolrQuery(query);
-                var results = await _solrPublishedContent.QueryAsync(solrQuery, SolrConfig.StandardQueryOptions);
-                var searchResults = results.ConvertToB2BContentAssetResults();
-                return searchResults;
-            }
-            catch (Exception ex)
-            {
-                Log.Error(ex, "Error querying Solr");
-                throw;
-            }
-        }
-
-
 
     }
 }

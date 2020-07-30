@@ -69,6 +69,7 @@ namespace Informa.Insights.SearchApi
             services.AddSolrNet<AllContent>(AppSecrets.MasterSolrBaseUri);
             services.AddSolrNet<EntitlementContent>(AppSecrets.WebSolrBaseUri);
             services.AddScoped<ContentSearch>();
+            services.AddScoped<ContentUpdater>();
 
             services.AddScoped<ISearchControllerImpl, SearchControllerImpl>();
             services.AddScoped<ILookupControllerImpl, LookupControllerImpl>();

@@ -1555,7 +1555,7 @@
       },
       "ContentUpdates" : {
         "example" : {
-          "contentUpdates" : [ {
+          "updates" : [ {
             "contentId" : "contentId",
             "productCodes" : [ "productCodes", "productCodes" ],
             "addOnCodes" : [ "addOnCodes", "addOnCodes" ]
@@ -1566,8 +1566,8 @@
           } ]
         },
         "properties" : {
-          "contentUpdates" : {
-            "description" : "Lists indidvidual content updates",
+          "updates" : {
+            "description" : "Lists individual content updates",
             "items" : {
               "$ref" : "#/components/schemas/ContentUpdate"
             },
@@ -1603,7 +1603,7 @@
             "type" : "array"
           }
         },
-        "title" : "indidvidual content item with product codes and add-ons",
+        "title" : "individual content item with product codes and add-ons",
         "type" : "object"
       },
       "ContentUpdateResponse" : {

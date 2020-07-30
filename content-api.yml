@@ -392,13 +392,13 @@ components:
       title: Content to update in Solr
       type: object
       properties:
-        contentUpdates:
-          description: Lists indidvidual content updates
+        updates:
+          description: Lists individual content updates
           type: array
           items: 
             $ref: '#/components/schemas/ContentUpdate'
     ContentUpdate:
-      title: indidvidual content item with product codes and add-ons
+      title: individual content item with product codes and add-ons
       type: object
       properties:
         contentId:

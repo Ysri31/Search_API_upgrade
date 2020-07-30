@@ -223,8 +223,24 @@ namespace Informa.Insights.SearchApi.Controllers
         [SwaggerResponse(statusCode: 200, type: typeof(ContentUpdateResponse), description: "Response for updating Content")]
         [SwaggerResponse(statusCode: 0, type: typeof(Error), description: "Unspecific error")]
         public virtual async Task<IActionResult> UpdateContentPost([FromBody]ContentUpdates contentUpdates)
-        { 
+        {
+            // check the request
+            if (contentUpdates == null || 
+                contentUpdates.Updates == null ||
+                !contentUpdates.Updates.Any())
+            {
+                return BadRequest("updates field is required.");
+            }
 
+            if (contentUpdates.Updates.Count() > AppSecrets.Instance.MaxContentUpdatesCount)
+            {
+                return BadRequest($"content updates limit is {AppSecrets.Instance.MaxContentUpdatesCount} content IDs.");
+            }
+
+
+            var results = await _searchImpl.UpdateContent(contentUpdates);
+            var response = new ObjectResult(results);
+            return response;
             //TODO: Uncomment the next line to return response 200 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
             // return StatusCode(200, default(ContentUpdateResponse));
             //TODO: Uncomment the next line to return response 0 or use other options such as return this.NotFound(), return this.BadRequest(..), ...

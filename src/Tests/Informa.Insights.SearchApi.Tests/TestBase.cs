@@ -51,6 +51,7 @@ namespace Informa.Insights.SearchApi.Tests
             var serviceCollection = new ServiceCollection();
             serviceCollection.AddSolrNet<PublishedContent>(AppSecrets.WebSolrBaseUri);
             serviceCollection.AddSingleton<ContentSearch>();
+            serviceCollection.AddSingleton<ContentUpdater>();
 
             ServiceProvider = serviceCollection
                 .BuildServiceProvider();
