@@ -9,15 +9,29 @@ using System.Threading.Tasks;
 
 namespace Informa.Insights.SearchApi.Controllers.Implementations
 {
-    internal class SearchControllerImpl
+    /// <summary>
+    /// Implementation of the Search API
+    /// </summary>
+    public class SearchControllerImpl : ISearchControllerImpl
     {
         readonly ContentSearch _solrContentSearch;
 
-        internal SearchControllerImpl(ContentSearch solrContentSearch)
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="solrContentSearch"></param>
+        public SearchControllerImpl(ContentSearch solrContentSearch)
         {
             _solrContentSearch = solrContentSearch;
         }
 
+        #region Public methods
+
+        /// <summary>
+        /// Implementation of the /search endpoint
+        /// </summary>
+        /// <param name="contentQuery"></param>
+        /// <returns></returns>
         public async Task<ContentQueryResponse> Search(ContentQuery contentQuery)
         {
             //var response = await SearchSolr(contentQuery.SearchQuery);
@@ -26,6 +40,10 @@ namespace Informa.Insights.SearchApi.Controllers.Implementations
                             : await SearchSolrByTitle(contentQuery.SearchQuery);
             return response;
         }
+
+        #endregion
+
+        #region private helper methods
 
         /// <summary>
         /// Search both the Content ID and Title
@@ -109,5 +127,6 @@ namespace Informa.Insights.SearchApi.Controllers.Implementations
             return false;
         }
 
+        #endregion
     }
 }

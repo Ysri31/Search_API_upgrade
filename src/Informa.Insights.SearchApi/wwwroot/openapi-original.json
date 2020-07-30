@@ -7,7 +7,7 @@
     },
     "description" : "API description for content queries to the insights authoring (cms) platform",
     "title" : "Informa Insights CMS Search API",
-    "version" : "0.1.6"
+    "version" : "0.1.7"
   },
   "servers" : [ {
     "description" : "Prod Content API",
@@ -313,6 +313,46 @@
               }
             },
             "description" : "Response for looking up Content by legacy Content ID"
+          },
+          "default" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            },
+            "description" : "Unspecific error"
+          }
+        },
+        "security" : [ {
+          "cmscontent_auth" : [ "read:cmscontent_auth" ]
+        } ],
+        "tags" : [ "search" ]
+      }
+    },
+    "/updateContent" : {
+      "post" : {
+        "description" : "updates Solr product codes and add-ons",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ContentUpdates"
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ContentUpdateResponse"
+                }
+              }
+            },
+            "description" : "Response for updating Content"
           },
           "default" : {
             "content" : {
@@ -1511,6 +1551,106 @@
           }
         },
         "title" : "List of content assets for a content ID",
+        "type" : "object"
+      },
+      "ContentUpdates" : {
+        "example" : {
+          "contentUpdates" : [ {
+            "contentId" : "contentId",
+            "productCodes" : [ "productCodes", "productCodes" ],
+            "addOnCodes" : [ "addOnCodes", "addOnCodes" ]
+          }, {
+            "contentId" : "contentId",
+            "productCodes" : [ "productCodes", "productCodes" ],
+            "addOnCodes" : [ "addOnCodes", "addOnCodes" ]
+          } ]
+        },
+        "properties" : {
+          "contentUpdates" : {
+            "description" : "Lists indidvidual content updates",
+            "items" : {
+              "$ref" : "#/components/schemas/ContentUpdate"
+            },
+            "type" : "array"
+          }
+        },
+        "title" : "Content to update in Solr",
+        "type" : "object"
+      },
+      "ContentUpdate" : {
+        "example" : {
+          "contentId" : "contentId",
+          "productCodes" : [ "productCodes", "productCodes" ],
+          "addOnCodes" : [ "addOnCodes", "addOnCodes" ]
+        },
+        "properties" : {
+          "contentId" : {
+            "description" : "Sitecore Content ID - Article Number",
+            "type" : "string"
+          },
+          "productCodes" : {
+            "description" : "list of product codes",
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array"
+          },
+          "addOnCodes" : {
+            "description" : "list of add-on codes",
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array"
+          }
+        },
+        "title" : "indidvidual content item with product codes and add-ons",
+        "type" : "object"
+      },
+      "ContentUpdateResponse" : {
+        "example" : {
+          "ContentUpdateResults" : [ {
+            "contentId" : "contentId",
+            "exists" : true,
+            "updated" : true
+          }, {
+            "contentId" : "contentId",
+            "exists" : true,
+            "updated" : true
+          } ]
+        },
+        "properties" : {
+          "ContentUpdateResults" : {
+            "description" : "list of content update results",
+            "items" : {
+              "$ref" : "#/components/schemas/ContentUpdateResult"
+            },
+            "type" : "array"
+          }
+        },
+        "title" : "response for content updates",
+        "type" : "object"
+      },
+      "ContentUpdateResult" : {
+        "example" : {
+          "contentId" : "contentId",
+          "exists" : true,
+          "updated" : true
+        },
+        "properties" : {
+          "contentId" : {
+            "description" : "Sitecore Content ID - Article Number",
+            "type" : "string"
+          },
+          "exists" : {
+            "description" : "True if content ID was found in solr.",
+            "type" : "boolean"
+          },
+          "updated" : {
+            "description" : "True if content was updated. False if Content ID failed to update. Only applies if exists is true.",
+            "type" : "boolean"
+          }
+        },
+        "title" : "result for an individual content update",
         "type" : "object"
       },
       "AbstractResponse" : {

@@ -1,4 +1,5 @@
 using Informa.Insights.SearchApi.Controllers;
+using Informa.Insights.SearchApi.Controllers.Implementations;
 using Informa.Insights.SearchApi.Models;
 using Informa.Insights.SearchApi.SolrConnector;
 using Microsoft.AspNetCore.Mvc;
@@ -20,7 +21,7 @@ namespace Informa.Insights.SearchApi.Tests
         [TestMethod]
         public void SearchByContentIDReturnsCorrectResult()
         {
-            var queryContentId = "OM984902";
+            var queryContentId = "OM984811";
             var searchController = GetSearchApiController();
             var contentQuery = new ContentQuery()
             {
@@ -37,7 +38,7 @@ namespace Informa.Insights.SearchApi.Tests
         [TestMethod]
         public void SearchByTitleReturnsCorrectResult()
         {
-            var searchQuery = "battery";
+            var searchQuery = "Digest";
             var searchController = GetSearchApiController();
 
             var contentQuery = new ContentQuery()
@@ -77,7 +78,10 @@ namespace Informa.Insights.SearchApi.Tests
         private SearchApiController GetSearchApiController()
         {
             var solrContentSearch = ServiceProvider.GetService<ContentSearch>();
-            var searchController = new SearchApiController(solrContentSearch);
+            var searchImpl = new SearchControllerImpl(solrContentSearch);
+            var lookupImpl = new LookupControllerImpl(solrContentSearch);
+            var b2BImpl = new B2BControllerImpl(solrContentSearch);
+            var searchController = new SearchApiController(searchImpl, lookupImpl, b2BImpl);
             return searchController;
         }
     }
