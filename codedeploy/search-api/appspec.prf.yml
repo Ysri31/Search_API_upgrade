@@ -1,0 +1,16 @@
+version: 0.0
+os: linux
+files:
+  - source: Config/prf/12-ins-search-api.conf
+    destination: /etc/nginx/conf.d/
+  - source: source
+    destination: /opt/ins-search-api
+  - source: Config/prf/ins-search-api.service
+    destination: /etc/systemd/system/
+hooks:
+  ApplicationStop:
+    - location: Scripts/StopService.sh
+      timeout: 180
+  ApplicationStart:
+    - location: Scripts/StartService.sh
+      timeout: 180
