@@ -57,7 +57,7 @@ namespace Informa.Insights.SearchApi.Controllers.Implementations
                 var results = new List<ContentUpdateResult>();
                 foreach (var update in contentUpdates.Updates)
                 {
-                    var contentUpdateResult = await UpdateSolr(update);
+                    var contentUpdateResult = await UpdateSolrContentProductCodesAndAddOnCodes(update);
                     results.Add(contentUpdateResult);
                 }
 
@@ -161,10 +161,14 @@ namespace Informa.Insights.SearchApi.Controllers.Implementations
             return false;
         }
 
-        private async Task<ContentUpdateResult> UpdateSolr(ContentUpdate update)
+        private async Task<ContentUpdateResult> UpdateSolrContentProductCodesAndAddOnCodes(ContentUpdate update)
         {
-            var solrResult = await _contentUpdater.UpdateContentProductCodesAndAddOnCodes(update.ContentId, update.ProductCodes, update.AddOnCodes);
-            //return result;
+            var contentId = update.ContentId;
+            var productCodes = update.ProductCodes ?? new List<string>();
+            var addOnCodes = update.AddOnCodes ?? new List<string>();
+
+            var solrResult = await _contentUpdater.UpdateContentProductCodesAndAddOnCodes(contentId, productCodes, addOnCodes);
+
             var result = new ContentUpdateResult()
             {
                 ContentId = solrResult.ContentId,

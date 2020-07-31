@@ -17,16 +17,13 @@ namespace Informa.Insights.SearchApi.SolrConnector
         {
             _solrAllContent = solrAllContent;
         }
+
         #region Content Update
 
         public async Task<SolrUpdateResult> UpdateContentProductCodesAndAddOnCodes(string contentId, List<string> productCodes, List<string> addOnCodes)
         {
-            var updateSpecs = new List<AtomicUpdateSpec>()
-            {
-                new AtomicUpdateSpec("productcode_t", AtomicUpdateType.Set, string.Join(",",productCodes)),
-                new AtomicUpdateSpec("addon_code_sm", AtomicUpdateType.Set,addOnCodes.ToArray())
-            };
-            var parameters = new AtomicUpdateParameters();
+            var updateSpecs = CreateUpdateSpecs(productCodes, addOnCodes);
+
             // can potentially match more than one doc
             var docs = await LookupSolrDoc(contentId);
             if (docs == null || !docs.Any())
@@ -43,9 +40,16 @@ namespace Informa.Insights.SearchApi.SolrConnector
             var contentIdUpdated = false;
             foreach (var doc in docs)
             {
-                var updateResult = await _solrAllContent.AtomicUpdateAsync(doc, updateSpecs, parameters);
-                // If one doc is updated, say we updated the content
-                contentIdUpdated = contentIdUpdated || (updateResult.Status == 0); // 0 = OK
+                try
+                {
+                    var updateResult = await _solrAllContent.AtomicUpdateAsync(doc, updateSpecs);
+                    // If one doc is updated, say we updated the content
+                    contentIdUpdated = contentIdUpdated || (updateResult.Status == 0); // 0 = OK
+                }
+                catch (Exception ex)
+                {
+                    Log.Error(ex, $"Failed to update Solr doc. {ex.Message}");
+                }
             }
             var result = new SolrUpdateResult()
             {
@@ -56,6 +60,23 @@ namespace Informa.Insights.SearchApi.SolrConnector
             return result;
 
         }
+
+        public async Task<IEnumerable<ContentEntitlement>> GetContentEntitlements(string contentId)
+        {
+            var allContent = await LookupSolrDoc(contentId);
+            var contentEntitlements = allContent.Select(ac =>
+            new ContentEntitlement()
+            {
+                ContentId = ac.ArticleNumber,
+                AddOnCodes = ac.AddOnCodes,
+                ProductCodes = ac.ProductCodes?.Split(',').ToList()
+            });
+            return contentEntitlements;
+        }
+
+        #endregion
+
+        #region Private helper methods
 
         /// <summary>
         /// Fetches the Solr Doc for our <paramref name="contentId"/>
@@ -87,6 +108,43 @@ namespace Informa.Insights.SearchApi.SolrConnector
             }
         }
 
+        /// <summary>
+        /// Formats the <paramref name="productCodes"/> and <paramref name="addOnCodes"/>
+        /// for a Solr Atomic Update that will SET both fields.
+        /// </summary>
+        /// <param name="productCodes"></param>
+        /// <param name="addOnCodes"></param>
+        /// <returns></returns>
+        private static List<AtomicUpdateSpec> CreateUpdateSpecs(List<string> productCodes, List<string> addOnCodes)
+        {
+            string productCodeUpdateString;
+            if ((productCodes != null) && productCodes.Any(pc => !string.IsNullOrWhiteSpace(pc)))
+            {
+                productCodeUpdateString = string.Join(",", productCodes);
+            }
+            else
+            {
+                productCodeUpdateString = null;
+            }
+            string[] addOnCodesArray;
+            if ((addOnCodes != null) && addOnCodes.Any(aoc => !string.IsNullOrWhiteSpace(aoc)))
+            {
+                addOnCodesArray = addOnCodes.ToArray();
+            }
+            else
+            {
+                addOnCodesArray = null;
+            }
+            var updateSpecs = new List<AtomicUpdateSpec>()
+                {
+                    new AtomicUpdateSpec("productcode_t", AtomicUpdateType.Set, productCodeUpdateString),
+                    new AtomicUpdateSpec("addon_code_sm", AtomicUpdateType.Set, addOnCodesArray)
+                };
+            return updateSpecs;
+        }
+
+
         #endregion
+
     }
 }

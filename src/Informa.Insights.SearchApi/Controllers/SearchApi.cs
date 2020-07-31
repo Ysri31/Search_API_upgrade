@@ -15,6 +15,7 @@ using Informa.Insights.SearchApi.Models;
 using Informa.Insights.SearchApi.SolrConnector;
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
+using Serilog;
 using Swashbuckle.AspNetCore.Annotations;
 using System;
 using System.ComponentModel.DataAnnotations;
@@ -237,22 +238,17 @@ namespace Informa.Insights.SearchApi.Controllers
                 return BadRequest($"content updates limit is {AppSecrets.Instance.MaxContentUpdatesCount} content IDs.");
             }
 
-
-            var results = await _searchImpl.UpdateContent(contentUpdates);
-            var response = new ObjectResult(results);
-            return response;
-            //TODO: Uncomment the next line to return response 200 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
-            // return StatusCode(200, default(ContentUpdateResponse));
-            //TODO: Uncomment the next line to return response 0 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
-            // return StatusCode(0, default(Error));
-            string exampleJson = null;
-            exampleJson = "{\r\n  \"ContentUpdateResults\" : [ {\r\n    \"contentId\" : \"contentId\",\r\n    \"exists\" : true,\r\n    \"updated\" : true\r\n  }, {\r\n    \"contentId\" : \"contentId\",\r\n    \"exists\" : true,\r\n    \"updated\" : true\r\n  } ]\r\n}";
-            
-            var example = exampleJson != null
-            ? JsonConvert.DeserializeObject<ContentUpdateResponse>(exampleJson)
-            : default(ContentUpdateResponse);
-            //TODO: Change the data returned
-            return new ObjectResult(example);
+            try
+            {
+                var results = await _searchImpl.UpdateContent(contentUpdates);
+                var response = new ObjectResult(results);
+                return response;
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex, $"Failed to Update Content. {ex.Message}");
+                return StatusCode(500, ex);
+            }
         }
     }
 }

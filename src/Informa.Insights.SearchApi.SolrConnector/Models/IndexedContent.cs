@@ -128,16 +128,16 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         [SolrField("keywords_sm")]
         public List<string> Keywords { get; set; }
 
-        ///// <summary>
-        ///// The full sitecore unique ID.
-        ///// </summary>
-        //[SolrUniqueKey("_uniqueid")]
-        //public string UniqueId { get; set; }
+        /// <summary>
+        /// The full sitecore unique ID.
+        /// </summary>
+        [SolrUniqueKey("_uniqueid")]
+        public string UniqueId { get; set; }
 
         /// <summary>
         /// Sitecore GUID, but with dashes removed
         /// </summary>
-        [SolrUniqueKey("_group")]
+        [SolrField("_group")]
         public string Group { get; set; }
 
         /// <summary>
@@ -194,5 +194,17 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         [SolrField("escenic_id_t")]
         public string LegacyContentId { get; set; }
 
+        /// <summary>
+        /// List of product codes, comma-delimited
+        /// </summary>
+        [SolrField("productcode_t")]
+        public string ProductCodes { get; set; }
+
+        /// <summary>
+        /// List of add-on codes (aka entitlement codes)
+        /// </summary>
+        [SolrField("addon_code_sm")]
+        public List<string> AddOnCodes { get; set; }
     }
 }
+
