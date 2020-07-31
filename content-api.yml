@@ -5,7 +5,7 @@ info:
     name: Leander Vanderbijl
   description: API description for content queries to the insights authoring (cms) platform
   title: Informa Insights CMS Search API
-  version: 0.1.6
+  version: 0.1.7
 servers:
   - url: https://api.insights.com/{basePath}/
     variables:
@@ -388,6 +388,55 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Asset'
+    ContentUpdates:
+      title: Content to update in Solr
+      type: object
+      properties:
+        updates:
+          description: Lists individual content updates
+          type: array
+          items: 
+            $ref: '#/components/schemas/ContentUpdate'
+    ContentUpdate:
+      title: individual content item with product codes and add-ons
+      type: object
+      properties:
+        contentId:
+          description: Sitecore Content ID - Article Number
+          type: string
+        productCodes:
+          description: list of product codes
+          type: array
+          items:
+            type: string
+        addOnCodes:
+          description: list of add-on codes
+          type: array
+          items:
+            type: string
+    ContentUpdateResponse:
+      title: response for content updates
+      type: object
+      properties:
+        ContentUpdateResults:
+          description: list of content update results
+          type: array
+          items:
+            $ref: '#/components/schemas/ContentUpdateResult'
+    ContentUpdateResult:
+      title: result for an individual content update
+      type: object
+      properties:
+        contentId:
+          description: Sitecore Content ID - Article Number
+          type: string
+        exists:
+          description: True if content ID was found in solr.
+          type: boolean
+        updated:
+          description: True if content was updated. False if Content ID failed to update. Only applies if exists is true.
+          type: boolean
+
 security:
   - cmscontent_auth:
     - read:cmscontent_auth
@@ -551,5 +600,24 @@ paths:
                 $ref: "#/components/schemas/LegacyContentLookupResponse"
         'default':
           $ref: '#/components/responses/Error'
-
-
+  /updateContent:
+    post:
+      tags:
+        - search
+      description: updates Solr product codes and add-ons
+      security:
+        - cmscontent_auth: [read:cmscontent_auth]
+      requestBody:
+        content:
+          'application/json':
+            schema:
+              $ref: "#/components/schemas/ContentUpdates"
+      responses:
+        '200':
+          description: Response for updating Content
+          content:
+            'application/json':
+              schema:
+                $ref: "#/components/schemas/ContentUpdateResponse"
+        'default':
+          $ref: '#/components/responses/Error'

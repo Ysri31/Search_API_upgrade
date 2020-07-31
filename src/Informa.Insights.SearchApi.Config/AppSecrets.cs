@@ -213,6 +213,22 @@ namespace Informa.Insights.SearchApi.Config
                 return 500;
             }
         }
+
+        /// <summary>
+        /// Limits the number of Content IDs to accept in an Update Content request.
+        /// </summary>
+        public int MaxContentUpdatesCount
+        {
+            get
+            {
+                var stringValue = GetValue(nameof(MaxContentUpdatesCount));
+                if (int.TryParse(stringValue, out var intValue))
+                {
+                    return intValue;
+                }
+                return 500;
+            }
+        }
         #endregion
     }
 }

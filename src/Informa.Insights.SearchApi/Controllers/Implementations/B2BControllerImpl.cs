@@ -7,18 +7,49 @@ using System.Threading.Tasks;
 
 namespace Informa.Insights.SearchApi.Controllers.Implementations
 {
-    internal class B2BControllerImpl
+    /// <summary>
+    /// Implementation of the B2B API implementation
+    /// </summary>
+    public class B2BControllerImpl : IB2BControllerImpl
     {
         readonly ContentSearch _solrContentSearch;
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="solrContentSearch"></param>
         public B2BControllerImpl(ContentSearch solrContentSearch)
         {
             _solrContentSearch = solrContentSearch;
         }
+
+        #region public methods
+
+        /// <summary>
+        /// Implementation of the B2B Search API endpoint
+        /// </summary>
+        /// <param name="b2BContentQuery"></param>
+        /// <returns></returns>
         public async Task<B2BContentQueryResponse> B2BSearch(B2BContentQuery b2BContentQuery)
         {
             var response = await QueryB2BContent(b2BContentQuery);
             return response;
         }
+
+        /// <summary>
+        /// Implementation of the B2B Content Assets API endpoint
+        /// </summary>
+        /// <param name="b2BContentAssetQuery"></param>
+        /// <returns></returns>
+        public async Task<B2BContentAssetQueryResponse> B2bContentAssets(B2BContentAssetQuery b2BContentAssetQuery)
+        {
+            var response = await LookupContentAssets(b2BContentAssetQuery);
+            return response;
+        }
+
+        #endregion
+
+        #region private helper methods
+
         private async Task<B2BContentQueryResponse> QueryB2BContent(B2BContentQuery b2BContentQuery)
         {
             try
@@ -38,12 +69,6 @@ namespace Informa.Insights.SearchApi.Controllers.Implementations
 
         }
 
-        public async Task<B2BContentAssetQueryResponse> B2bContentAssets(B2BContentAssetQuery b2BContentAssetQuery)
-        {
-            var response = await LookupContentAssets(b2BContentAssetQuery);
-            return response;
-        }
-
         private async Task<B2BContentAssetQueryResponse> LookupContentAssets(B2BContentAssetQuery b2BContentAssetQuery)
         {
             try
@@ -60,5 +85,7 @@ namespace Informa.Insights.SearchApi.Controllers.Implementations
             }
 
         }
+
+        #endregion
     }
 }

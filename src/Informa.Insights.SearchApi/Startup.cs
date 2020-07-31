@@ -9,6 +9,7 @@
  */
 
 using Informa.Insights.SearchApi.Config;
+using Informa.Insights.SearchApi.Controllers.Implementations;
 using Informa.Insights.SearchApi.Filters;
 using Informa.Insights.SearchApi.OpenApi;
 using Informa.Insights.SearchApi.SolrConnector;
@@ -68,6 +69,11 @@ namespace Informa.Insights.SearchApi
             services.AddSolrNet<AllContent>(AppSecrets.MasterSolrBaseUri);
             services.AddSolrNet<EntitlementContent>(AppSecrets.WebSolrBaseUri);
             services.AddScoped<ContentSearch>();
+            services.AddScoped<ContentUpdater>();
+
+            services.AddScoped<ISearchControllerImpl, SearchControllerImpl>();
+            services.AddScoped<ILookupControllerImpl, LookupControllerImpl>();
+            services.AddScoped<IB2BControllerImpl, B2BControllerImpl>();
 
             services.AddScoped<IEntitlementSearch, MockEntitlementSearch>();
 

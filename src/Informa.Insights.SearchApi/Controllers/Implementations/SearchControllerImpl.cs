@@ -3,21 +3,39 @@ using Informa.Insights.SearchApi.SolrConnector;
 using Microsoft.AspNetCore.Mvc;
 using Serilog;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
 namespace Informa.Insights.SearchApi.Controllers.Implementations
 {
-    internal class SearchControllerImpl
+    /// <summary>
+    /// Implementation of the Search API
+    /// </summary>
+    public class SearchControllerImpl : ISearchControllerImpl
     {
         readonly ContentSearch _solrContentSearch;
+        readonly ContentUpdater _contentUpdater;
 
-        internal SearchControllerImpl(ContentSearch solrContentSearch)
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="solrContentSearch"></param>
+        /// <param name="contentUpdater"></param>
+        public SearchControllerImpl(ContentSearch solrContentSearch, ContentUpdater contentUpdater)
         {
             _solrContentSearch = solrContentSearch;
+            _contentUpdater = contentUpdater;
         }
 
+        #region Public methods
+
+        /// <summary>
+        /// Implementation of the /search endpoint
+        /// </summary>
+        /// <param name="contentQuery"></param>
+        /// <returns></returns>
         public async Task<ContentQueryResponse> Search(ContentQuery contentQuery)
         {
             //var response = await SearchSolr(contentQuery.SearchQuery);
@@ -26,6 +44,40 @@ namespace Informa.Insights.SearchApi.Controllers.Implementations
                             : await SearchSolrByTitle(contentQuery.SearchQuery);
             return response;
         }
+
+        /// <summary>
+        /// Implementation of the /updateContent endpoint
+        /// </summary>
+        /// <param name="contentUpdates"></param>
+        /// <returns></returns>
+        public async Task<ContentUpdateResponse> UpdateContent(ContentUpdates contentUpdates)
+        {
+            try
+            {
+                var results = new List<ContentUpdateResult>();
+                foreach (var update in contentUpdates.Updates)
+                {
+                    var contentUpdateResult = await UpdateSolrContentProductCodesAndAddOnCodes(update);
+                    results.Add(contentUpdateResult);
+                }
+
+                var response = new ContentUpdateResponse()
+                {
+                    ContentUpdateResults = results
+                };
+                return response;
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex, $"Error updating content. {ex.Message}");
+                throw;
+            }
+        }
+
+
+        #endregion
+
+        #region private helper methods
 
         /// <summary>
         /// Search both the Content ID and Title
@@ -109,5 +161,23 @@ namespace Informa.Insights.SearchApi.Controllers.Implementations
             return false;
         }
 
+        private async Task<ContentUpdateResult> UpdateSolrContentProductCodesAndAddOnCodes(ContentUpdate update)
+        {
+            var contentId = update.ContentId;
+            var productCodes = update.ProductCodes ?? new List<string>();
+            var addOnCodes = update.AddOnCodes ?? new List<string>();
+
+            var solrResult = await _contentUpdater.UpdateContentProductCodesAndAddOnCodes(contentId, productCodes, addOnCodes);
+
+            var result = new ContentUpdateResult()
+            {
+                ContentId = solrResult.ContentId,
+                Exists = solrResult.Exists,
+                Updated = solrResult.Updated
+            };
+            return result;
+        }
+
+        #endregion
     }
 }

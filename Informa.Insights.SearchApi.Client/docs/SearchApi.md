@@ -10,6 +10,7 @@ Method | HTTP request | Description
 [**LookupLegacyContentPost**](SearchApi.md#lookuplegacycontentpost) | **POST** /lookupLegacyContent | 
 [**LookupPost**](SearchApi.md#lookuppost) | **POST** /lookup | 
 [**SearchPost**](SearchApi.md#searchpost) | **POST** /search | 
+[**UpdateContentPost**](SearchApi.md#updatecontentpost) | **POST** /updateContent | 
 
 
 <a name="b2bcontentassetspost"></a>
@@ -438,6 +439,79 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Response object for ContentQuery |  -  |
+| **0** | Unspecific error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a name="updatecontentpost"></a>
+# **UpdateContentPost**
+> ContentUpdateResponse UpdateContentPost (ContentUpdates contentUpdates = null)
+
+
+
+updates Solr product codes and add-ons
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using Informa.Insights.SearchApi.Client.Api;
+using Informa.Insights.SearchApi.Client.Client;
+using Informa.Insights.SearchApi.Client.Model;
+
+namespace Example
+{
+    public class UpdateContentPostExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://api.insights.com/v1";
+            // Configure OAuth2 access token for authorization: cmscontent_auth
+            config.AccessToken = "YOUR_ACCESS_TOKEN";
+
+            var apiInstance = new SearchApi(config);
+            var contentUpdates = new ContentUpdates(); // ContentUpdates |  (optional) 
+
+            try
+            {
+                ContentUpdateResponse result = apiInstance.UpdateContentPost(contentUpdates);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling SearchApi.UpdateContentPost: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **contentUpdates** | [**ContentUpdates**](ContentUpdates.md)|  | [optional] 
+
+### Return type
+
+[**ContentUpdateResponse**](ContentUpdateResponse.md)
+
+### Authorization
+
+[cmscontent_auth](../README.md#cmscontent_auth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Response for updating Content |  -  |
 | **0** | Unspecific error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
