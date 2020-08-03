@@ -43,6 +43,11 @@ namespace Informa.Insights.SearchApi.Config
         public const string UAT = "uat";
 
         /// <summary>
+        /// prf
+        /// </summary>
+        public const string PRF = "prf";
+
+        /// <summary>
         /// production
         /// </summary>
         public const string Production = "production";
@@ -109,6 +114,10 @@ namespace Informa.Insights.SearchApi.Config
             else if (lowerName.StartsWith("uat"))
             {
                 return UAT;
+            }
+            else if (lowerName.StartsWith("prf"))
+            {
+                return PRF;
             }
             else if (lowerName.StartsWith("stage") || lowerName.StartsWith("stg"))
             {
