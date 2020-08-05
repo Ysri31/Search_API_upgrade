@@ -18,6 +18,7 @@ using Swashbuckle.AspNetCore.SwaggerGen;
 using Newtonsoft.Json;
 using Informa.Insights.SearchApi.Attributes;
 using Informa.Insights.SearchApi.Models;
+using Informa.Insights.SearchApi.Utilities;
 
 namespace Informa.Insights.SearchApi.Controllers
 { 
@@ -40,8 +41,8 @@ namespace Informa.Insights.SearchApi.Controllers
         [SwaggerResponse(statusCode: 200, type: typeof(TaxonomyResponse), description: "Response for getting a list of taxonomies")]
         [SwaggerResponse(statusCode: 0, type: typeof(Error), description: "Unspecific error")]
         public virtual IActionResult TaxonomyGet()
-        { 
-
+        {
+            Request.LogRequest();
             //TODO: Uncomment the next line to return response 200 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
             // return StatusCode(200, default(TaxonomyResponse));
             //TODO: Uncomment the next line to return response 0 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
@@ -70,8 +71,8 @@ namespace Informa.Insights.SearchApi.Controllers
         [SwaggerResponse(statusCode: 200, type: typeof(TaxonomyValuesResponse), description: "Response for getting list of filter options")]
         [SwaggerResponse(statusCode: 0, type: typeof(Error), description: "Unspecific error")]
         public virtual IActionResult TaxonomyTaxonomyIdGet([FromRoute][Required]int taxonomyId)
-        { 
-
+        {
+            Request.LogRequest();
             //TODO: Uncomment the next line to return response 200 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
             // return StatusCode(200, default(TaxonomyValuesResponse));
             //TODO: Uncomment the next line to return response 0 or use other options such as return this.NotFound(), return this.BadRequest(..), ...

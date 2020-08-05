@@ -23,6 +23,7 @@ using Informa.Insights.SearchApi.Controllers.Implementations;
 using System.Threading.Tasks;
 using System.Linq;
 using Informa.Insights.SearchApi.Config;
+using Informa.Insights.SearchApi.Utilities;
 
 namespace Informa.Insights.EntitlementsApi.Controllers
 { 
@@ -58,6 +59,7 @@ namespace Informa.Insights.EntitlementsApi.Controllers
         [SwaggerResponse(statusCode: 0, type: typeof(Error), description: "Unspecific error")]
         public virtual async Task<IActionResult> DeliverysourceDeliverySourceIdContentsPost([FromRoute][Required]string deliverySourceId, [FromBody]GetEntitledContentRequest getEntitledContentRequest)
         {
+            Request.LogRequest(getEntitledContentRequest);
             // check the request
             if (string.IsNullOrWhiteSpace(deliverySourceId))
             {
@@ -76,25 +78,10 @@ namespace Informa.Insights.EntitlementsApi.Controllers
                 return BadRequest($"Cannot lookup more than {AppSecrets.Instance.MaxContentIdLookupCount} Entitlement Codes.");
             }
 
-
             var entitlementsImpl = new EntitlementsControllerImpl(_entitlementsSearch);
             var results = await entitlementsImpl.GetEntitledContent(deliverySourceId, getEntitledContentRequest.EntitlementCodes);
             var response = new ObjectResult(results);
             return response;
-
-
-            //TODO: Uncomment the next line to return response 200 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
-            // return StatusCode(200, default(GetEntitledContentResponse));
-            //TODO: Uncomment the next line to return response 0 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
-            // return StatusCode(0, default(Error));
-            string exampleJson = null;
-            exampleJson = "{\r\n  \"allowedEntitlements\" : [ {\r\n    \"externalApplicationContentId\" : \"externalApplicationContentId\",\r\n    \"insightsAssetFamilyId\" : \"insightsAssetFamilyId\",\r\n    \"insightsProductId\" : \"insightsProductId\",\r\n    \"insightsAssetId\" : \"insightsAssetId\"\r\n  }, {\r\n    \"externalApplicationContentId\" : \"externalApplicationContentId\",\r\n    \"insightsAssetFamilyId\" : \"insightsAssetFamilyId\",\r\n    \"insightsProductId\" : \"insightsProductId\",\r\n    \"insightsAssetId\" : \"insightsAssetId\"\r\n  }, {\r\n    \"externalApplicationContentId\" : \"externalApplicationContentId\",\r\n    \"insightsAssetFamilyId\" : \"insightsAssetFamilyId\",\r\n    \"insightsProductId\" : \"insightsProductId\",\r\n    \"insightsAssetId\" : \"insightsAssetId\"\r\n  }, {\r\n    \"externalApplicationContentId\" : \"externalApplicationContentId\",\r\n    \"insightsAssetFamilyId\" : \"insightsAssetFamilyId\",\r\n    \"insightsProductId\" : \"insightsProductId\",\r\n    \"insightsAssetId\" : \"insightsAssetId\"\r\n  }, {\r\n    \"externalApplicationContentId\" : \"externalApplicationContentId\",\r\n    \"insightsAssetFamilyId\" : \"insightsAssetFamilyId\",\r\n    \"insightsProductId\" : \"insightsProductId\",\r\n    \"insightsAssetId\" : \"insightsAssetId\"\r\n  } ]\r\n}";
-            
-            var example = exampleJson != null
-            ? JsonConvert.DeserializeObject<GetEntitledContentResponse>(exampleJson)
-            : default(GetEntitledContentResponse);
-            //TODO: Change the data returned
-            return new ObjectResult(example);
         }
     }
 }

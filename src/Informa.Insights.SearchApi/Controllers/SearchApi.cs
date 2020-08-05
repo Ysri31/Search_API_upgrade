@@ -13,6 +13,8 @@ using Informa.Insights.SearchApi.Config;
 using Informa.Insights.SearchApi.Controllers.Implementations;
 using Informa.Insights.SearchApi.Models;
 using Informa.Insights.SearchApi.SolrConnector;
+using Informa.Insights.SearchApi.Utilities;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
 using Serilog;
@@ -63,6 +65,7 @@ namespace Informa.Insights.SearchApi.Controllers
         [SwaggerResponse(statusCode: 0, type: typeof(Error), description: "Unspecific error")]
         public virtual async Task<IActionResult> B2bContentAssetsPost([FromBody]B2BContentAssetQuery b2BContentAssetQuery)
         {
+            Request.LogRequest(b2BContentAssetQuery);
             var results = await _b2bImpl.B2bContentAssets(b2BContentAssetQuery);
             var response = new ObjectResult(results);
             return response;
@@ -82,6 +85,7 @@ namespace Informa.Insights.SearchApi.Controllers
         [SwaggerResponse(statusCode: 0, type: typeof(Error), description: "Unspecific error")]
         public virtual async Task<IActionResult> B2bSearchPost([FromBody] B2BContentQuery b2BContentQuery)
         {
+            Request.LogRequest(b2BContentQuery);
             var results = await _b2bImpl.B2BSearch(b2BContentQuery);
             var response = new ObjectResult(results);
             return response;
@@ -102,7 +106,8 @@ namespace Informa.Insights.SearchApi.Controllers
         [SwaggerResponse(statusCode: 200, type: typeof(LegacyContentLookupResponse), description: "Response for looking up Content by legacy Content ID")]
         [SwaggerResponse(statusCode: 0, type: typeof(Error), description: "Unspecific error")]
         public virtual async Task<IActionResult> LookupLegacyContentLegacyContentIdGet([FromRoute][Required]string legacyContentId)
-        { 
+        {
+            Request.LogRequest();
             if (string.IsNullOrEmpty(legacyContentId))
             {
                 return BadRequest("legacyContentId is required.");
@@ -128,6 +133,7 @@ namespace Informa.Insights.SearchApi.Controllers
         [SwaggerResponse(statusCode: 0, type: typeof(Error), description: "Unspecific error")]
         public virtual async Task<IActionResult> LookupLegacyContentPost([FromBody]LegacyContentLookupQuery legacyContentLookupQuery)
         {
+            Request.LogRequest(legacyContentLookupQuery);
             // check the request
             if (legacyContentLookupQuery == null || 
                 legacyContentLookupQuery.LegacyContentIds == null || 
@@ -161,6 +167,7 @@ namespace Informa.Insights.SearchApi.Controllers
         [SwaggerResponse(statusCode: 0, type: typeof(Error), description: "Unspecific error")]
         public virtual async Task<IActionResult> LookupPost([FromBody]ContentLookupQuery contentLookupQuery)
         {
+            Request.LogRequest(contentLookupQuery);
             // check the request
             if (contentLookupQuery == null || contentLookupQuery.ContentIds == null || !contentLookupQuery.ContentIds.Any())
             {
@@ -192,6 +199,7 @@ namespace Informa.Insights.SearchApi.Controllers
         [SwaggerResponse(statusCode: 0, type: typeof(Error), description: "Unspecific error")]
         public virtual async Task<IActionResult> SearchPost([FromBody]ContentQuery contentQuery)
         {
+            Request.LogRequest(contentQuery);
             // check the request
             if (contentQuery == null || string.IsNullOrWhiteSpace(contentQuery.SearchQuery))
             {
@@ -225,6 +233,7 @@ namespace Informa.Insights.SearchApi.Controllers
         [SwaggerResponse(statusCode: 0, type: typeof(Error), description: "Unspecific error")]
         public virtual async Task<IActionResult> UpdateContentPost([FromBody]ContentUpdates contentUpdates)
         {
+            Request.LogRequest(contentUpdates);
             // check the request
             if (contentUpdates == null || 
                 contentUpdates.Updates == null ||
@@ -250,5 +259,6 @@ namespace Informa.Insights.SearchApi.Controllers
                 return StatusCode(500, ex);
             }
         }
+
     }
 }
