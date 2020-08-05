@@ -29,7 +29,7 @@ namespace Informa.Insights.SearchApi.Models
         /// <summary>
         /// Gets or Sets Successful
         /// </summary>
-        [DataMember(Name="successful", EmitDefaultValue=false)]
+        [DataMember(Name="successful", EmitDefaultValue=true)]
         public bool Successful { get; set; }
 
         /// <summary>
