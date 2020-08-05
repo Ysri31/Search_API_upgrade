@@ -1,0 +1,71 @@
+pipeline {
+   agent any
+   options {
+      timeout(time: 20, unit: 'MINUTES') 
+   }
+   environment {
+       ZIPFILE = 'search-api.zip'
+       PROJECT = 'search-api'
+       APPLICATION_SUFFIX = 'web-search-api-search-api'
+   }
+   stages {
+      stage('Restore Build') {
+         steps {
+            milestone label: '', ordinal:  Integer.parseInt(env.BUILD_ID) - 1
+            milestone label: '', ordinal:  Integer.parseInt(env.BUILD_ID)
+            copyArtifacts(projectName: 'build/Insights-SearchApi')
+            unzip dir: 'build', glob: '', zipFile: "${ZIPFILE}"
+         }
+      }
+      stage('Deploy to Dev') {
+         steps {
+             step([$class: 'AWSCodeDeployPublisher', applicationName: "ins-dev-${APPLICATION_SUFFIX}", deploymentGroupAppspec: true, deploymentGroupName: 'dev', deploymentMethod: 'deploy', excludes: '', iamRoleArn: '', includes: '**', region: 'us-east-1', s3bucket: 'insights-artifacts', s3prefix: "dev/${PROJECT}/${BUILD_NUMBER}/", subdirectory: '/build', versionFileName: "${ZIPFILE}", waitForCompletion: true])
+             stash 'build'
+         }
+         
+      }
+      stage('Deploy to QA') {
+        input{
+	        message "Deploy to QA?"
+        }
+         steps {
+             unstash 'build'
+             step([$class: 'AWSCodeDeployPublisher', applicationName: "ins-qa-${APPLICATION_SUFFIX}", deploymentGroupAppspec: true, deploymentGroupName: 'qa', deploymentMethod: 'deploy', excludes: '', iamRoleArn: '', includes: '**', region: 'us-east-1', s3bucket: 'insights-artifacts', s3prefix: "qa/${PROJECT}/${BUILD_NUMBER}/", subdirectory: '/build', versionFileName: "${ZIPFILE}", waitForCompletion: true])
+             stash 'build'
+         }
+      }
+      stage('Deploy to UAT') {
+        input{
+	        message "Deploy to UAT?"
+        }
+         steps {
+             unstash 'build'
+             step([$class: 'AWSCodeDeployPublisher', applicationName: "ins-uat-${APPLICATION_SUFFIX}", deploymentGroupAppspec: true, deploymentGroupName: 'uat', deploymentMethod: 'deploy', excludes: '', iamRoleArn: '', includes: '**', region: 'us-east-1', s3bucket: 'insights-artifacts', s3prefix: "uat/${PROJECT}/${BUILD_NUMBER}/", subdirectory: '/build', versionFileName: "${ZIPFILE}", waitForCompletion: true])
+         }
+      }
+      stage('Deploy to PRF') {
+        input{
+	        message "Deploy to PRF?"
+        }
+         steps {
+             unstash 'build'
+             step([$class: 'AWSCodeDeployPublisher', applicationName: "ins-prf-${APPLICATION_SUFFIX}", deploymentGroupAppspec: true, deploymentGroupName: 'prf', deploymentMethod: 'deploy', excludes: '', iamRoleArn: '', includes: '**', region: 'us-east-1', s3bucket: 'insights-artifacts', s3prefix: "prf/${PROJECT}/${BUILD_NUMBER}/", subdirectory: '/build', versionFileName: "${ZIPFILE}", waitForCompletion: true])
+         }
+      }
+      stage('Deploy to Prod') {
+       input{
+	        message "Deploy to Prod?"
+        }
+         steps {
+             unstash 'build'
+             step([$class: 'AWSCodeDeployPublisher', iamRoleArn: 'arn:aws:iam::575140659645:role/jenkins', externalId: 'arn:aws:iam::575140659645:role/jenkins', applicationName: "ins-prd-${APPLICATION_SUFFIX}", deploymentGroupAppspec: true, deploymentGroupName: 'prd', deploymentMethod: 'deploy', excludes: '', includes: '**', region: 'us-east-1', s3bucket: 'insights-artifacts', s3prefix: "prd/${PROJECT}/${BUILD_NUMBER}/", subdirectory: '/build', versionFileName: "${ZIPFILE}", waitForCompletion: true])
+             
+         }
+      }
+    }
+    post {
+        always {
+            cleanWs deleteDirs: true
+        }
+    }
+   }

@@ -1,0 +1,35 @@
+pipeline {
+   agent any
+   environment {
+       ZIPFILE = 'search-api.zip'
+       PROJECT = 'search-api'
+       CODEDIR = 'src/Informa.Insights.SearchApi'
+       OUTDIR = 'codedeploy/search-api'
+   }
+   stages {
+      stage('Build') {
+         steps {
+            
+            git branch: 'master', credentialsId: 'bitbucket', url: 'git@bitbucket.org:itmebusiness/it-ins-searchservice.git'
+
+            sh '''
+                cd ${CODEDIR}
+                dotnet clean
+                dotnet build
+                dotnet publish -o ${WORKSPACE}/${OUTDIR}/source/ -c Release
+            '''
+         }
+         post {
+            success {
+                zip dir: "${OUTDIR}/", glob: '', zipFile: "${ZIPFILE}"
+                archiveArtifacts artifacts: "${ZIPFILE}", onlyIfSuccessful: true
+            }
+         }
+      }
+    }
+    post {
+        always {
+            cleanWs deleteDirs: true
+        }
+    }
+}
