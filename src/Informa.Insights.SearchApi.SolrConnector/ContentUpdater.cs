@@ -2,6 +2,7 @@
 using Serilog;
 using SolrNet;
 using SolrNet.Commands;
+using SolrNet.Exceptions;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -127,6 +128,11 @@ namespace Informa.Insights.SearchApi.SolrConnector
 
                 return results;
             }
+            catch (SolrConnectionException solrEx)
+            {
+                Log.Error(solrEx, $"Error calling Solr. Url:{solrEx.Url}");
+                throw new Exception("Error calling Solr.", solrEx);
+            }
             catch (Exception ex)
             {
                 Log.Error(ex, "Error querying Solr");
@@ -171,6 +177,11 @@ namespace Informa.Insights.SearchApi.SolrConnector
                 var results = await _solrPublishedContent.QueryAsync(q, SolrConfig.StandardQueryOptions);
 
                 return results;
+            }
+            catch (SolrConnectionException solrEx)
+            {
+                Log.Error(solrEx, $"Error calling Solr. Url:{solrEx.Url}");
+                throw new Exception("Error calling Solr.", solrEx);
             }
             catch (Exception ex)
             {

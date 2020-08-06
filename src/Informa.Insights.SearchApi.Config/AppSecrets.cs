@@ -229,6 +229,24 @@ namespace Informa.Insights.SearchApi.Config
                 return 500;
             }
         }
+
+        /// <summary>
+        /// Feature Toggle - Mock endpoint will always return sample 
+        /// entitlements data
+        /// </summary>
+        public bool UseMockEntitlementsApi
+        {
+            get
+            {
+                var stringValue = GetValue(nameof(UseMockEntitlementsApi));
+                if (bool.TryParse(stringValue, out var boolValue))
+                {
+                    return boolValue;
+                }
+                return default;
+            }
+        }
+
         #endregion
     }
 }

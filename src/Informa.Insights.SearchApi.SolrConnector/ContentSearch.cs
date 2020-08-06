@@ -4,6 +4,7 @@ using Serilog;
 using SolrNet;
 using SolrNet.Commands;
 using SolrNet.Commands.Parameters;
+using SolrNet.Exceptions;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,7 +14,6 @@ namespace Informa.Insights.SearchApi.SolrConnector
 {
     public class ContentSearch
     {
-
         private readonly ISolrOperations<PublishedContent> _solrPublishedContent;
         private readonly ISolrOperations<AllContent> _solrAllContent;
 
@@ -67,10 +67,14 @@ namespace Informa.Insights.SearchApi.SolrConnector
             try
             {
                 var trimmedQuery = searchQuery.Trim();
-                // must have an article number
-                var query = $"article_number_t:{trimmedQuery} OR (title_t:(*{trimmedQuery}*) AND article_number_t:*)";
+                var query = $"article_number_t:{trimmedQuery} OR title_t:(*{trimmedQuery}*)";
                 var contentResults = await QuerySolrForContentResults(query);
                 return contentResults;
+            }
+            catch (SolrConnectionException solrEx)
+            {
+                Log.Error(solrEx, $"Error calling Solr. Url:{solrEx.Url}");
+                throw new Exception("Error calling Solr.", solrEx);
             }
             catch (Exception ex)
             {
@@ -100,6 +104,11 @@ namespace Informa.Insights.SearchApi.SolrConnector
                 var contentResults = results.ConvertToContentResults();
                 return contentResults;
             }
+            catch (SolrConnectionException solrEx)
+            {
+                Log.Error(solrEx, $"Error calling Solr. Url:{solrEx.Url}");
+                throw new Exception("Error calling Solr.", solrEx);
+            }
             catch (Exception ex)
             {
                 Log.Error(ex, "Error querying Solr");
@@ -123,11 +132,16 @@ namespace Informa.Insights.SearchApi.SolrConnector
             try
             {
                 var trimmedQuery = title.Trim();
-                // must have an article number
-                var query = $"title_t:(*{trimmedQuery}*) AND article_number_t:*";
+                // must be an asset family
+                var query = $"title_t:(*{trimmedQuery}*)";
                 var contentResults = await QuerySolrForContentResults(query);
                 return contentResults;
 
+            }
+            catch (SolrConnectionException solrEx)
+            {
+                Log.Error(solrEx, $"Error calling Solr. Url:{solrEx.Url}");
+                throw new Exception("Error calling Solr.", solrEx);
             }
             catch (Exception ex)
             {
@@ -136,10 +150,18 @@ namespace Informa.Insights.SearchApi.SolrConnector
             }
         }
 
+        /// <summary>
+        /// Sends the <paramref name="query"/> to Solr,
+        /// filters to only return Asset Families,
+        /// and converts to <see cref="ContentResult"/>.
+        /// </summary>
+        /// <param name="query"></param>
+        /// <returns></returns>
         private async Task<List<ContentResult>> QuerySolrForContentResults(string query)
         {
             var solrQuery = new SolrQuery(query);
-            var results = await _solrPublishedContent.QueryAsync(solrQuery, SolrConfig.StandardQueryOptions);
+            // Only looking for Asset Families - use filter query on template name
+            var results = await _solrPublishedContent.QueryAsync(solrQuery, SolrConfig.FilterToAssetFamily);
             var contentResults = results.ConvertToContentResults();
             return contentResults;
         }
@@ -171,6 +193,11 @@ namespace Informa.Insights.SearchApi.SolrConnector
                 var contentResults = results.ConvertToContentLookupResults();
                 AddMissingContentIds(contentResults, contentIds);
                 return contentResults;
+            }
+            catch (SolrConnectionException solrEx)
+            {
+                Log.Error(solrEx, $"Error calling Solr. Url:{solrEx.Url}");
+                throw new Exception("Error calling Solr.", solrEx);
             }
             catch (Exception ex)
             {
@@ -229,6 +256,11 @@ namespace Informa.Insights.SearchApi.SolrConnector
                 AddMissingLegacyContentIds(legacyContentResults, legacyContentIds);
                 return legacyContentResults;
             }
+            catch (SolrConnectionException solrEx)
+            {
+                Log.Error(solrEx, $"Error calling Solr. Url:{solrEx.Url}");
+                throw new Exception("Error calling Solr.", solrEx);
+            }
             catch (Exception ex)
             {
                 Log.Error(ex, "Error querying Solr");
@@ -280,6 +312,11 @@ namespace Informa.Insights.SearchApi.SolrConnector
                 var searchResults = results.ConvertToB2BContentAssetResults();
                 return searchResults;
             }
+            catch (SolrConnectionException solrEx)
+            {
+                Log.Error(solrEx, $"Error calling Solr. Url:{solrEx.Url}");
+                throw new Exception("Error calling Solr.", solrEx);
+            }
             catch (Exception ex)
             {
                 Log.Error(ex, "Error querying Solr");
@@ -330,6 +367,11 @@ namespace Informa.Insights.SearchApi.SolrConnector
                     UpdatedContent = updatedContent
                 };
                 return b2bContentResults;
+            }
+            catch (SolrConnectionException solrEx)
+            {
+                Log.Error(solrEx, $"Error calling Solr. Url:{solrEx.Url}");
+                throw new Exception("Error calling Solr.", solrEx);
             }
             catch (Exception ex)
             {
