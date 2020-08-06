@@ -4,6 +4,7 @@ using Informa.Insights.SearchApi.SolrConnector.Models;
 using Serilog;
 using SolrNet;
 using SolrNet.Commands.Parameters;
+using SolrNet.Exceptions;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -45,12 +46,27 @@ namespace Informa.Insights.SearchApi.SolrConnector
                 var addOnCodes = string.Join(", ", entitlementCodes.Select(code => $"'{code}'"));
                 var trimmedAppName = deliverySourceId.Trim();
                 // q=*:*&fq=addon_code_sm:('Code1', 'Code2') AND externalAppName:('Trax', ‘Forecaster’)
-                var query = $"*:*&fq=addon_code_sm:({addOnCodes}) AND externalAppName:('{trimmedAppName}')";
+                var query = $"addon_code_sm:({addOnCodes}) AND externalAppName:('{trimmedAppName}')";
 
                 var solrQuery = new SolrQuery(query);
                 var results = await _solr.QueryAsync(solrQuery, SolrConfig.StandardQueryOptions);
+                
+                // TODO: check if this is any faster
+                // Brian's recommendation used filter query, instead of query
+                //var optionsWithFilterQuery = SolrConfig.StandardQueryOptions;
+                //optionsWithFilterQuery.FilterQueries = new List<ISolrQuery>()
+                //{
+                //    new SolrQuery(query)
+                //};
+                //var results2 = await _solr.QueryAsync(new SolrQuery("*:*"), optionsWithFilterQuery);
+
                 var contentResults = results.ConvertToExternalApplicationContent(trimmedAppName);
                 return contentResults;
+            }
+            catch (SolrConnectionException solrEx)
+            {
+                Log.Error(solrEx, $"Error calling Solr. Url:{solrEx.Url}");
+                throw new Exception("Error calling Solr.", solrEx);
             }
             catch (Exception ex)
             {

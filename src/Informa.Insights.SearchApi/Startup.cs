@@ -75,8 +75,15 @@ namespace Informa.Insights.SearchApi
             services.AddScoped<ILookupControllerImpl, LookupControllerImpl>();
             services.AddScoped<IB2BControllerImpl, B2BControllerImpl>();
 
-            services.AddScoped<IEntitlementSearch, MockEntitlementSearch>();
+            if (AppSecrets.UseMockEntitlementsApi)
+            {
+                services.AddScoped<IEntitlementSearch, MockEntitlementSearch>();
+            }
+            else
+            {
+                services.AddScoped<IEntitlementSearch, EntitlementSearch>();
 
+            }
             // Add framework services.
             services
                 // Don't need the full MVC stack for an API, see https://andrewlock.net/comparing-startup-between-the-asp-net-core-3-templates/
@@ -121,8 +128,8 @@ namespace Informa.Insights.SearchApi
                     // Use [ValidateModelState] on Actions to actually validate it in C# as well!
                     c.OperationFilter<GeneratePathParamsValidationFilter>();
                 });
-                services
-                    .AddSwaggerGenNewtonsoftSupport();
+            services
+                .AddSwaggerGenNewtonsoftSupport();
         }
 
         /// <summary>
