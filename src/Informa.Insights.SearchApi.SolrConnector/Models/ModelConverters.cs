@@ -19,8 +19,8 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
                 {
                     contentResults.Add(new ContentResult()
                     {
-                        //Author = result.Creator,
-                        Author = result.Authors.FirstOrDefault(),
+                        //Solr Authors could be empty, and would then be null. Only need 1st author
+                        Author = result.Authors?.FirstOrDefault(),
                         ContentId = result.ArticleNumber,
                         ContentType = result.TemplateName,
                         //Subtitle = result.Subtitle,

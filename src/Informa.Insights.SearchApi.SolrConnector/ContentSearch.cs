@@ -68,7 +68,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
             {
                 var trimmedQuery = searchQuery.Trim();
                 // must have an article number
-                var query = $"article_number_t:{trimmedQuery} OR (title_t:*{trimmedQuery}* AND article_number_t:*)";
+                var query = $"article_number_t:{trimmedQuery} OR (title_t:(*{trimmedQuery}*) AND article_number_t:*)";
                 var contentResults = await QuerySolrForContentResults(query);
                 return contentResults;
             }
@@ -124,7 +124,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
             {
                 var trimmedQuery = title.Trim();
                 // must have an article number
-                var query = $"title_t:*{trimmedQuery}* AND article_number_t:*";
+                var query = $"title_t:(*{trimmedQuery}*) AND article_number_t:*";
                 var contentResults = await QuerySolrForContentResults(query);
                 return contentResults;
 
