@@ -123,7 +123,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         public string TempEntitlementCodes { get; set; }
 
         /// <summary>
-        /// TBD
+        /// TBD - Will probably be removed (2020-08-05)
         /// </summary>
         [SolrField("keywords_sm")]
         public List<string> Keywords { get; set; }

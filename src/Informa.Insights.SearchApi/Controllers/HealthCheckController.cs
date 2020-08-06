@@ -15,7 +15,8 @@ namespace Informa.Insights.SearchApi.Controllers
     /// </summary>
     public class HealthCheckController : ControllerBase
     {
-        private readonly string _solrBaseUri;
+        private readonly string _solrPublishedContentUri;
+        private readonly string _solrAllContentUri;
         private readonly string _solrTestUri;
 
         private readonly ContentSearch _solrContentSearch;
@@ -23,7 +24,8 @@ namespace Informa.Insights.SearchApi.Controllers
         ///
         public HealthCheckController(AppSecrets appSecrets, ContentSearch solrContentSearch)
         {
-            _solrBaseUri = appSecrets.WebSolrBaseUri;
+            _solrPublishedContentUri = appSecrets.WebSolrBaseUri;
+            _solrAllContentUri = appSecrets.MasterSolrBaseUri;
             _solrTestUri = appSecrets.SolrTestUri;
             _solrContentSearch = solrContentSearch;
         }
@@ -52,7 +54,8 @@ namespace Informa.Insights.SearchApi.Controllers
                     $"Environment={environment}\n" +
                     //$"Solr Ping Result: {solrPingResult}\n" +
                     $"SolrTestUri={_solrTestUri}\n" +
-                    $"SolrBaseUri={_solrBaseUri}\n" +
+                    $"SolrPublishedContentUri={_solrPublishedContentUri}\n" +
+                    $"SolrAllContentUri={_solrAllContentUri}\n" +
                     $"Solr URL test = {solrUrlResult}\n" +
                     $"Solr Search test = {solrSearchResult}";
                 Log.Information(healthMessage);
@@ -66,7 +69,7 @@ namespace Informa.Insights.SearchApi.Controllers
             {
                 var healthMessage = $"Dead.\n" +
                     $"SolrTestUri={_solrTestUri}\n" +
-                    $"SolrBaseUri={_solrBaseUri}\n" +
+                    $"SolrBaseUri={_solrPublishedContentUri}\n" +
                     $"{ex.Message} {ex.StackTrace}";
                 Log.Error(healthMessage);
                 return healthMessage;
