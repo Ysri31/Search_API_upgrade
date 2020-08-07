@@ -55,7 +55,7 @@ namespace Informa.Insights.SearchApi.Tests
             Assert.IsTrue(firstResult.Title.Contains(searchQuery, System.StringComparison.OrdinalIgnoreCase));
         }
 
-        private const string TEST_CONTENT_ID = "OM000001";
+        private const string TEST_CONTENT_ID = "OM000042";
 
         [TestMethod]
         public void UpdateContentAddOns()

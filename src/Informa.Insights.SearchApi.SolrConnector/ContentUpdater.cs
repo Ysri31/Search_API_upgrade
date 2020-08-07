@@ -96,7 +96,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
             {
                 ContentId = ac.ArticleNumber,
                 AddOnCodes = ac.AddOnCodes,
-                ProductCodes = ac.ProductCodes?.Split(',').ToList()
+                ProductCodes = ac.ProductCodes
             });
             return contentEntitlements;
         }
@@ -215,15 +215,16 @@ namespace Informa.Insights.SearchApi.SolrConnector
         /// <returns></returns>
         private static List<AtomicUpdateSpec> CreateUpdateSpecs(List<string> productCodes, List<string> addOnCodes)
         {
-            string productCodeUpdateString;
+            string[] productCodesArray;
             if ((productCodes != null) && productCodes.Any(pc => !string.IsNullOrWhiteSpace(pc)))
             {
-                productCodeUpdateString = string.Join(",", productCodes);
+                productCodesArray = productCodes.ToArray();
             }
             else
             {
-                productCodeUpdateString = null;
+                productCodesArray = null;
             }
+
             string[] addOnCodesArray;
             if ((addOnCodes != null) && addOnCodes.Any(aoc => !string.IsNullOrWhiteSpace(aoc)))
             {
@@ -235,7 +236,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
             }
             var updateSpecs = new List<AtomicUpdateSpec>()
                 {
-                    new AtomicUpdateSpec("productcode_t", AtomicUpdateType.Set, productCodeUpdateString),
+                    new AtomicUpdateSpec("product_code_sm", AtomicUpdateType.Set, productCodesArray),
                     new AtomicUpdateSpec("addon_code_sm", AtomicUpdateType.Set, addOnCodesArray)
                 };
             return updateSpecs;

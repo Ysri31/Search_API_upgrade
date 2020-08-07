@@ -203,10 +203,10 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         public string LegacyContentId { get; set; }
 
         /// <summary>
-        /// List of product codes, comma-delimited
+        /// List of product codes
         /// </summary>
-        [SolrField("productcode_t")]
-        public string ProductCodes { get; set; }
+        [SolrField("product_code_sm")]
+        public List<string> ProductCodes { get; set; }
 
         /// <summary>
         /// List of add-on codes (aka entitlement codes)
