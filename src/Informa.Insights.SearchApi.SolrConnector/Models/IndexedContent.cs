@@ -73,6 +73,14 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         /// </summary>
         [SolrField("facetcontenttype_s")]
         public string ContentType { get; set; }
+        
+        /// <summary>
+        /// Content subtype
+        /// </summary>
+        [SolrField("Contentsubtype_s")]
+        public string ContentSubtype { get; set; }
+
+        //Contentsubtype_s
 
         /// <summary>
         /// Taxonomy. To be used for filtering search results
@@ -95,7 +103,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         /// <summary>
         /// Taxonomy. This will get moved to Product level. Its used in Search Results for filtering.
         /// </summary>
-        [SolrField("facetservicearea_sm")]
+        [SolrField("facetservicearea_sm")] // will change to facetproducts_sm
         public List<string> ServiceAreas { get; set; }
 
         /// <summary>
@@ -205,6 +213,13 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         /// </summary>
         [SolrField("addon_code_sm")]
         public List<string> AddOnCodes { get; set; }
+
+        /// <summary>
+        /// Relative URL to the Asset Family page
+        /// </summary>
+        [SolrField("articlenumberurl_s")]
+        public string CanonicalUrl { get; set; }
+
     }
 }
 

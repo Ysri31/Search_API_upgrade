@@ -445,7 +445,7 @@ Name | Type | Description  | Notes
 
 <a name="updatecontentpost"></a>
 # **UpdateContentPost**
-> ContentUpdateResponse UpdateContentPost (ContentUpdates contentUpdates = null)
+> ContentUpdateResponse UpdateContentPost (List<ContentUpdate> contentUpdate = null)
 
 
 
@@ -471,11 +471,11 @@ namespace Example
             config.AccessToken = "YOUR_ACCESS_TOKEN";
 
             var apiInstance = new SearchApi(config);
-            var contentUpdates = new ContentUpdates(); // ContentUpdates |  (optional) 
+            var contentUpdate = new List<ContentUpdate>(); // List<ContentUpdate> |  (optional) 
 
             try
             {
-                ContentUpdateResponse result = apiInstance.UpdateContentPost(contentUpdates);
+                ContentUpdateResponse result = apiInstance.UpdateContentPost(contentUpdate);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -493,7 +493,7 @@ namespace Example
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **contentUpdates** | [**ContentUpdates**](ContentUpdates.md)|  | [optional] 
+ **contentUpdate** | [**List&lt;ContentUpdate&gt;**](ContentUpdate.md)|  | [optional] 
 
 ### Return type
 

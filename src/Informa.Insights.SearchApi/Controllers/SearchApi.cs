@@ -20,6 +20,7 @@ using Newtonsoft.Json;
 using Serilog;
 using Swashbuckle.AspNetCore.Annotations;
 using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Threading.Tasks;
@@ -231,18 +232,17 @@ namespace Informa.Insights.SearchApi.Controllers
         [SwaggerOperation("UpdateContentPost")]
         [SwaggerResponse(statusCode: 200, type: typeof(ContentUpdateResponse), description: "Response for updating Content")]
         [SwaggerResponse(statusCode: 0, type: typeof(Error), description: "Unspecific error")]
-        public virtual async Task<IActionResult> UpdateContentPost([FromBody]ContentUpdates contentUpdates)
+        public virtual async Task<IActionResult> UpdateContentPost([FromBody]List<ContentUpdate> contentUpdates)
         {
             Request.LogRequest(contentUpdates);
             // check the request
             if (contentUpdates == null || 
-                contentUpdates.Updates == null ||
-                !contentUpdates.Updates.Any())
+                !contentUpdates.Any())
             {
                 return BadRequest("updates field is required.");
             }
 
-            if (contentUpdates.Updates.Count() > AppSecrets.Instance.MaxContentUpdatesCount)
+            if (contentUpdates.Count() > AppSecrets.Instance.MaxContentUpdatesCount)
             {
                 return BadRequest($"content updates limit is {AppSecrets.Instance.MaxContentUpdatesCount} content IDs.");
             }

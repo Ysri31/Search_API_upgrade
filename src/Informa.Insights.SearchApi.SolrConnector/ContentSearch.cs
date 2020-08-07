@@ -408,16 +408,17 @@ namespace Informa.Insights.SearchApi.SolrConnector
             // ex: "tbd_entitlementcodes_t":"PROD.FI,SPROD.FRI,TPROD.AP1",
             // but will eventually be in addon_code_sm
             // q=*:*&fq=addon_code_sm:('Code1', 'Code2') AND externalAppName:('Trax', ‘Forecaster’)
+            // 2020-08-07 probably will be externalappname_sm
 
             var addOnCodes = string.Join(", ", entitlementCodes.Select(code => $"'{code}'"));
             // q=*:*&fq=addon_code_sm:('Code1', 'Code2')
 
-            // must have an article number to be valid content
-            var query = $"modified_date_tdt:[{formattedStartDate} TO {formattedEndDate}] AND article_number_t:*";
+            var query = $"__smallupdateddate_tdt:[{formattedStartDate} TO {formattedEndDate}]";
             // TODO: change the query once add on code is available
-            //var query = $"modified_date_tdt:[{formattedStartDate} TO {formattedEndDate}] AND addon_code_sm:({addOnCodes}) AND article_number_t:*";
+            //var query = $"__smallupdateddate_tdt:[{formattedStartDate} TO {formattedEndDate}] AND addon_code_sm:({addOnCodes})";
             var solrQuery = new SolrQuery(query);
-            var solrUpdatedResults = await _solrPublishedContent.QueryAsync(solrQuery, SolrConfig.StandardQueryOptions);
+            // Filter to only include Asset Family records
+            var solrUpdatedResults = await _solrPublishedContent.QueryAsync(solrQuery, SolrConfig.FilterToAssetFamily);
             var updatedContent = solrUpdatedResults.ConvertToB2BUpdatedContent();
             return updatedContent;
         }

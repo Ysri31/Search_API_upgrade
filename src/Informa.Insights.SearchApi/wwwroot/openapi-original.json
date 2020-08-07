@@ -7,7 +7,7 @@
     },
     "description" : "API description for content queries to the insights authoring (cms) platform",
     "title" : "Informa Insights CMS Search API",
-    "version" : "0.1.7"
+    "version" : "0.1.8"
   },
   "servers" : [ {
     "description" : "Prod Content API",
@@ -862,13 +862,14 @@
             "updatedContent" : [ {
               "summary" : "summary",
               "updateDate" : "updateDate",
+              "regions" : [ "regions", "regions" ],
               "keywords" : [ "keywords", "keywords" ],
               "contentId" : "contentId",
-              "Regions" : [ "Regions", "Regions" ],
               "productTypes" : [ "productTypes", "productTypes" ],
               "title" : "title",
               "body" : "body",
               "tempEntitlementCodes" : "tempEntitlementCodes",
+              "products" : [ "products", "products" ],
               "companies" : [ "companies", "companies" ],
               "assets" : [ {
                 "extension" : "extension",
@@ -889,18 +890,20 @@
               "publishedDate" : "publishedDate",
               "hotTopics" : [ "hotTopics", "hotTopics" ],
               "contentType" : "contentType",
+              "contentSubtype" : "contentSubtype",
               "authors" : [ "authors", "authors" ],
               "serviceAreas" : [ "serviceAreas", "serviceAreas" ]
             }, {
               "summary" : "summary",
               "updateDate" : "updateDate",
+              "regions" : [ "regions", "regions" ],
               "keywords" : [ "keywords", "keywords" ],
               "contentId" : "contentId",
-              "Regions" : [ "Regions", "Regions" ],
               "productTypes" : [ "productTypes", "productTypes" ],
               "title" : "title",
               "body" : "body",
               "tempEntitlementCodes" : "tempEntitlementCodes",
+              "products" : [ "products", "products" ],
               "companies" : [ "companies", "companies" ],
               "assets" : [ {
                 "extension" : "extension",
@@ -921,18 +924,20 @@
               "publishedDate" : "publishedDate",
               "hotTopics" : [ "hotTopics", "hotTopics" ],
               "contentType" : "contentType",
+              "contentSubtype" : "contentSubtype",
               "authors" : [ "authors", "authors" ],
               "serviceAreas" : [ "serviceAreas", "serviceAreas" ]
             }, {
               "summary" : "summary",
               "updateDate" : "updateDate",
+              "regions" : [ "regions", "regions" ],
               "keywords" : [ "keywords", "keywords" ],
               "contentId" : "contentId",
-              "Regions" : [ "Regions", "Regions" ],
               "productTypes" : [ "productTypes", "productTypes" ],
               "title" : "title",
               "body" : "body",
               "tempEntitlementCodes" : "tempEntitlementCodes",
+              "products" : [ "products", "products" ],
               "companies" : [ "companies", "companies" ],
               "assets" : [ {
                 "extension" : "extension",
@@ -953,18 +958,20 @@
               "publishedDate" : "publishedDate",
               "hotTopics" : [ "hotTopics", "hotTopics" ],
               "contentType" : "contentType",
+              "contentSubtype" : "contentSubtype",
               "authors" : [ "authors", "authors" ],
               "serviceAreas" : [ "serviceAreas", "serviceAreas" ]
             }, {
               "summary" : "summary",
               "updateDate" : "updateDate",
+              "regions" : [ "regions", "regions" ],
               "keywords" : [ "keywords", "keywords" ],
               "contentId" : "contentId",
-              "Regions" : [ "Regions", "Regions" ],
               "productTypes" : [ "productTypes", "productTypes" ],
               "title" : "title",
               "body" : "body",
               "tempEntitlementCodes" : "tempEntitlementCodes",
+              "products" : [ "products", "products" ],
               "companies" : [ "companies", "companies" ],
               "assets" : [ {
                 "extension" : "extension",
@@ -985,18 +992,20 @@
               "publishedDate" : "publishedDate",
               "hotTopics" : [ "hotTopics", "hotTopics" ],
               "contentType" : "contentType",
+              "contentSubtype" : "contentSubtype",
               "authors" : [ "authors", "authors" ],
               "serviceAreas" : [ "serviceAreas", "serviceAreas" ]
             }, {
               "summary" : "summary",
               "updateDate" : "updateDate",
+              "regions" : [ "regions", "regions" ],
               "keywords" : [ "keywords", "keywords" ],
               "contentId" : "contentId",
-              "Regions" : [ "Regions", "Regions" ],
               "productTypes" : [ "productTypes", "productTypes" ],
               "title" : "title",
               "body" : "body",
               "tempEntitlementCodes" : "tempEntitlementCodes",
+              "products" : [ "products", "products" ],
               "companies" : [ "companies", "companies" ],
               "assets" : [ {
                 "extension" : "extension",
@@ -1017,6 +1026,7 @@
               "publishedDate" : "publishedDate",
               "hotTopics" : [ "hotTopics", "hotTopics" ],
               "contentType" : "contentType",
+              "contentSubtype" : "contentSubtype",
               "authors" : [ "authors", "authors" ],
               "serviceAreas" : [ "serviceAreas", "serviceAreas" ]
             } ],
@@ -1047,13 +1057,14 @@
           "updatedContent" : [ {
             "summary" : "summary",
             "updateDate" : "updateDate",
+            "regions" : [ "regions", "regions" ],
             "keywords" : [ "keywords", "keywords" ],
             "contentId" : "contentId",
-            "Regions" : [ "Regions", "Regions" ],
             "productTypes" : [ "productTypes", "productTypes" ],
             "title" : "title",
             "body" : "body",
             "tempEntitlementCodes" : "tempEntitlementCodes",
+            "products" : [ "products", "products" ],
             "companies" : [ "companies", "companies" ],
             "assets" : [ {
               "extension" : "extension",
@@ -1074,18 +1085,20 @@
             "publishedDate" : "publishedDate",
             "hotTopics" : [ "hotTopics", "hotTopics" ],
             "contentType" : "contentType",
+            "contentSubtype" : "contentSubtype",
             "authors" : [ "authors", "authors" ],
             "serviceAreas" : [ "serviceAreas", "serviceAreas" ]
           }, {
             "summary" : "summary",
             "updateDate" : "updateDate",
+            "regions" : [ "regions", "regions" ],
             "keywords" : [ "keywords", "keywords" ],
             "contentId" : "contentId",
-            "Regions" : [ "Regions", "Regions" ],
             "productTypes" : [ "productTypes", "productTypes" ],
             "title" : "title",
             "body" : "body",
             "tempEntitlementCodes" : "tempEntitlementCodes",
+            "products" : [ "products", "products" ],
             "companies" : [ "companies", "companies" ],
             "assets" : [ {
               "extension" : "extension",
@@ -1106,18 +1119,20 @@
             "publishedDate" : "publishedDate",
             "hotTopics" : [ "hotTopics", "hotTopics" ],
             "contentType" : "contentType",
+            "contentSubtype" : "contentSubtype",
             "authors" : [ "authors", "authors" ],
             "serviceAreas" : [ "serviceAreas", "serviceAreas" ]
           }, {
             "summary" : "summary",
             "updateDate" : "updateDate",
+            "regions" : [ "regions", "regions" ],
             "keywords" : [ "keywords", "keywords" ],
             "contentId" : "contentId",
-            "Regions" : [ "Regions", "Regions" ],
             "productTypes" : [ "productTypes", "productTypes" ],
             "title" : "title",
             "body" : "body",
             "tempEntitlementCodes" : "tempEntitlementCodes",
+            "products" : [ "products", "products" ],
             "companies" : [ "companies", "companies" ],
             "assets" : [ {
               "extension" : "extension",
@@ -1138,18 +1153,20 @@
             "publishedDate" : "publishedDate",
             "hotTopics" : [ "hotTopics", "hotTopics" ],
             "contentType" : "contentType",
+            "contentSubtype" : "contentSubtype",
             "authors" : [ "authors", "authors" ],
             "serviceAreas" : [ "serviceAreas", "serviceAreas" ]
           }, {
             "summary" : "summary",
             "updateDate" : "updateDate",
+            "regions" : [ "regions", "regions" ],
             "keywords" : [ "keywords", "keywords" ],
             "contentId" : "contentId",
-            "Regions" : [ "Regions", "Regions" ],
             "productTypes" : [ "productTypes", "productTypes" ],
             "title" : "title",
             "body" : "body",
             "tempEntitlementCodes" : "tempEntitlementCodes",
+            "products" : [ "products", "products" ],
             "companies" : [ "companies", "companies" ],
             "assets" : [ {
               "extension" : "extension",
@@ -1170,18 +1187,20 @@
             "publishedDate" : "publishedDate",
             "hotTopics" : [ "hotTopics", "hotTopics" ],
             "contentType" : "contentType",
+            "contentSubtype" : "contentSubtype",
             "authors" : [ "authors", "authors" ],
             "serviceAreas" : [ "serviceAreas", "serviceAreas" ]
           }, {
             "summary" : "summary",
             "updateDate" : "updateDate",
+            "regions" : [ "regions", "regions" ],
             "keywords" : [ "keywords", "keywords" ],
             "contentId" : "contentId",
-            "Regions" : [ "Regions", "Regions" ],
             "productTypes" : [ "productTypes", "productTypes" ],
             "title" : "title",
             "body" : "body",
             "tempEntitlementCodes" : "tempEntitlementCodes",
+            "products" : [ "products", "products" ],
             "companies" : [ "companies", "companies" ],
             "assets" : [ {
               "extension" : "extension",
@@ -1202,6 +1221,7 @@
             "publishedDate" : "publishedDate",
             "hotTopics" : [ "hotTopics", "hotTopics" ],
             "contentType" : "contentType",
+            "contentSubtype" : "contentSubtype",
             "authors" : [ "authors", "authors" ],
             "serviceAreas" : [ "serviceAreas", "serviceAreas" ]
           } ],
@@ -1240,13 +1260,14 @@
         "example" : {
           "summary" : "summary",
           "updateDate" : "updateDate",
+          "regions" : [ "regions", "regions" ],
           "keywords" : [ "keywords", "keywords" ],
           "contentId" : "contentId",
-          "Regions" : [ "Regions", "Regions" ],
           "productTypes" : [ "productTypes", "productTypes" ],
           "title" : "title",
           "body" : "body",
           "tempEntitlementCodes" : "tempEntitlementCodes",
+          "products" : [ "products", "products" ],
           "companies" : [ "companies", "companies" ],
           "assets" : [ {
             "extension" : "extension",
@@ -1267,6 +1288,7 @@
           "publishedDate" : "publishedDate",
           "hotTopics" : [ "hotTopics", "hotTopics" ],
           "contentType" : "contentType",
+          "contentSubtype" : "contentSubtype",
           "authors" : [ "authors", "authors" ],
           "serviceAreas" : [ "serviceAreas", "serviceAreas" ]
         },
@@ -1299,10 +1321,14 @@
             "type" : "string"
           },
           "contentType" : {
-            "description" : "Content Type is Facet",
+            "description" : "Content Type",
             "type" : "string"
           },
-          "Regions" : {
+          "contentSubtype" : {
+            "description" : "Content Type",
+            "type" : "string"
+          },
+          "regions" : {
             "description" : "List of regions",
             "items" : {
               "type" : "string"
@@ -1376,6 +1402,13 @@
           },
           "productTypes" : {
             "description" : "List of Product Types",
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array"
+          },
+          "products" : {
+            "description" : "List of Products",
             "items" : {
               "type" : "string"
             },
@@ -1554,28 +1587,12 @@
         "type" : "object"
       },
       "ContentUpdates" : {
-        "example" : {
-          "updates" : [ {
-            "contentId" : "contentId",
-            "productCodes" : [ "productCodes", "productCodes" ],
-            "addOnCodes" : [ "addOnCodes", "addOnCodes" ]
-          }, {
-            "contentId" : "contentId",
-            "productCodes" : [ "productCodes", "productCodes" ],
-            "addOnCodes" : [ "addOnCodes", "addOnCodes" ]
-          } ]
-        },
-        "properties" : {
-          "updates" : {
-            "description" : "Lists individual content updates",
-            "items" : {
-              "$ref" : "#/components/schemas/ContentUpdate"
-            },
-            "type" : "array"
-          }
+        "description" : "Lists individual content updates",
+        "items" : {
+          "$ref" : "#/components/schemas/ContentUpdate"
         },
         "title" : "Content to update in Solr",
-        "type" : "object"
+        "type" : "array"
       },
       "ContentUpdate" : {
         "example" : {

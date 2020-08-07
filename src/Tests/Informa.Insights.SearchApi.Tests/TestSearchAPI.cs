@@ -36,7 +36,7 @@ namespace Informa.Insights.SearchApi.Tests
             var firstResult = response.ContentResults.First();
             Assert.AreEqual(queryContentId, firstResult.ContentId);
         }
-        
+
         [TestMethod]
         public void SearchByTitleReturnsCorrectResult()
         {
@@ -67,16 +67,13 @@ namespace Informa.Insights.SearchApi.Tests
                 "TBETTS"
             };
             var productCodes = new List<string>();
-            var contentUpdates = new ContentUpdates()
+            var contentUpdates = new List<ContentUpdate>()
             {
-                Updates = new List<ContentUpdate>()
+                new ContentUpdate()
                 {
-                    new ContentUpdate()
-                    {
-                        ContentId = contentId,
-                        ProductCodes = productCodes,
-                        AddOnCodes = addonCodes
-                    }
+                    ContentId = contentId,
+                    ProductCodes = productCodes,
+                    AddOnCodes = addonCodes
                 }
             };
 
@@ -103,16 +100,13 @@ namespace Informa.Insights.SearchApi.Tests
                 "Product1",
                 "Product2"
             };
-            var contentUpdates = new ContentUpdates()
+            var contentUpdates = new List<ContentUpdate>()
             {
-                Updates = new List<ContentUpdate>()
+                new ContentUpdate()
                 {
-                    new ContentUpdate()
-                    {
-                        ContentId = contentId,
-                        ProductCodes = productCodes,
-                        AddOnCodes = addonCodes
-                    }
+                    ContentId = contentId,
+                    ProductCodes = productCodes,
+                    AddOnCodes = addonCodes
                 }
             };
 
@@ -143,16 +137,13 @@ namespace Informa.Insights.SearchApi.Tests
                 "Product1",
                 "Product2"
             };
-            var contentUpdates = new ContentUpdates()
+            var contentUpdates = new List<ContentUpdate>()
             {
-                Updates = new List<ContentUpdate>()
+                new ContentUpdate()
                 {
-                    new ContentUpdate()
-                    {
-                        ContentId = contentId,
-                        ProductCodes = productCodes,
-                        AddOnCodes = addonCodes
-                    }
+                    ContentId = contentId,
+                    ProductCodes = productCodes,
+                    AddOnCodes = addonCodes
                 }
             };
 
@@ -178,16 +169,13 @@ namespace Informa.Insights.SearchApi.Tests
             var searchController = GetSearchApiController();
             var addonCodes = new List<string>();
             var productCodes = new List<string>();
-            var contentUpdates = new ContentUpdates()
+            var contentUpdates = new List<ContentUpdate>()
             {
-                Updates = new List<ContentUpdate>()
+                new ContentUpdate()
                 {
-                    new ContentUpdate()
-                    {
-                        ContentId = contentId,
-                        ProductCodes = productCodes,
-                        AddOnCodes = addonCodes
-                    }
+                    ContentId = contentId,
+                    ProductCodes = productCodes,
+                    AddOnCodes = addonCodes
                 }
             };
 
