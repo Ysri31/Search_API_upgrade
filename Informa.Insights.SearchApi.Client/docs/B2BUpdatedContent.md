@@ -10,7 +10,8 @@ Name | Type | Description | Notes
 **Authors** | **List&lt;string&gt;** | List of authors | [optional] 
 **Summary** | **string** | Article summary | [optional] 
 **Body** | **string** | Main content | [optional] 
-**ContentType** | **string** | Content Type is Facet | [optional] 
+**ContentType** | **string** | Content Type | [optional] 
+**ContentSubtype** | **string** | Content Type | [optional] 
 **Regions** | **List&lt;string&gt;** | List of regions | [optional] 
 **Companies** | **List&lt;string&gt;** | List of companies | [optional] 
 **PublishedDate** | **string** | Date when the article was initially published. ISO-8601 | [optional] 
@@ -25,6 +26,8 @@ Name | Type | Description | Notes
 **TemplateName** | **string** | Template Name | [optional] 
 **HotTopics** | **List&lt;string&gt;** | List of Hot Topics | [optional] 
 **ProductTypes** | **List&lt;string&gt;** | List of Product Types | [optional] 
+**Products** | **List&lt;string&gt;** | List of Products | [optional] 
+**CanonicalUrl** | **string** | Relative URL for Asset Family landing page | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

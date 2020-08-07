@@ -1,5 +1,6 @@
 ﻿using Informa.Insights.SearchApi.Models;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -22,6 +23,6 @@ namespace Informa.Insights.SearchApi.Controllers.Implementations
         /// </summary>
         /// <param name="contentUpdates"></param>
         /// <returns></returns>
-        Task<ContentUpdateResponse> UpdateContent(ContentUpdates contentUpdates);
+        Task<ContentUpdateResponse> UpdateContent(List<ContentUpdate> contentUpdates);
     }
 }

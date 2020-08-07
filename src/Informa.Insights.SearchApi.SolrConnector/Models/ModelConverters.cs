@@ -111,7 +111,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
                         Authors = result.Authors ?? new List<string>(),
                         Summary = result.Summary,
                         Body = result.Body,
-                        ContentType = result.TemplateName,
+                        ContentType = result.ContentType,
                         Regions = result.Regions ?? new List<string>(),
                         Companies = result.Companies ?? new List<string>(),
                         PublishedDate = result.PublishedDate.ToISO8601_YYYYMMDD(),

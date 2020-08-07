@@ -5,7 +5,7 @@ info:
     name: Leander Vanderbijl
   description: API description for content queries to the insights authoring (cms) platform
   title: Informa Insights CMS Search API
-  version: 0.1.7
+  version: 0.1.8
 servers:
   - url: https://api.insights.com/{basePath}/
     variables:
@@ -276,9 +276,12 @@ components:
           description: Main content
           type: string
         contentType:
-          description: Content Type is Facet
+          description: Content Type
           type: string
-        Regions:
+        contentSubtype:
+          description: Content Type
+          type: string
+        regions:
           description: List of regions
           type: array
           items: 
@@ -335,6 +338,14 @@ components:
           type: array
           items:
             type: string
+        products:
+          description: List of Products
+          type: array
+          items:
+            type: string
+        canonicalUrl:
+          description: Relative URL for Asset Family landing page
+          type: string
     B2BDeletedContent:
       description: Deleted documents
       type: object
@@ -390,13 +401,10 @@ components:
             $ref: '#/components/schemas/Asset'
     ContentUpdates:
       title: Content to update in Solr
-      type: object
-      properties:
-        updates:
-          description: Lists individual content updates
-          type: array
-          items: 
-            $ref: '#/components/schemas/ContentUpdate'
+      description: Lists individual content updates
+      type: array
+      items: 
+        $ref: '#/components/schemas/ContentUpdate'
     ContentUpdate:
       title: individual content item with product codes and add-ons
       type: object

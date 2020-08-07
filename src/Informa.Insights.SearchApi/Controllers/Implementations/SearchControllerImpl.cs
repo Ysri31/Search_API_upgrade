@@ -50,12 +50,12 @@ namespace Informa.Insights.SearchApi.Controllers.Implementations
         /// </summary>
         /// <param name="contentUpdates"></param>
         /// <returns></returns>
-        public async Task<ContentUpdateResponse> UpdateContent(ContentUpdates contentUpdates)
+        public async Task<ContentUpdateResponse> UpdateContent(List<ContentUpdate> contentUpdates)
         {
             try
             {
                 var results = new List<ContentUpdateResult>();
-                foreach (var update in contentUpdates.Updates)
+                foreach (var update in contentUpdates)
                 {
                     var contentUpdateResult = await UpdateSolrContentProductCodesAndAddOnCodes(update);
                     results.Add(contentUpdateResult);
