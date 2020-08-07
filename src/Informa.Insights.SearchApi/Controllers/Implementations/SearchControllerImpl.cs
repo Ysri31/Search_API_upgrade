@@ -88,7 +88,7 @@ namespace Informa.Insights.SearchApi.Controllers.Implementations
         {
             try
             {
-                var searchResults = await _solrContentSearch.QueryContent(searchQuery);
+                var searchResults = await _solrContentSearch.QueryAllContent(searchQuery);
                 var response = ContentQueryResponse.SuccessfulResponse(searchResults);
                 return response;
             }
@@ -109,7 +109,7 @@ namespace Informa.Insights.SearchApi.Controllers.Implementations
         {
             try
             {
-                var searchResults = await _solrContentSearch.QueryContentById(searchContentId);
+                var searchResults = await _solrContentSearch.QueryAllContentById(searchContentId);
                 var response = ContentQueryResponse.SuccessfulResponse(searchResults);
 
                 return response;

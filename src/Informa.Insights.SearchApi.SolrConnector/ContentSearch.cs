@@ -56,7 +56,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
         /// </summary>
         /// <param name="searchQuery"></param>
         /// <returns></returns>
-        public async Task<List<ContentResult>> QueryContent(string searchQuery)
+        public async Task<List<ContentResult>> QueryAllContent(string searchQuery)
         {
             // Must search for something
             if (string.IsNullOrWhiteSpace(searchQuery))
@@ -68,7 +68,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
             {
                 var trimmedQuery = searchQuery.Trim();
                 var query = $"article_number_t:{trimmedQuery} OR title_t:(*{trimmedQuery}*)";
-                var contentResults = await QuerySolrForContentResults(query);
+                var contentResults = await QuerySolrForAllContentResults(query);
                 return contentResults;
             }
             catch (SolrConnectionException solrEx)
@@ -88,7 +88,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
         /// </summary>
         /// <param name="id"></param>
         /// <returns></returns>
-        public async Task<List<ContentResult>> QueryContentById(string id)
+        public async Task<List<ContentResult>> QueryAllContentById(string id)
         {
             // Must search for something
             if (string.IsNullOrWhiteSpace(id))
@@ -100,7 +100,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
             {
                 var trimmedQuery = id.Trim();
                 var q = new SolrQueryByField("article_number_t", trimmedQuery);
-                var results = await _solrPublishedContent.QueryAsync(q, SolrConfig.StandardQueryOptions);
+                var results = await _solrAllContent.QueryAsync(q, SolrConfig.StandardQueryOptions);
                 var contentResults = results.ConvertToContentResults();
                 return contentResults;
             }
@@ -134,7 +134,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
                 var trimmedQuery = title.Trim();
                 // must be an asset family
                 var query = $"title_t:(*{trimmedQuery}*)";
-                var contentResults = await QuerySolrForContentResults(query);
+                var contentResults = await QuerySolrForPublishedContentResults(query);
                 return contentResults;
 
             }
@@ -157,11 +157,27 @@ namespace Informa.Insights.SearchApi.SolrConnector
         /// </summary>
         /// <param name="query"></param>
         /// <returns></returns>
-        private async Task<List<ContentResult>> QuerySolrForContentResults(string query)
+        private async Task<List<ContentResult>> QuerySolrForPublishedContentResults(string query)
         {
             var solrQuery = new SolrQuery(query);
             // Only looking for Asset Families - use filter query on template name
             var results = await _solrPublishedContent.QueryAsync(solrQuery, SolrConfig.FilterToAssetFamily);
+            var contentResults = results.ConvertToContentResults();
+            return contentResults;
+        }
+
+        /// <summary>
+        /// Sends the <paramref name="query"/> to Solr,
+        /// filters to only return Asset Families,
+        /// and converts to <see cref="ContentResult"/>.
+        /// </summary>
+        /// <param name="query"></param>
+        /// <returns></returns>
+        private async Task<List<ContentResult>> QuerySolrForAllContentResults(string query)
+        {
+            var solrQuery = new SolrQuery(query);
+            // Only looking for Asset Families - use filter query on template name
+            var results = await _solrAllContent.QueryAsync(solrQuery, SolrConfig.FilterToAssetFamily);
             var contentResults = results.ConvertToContentResults();
             return contentResults;
         }
@@ -308,7 +324,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
             {
                 var query = $"article_number_t:{contentId.Trim()}";
                 var solrQuery = new SolrQuery(query);
-                var results = await _solrPublishedContent.QueryAsync(solrQuery, SolrConfig.StandardQueryOptions);
+                var results = await _solrAllContent.QueryAsync(solrQuery, SolrConfig.StandardQueryOptions);
                 var searchResults = results.ConvertToB2BContentAssetResults();
                 return searchResults;
             }
