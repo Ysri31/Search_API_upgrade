@@ -125,7 +125,10 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
                         TemplateName = result.TemplateName,
                         UpdateDate = result.UpdateDate.ToISO8601_YYYYMMDD(),
                         HotTopics = result.HotTopics,
-                        ProductTypes = result.ProductTypes
+                        ProductTypes = result.ProductTypes,
+                        CanonicalUrl = result.CanonicalUrl,
+                        ContentSubtype = result.ContentSubtype,
+                        Products = result.Products
                     });
                 }
                 else

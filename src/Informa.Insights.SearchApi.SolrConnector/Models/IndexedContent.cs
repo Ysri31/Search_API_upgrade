@@ -13,7 +13,6 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
     /// </summary>
     public class PublishedContent : IndexedContent
     {
-
     }
 
     /// <summary>
@@ -207,6 +206,13 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         /// </summary>
         [SolrField("product_code_sm")]
         public List<string> ProductCodes { get; set; }
+
+        /// <summary>
+        /// List of products
+        /// </summary>
+        //TODO: this needs to be updated to have a valid mapping
+        //[SolrField("product_code_sm")]
+        public List<string> Products { get; }
 
         /// <summary>
         /// List of add-on codes (aka entitlement codes)

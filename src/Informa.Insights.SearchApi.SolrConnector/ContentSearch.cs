@@ -400,9 +400,9 @@ namespace Informa.Insights.SearchApi.SolrConnector
             DateTime endDateValue,
             IEnumerable<string> entitlementCodes)
         {
-            // check based on update date
             var formattedStartDate = startDateValue.ToISO8601Zulu();
-            var formattedEndDate = endDateValue.ToISO8601Zulu();
+            // because we add 00:00:00 as the time, add 1 day to the end date to make this inclusive
+            var formattedEndDate = endDateValue.AddDays(1).ToISO8601Zulu();
 
             // entitlements are temporarily in tbd_entitlementcodes_t
             // ex: "tbd_entitlementcodes_t":"PROD.FI,SPROD.FRI,TPROD.AP1",
@@ -413,6 +413,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
             var addOnCodes = string.Join(", ", entitlementCodes.Select(code => $"'{code}'"));
             // q=*:*&fq=addon_code_sm:('Code1', 'Code2')
 
+            // check based on update date
             var query = $"__smallupdateddate_tdt:[{formattedStartDate} TO {formattedEndDate}]";
             // TODO: change the query once add on code is available
             //var query = $"__smallupdateddate_tdt:[{formattedStartDate} TO {formattedEndDate}] AND addon_code_sm:({addOnCodes})";
