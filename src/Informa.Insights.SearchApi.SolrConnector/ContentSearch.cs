@@ -371,7 +371,8 @@ namespace Informa.Insights.SearchApi.SolrConnector
 
             try
             {
-                var entitlementCodes = entitlements.Select(e => $"'{e.Code}'");
+                // pull out just the code
+                var entitlementCodes = entitlements.Select(e => e.Code);
 
                 var updatedContent = await QuerySolrForUpdatedB2BContent(startDateValue, endDateValue, entitlementCodes);
 
@@ -410,16 +411,25 @@ namespace Informa.Insights.SearchApi.SolrConnector
             // q=*:*&fq=addon_code_sm:('Code1', 'Code2') AND externalAppName:('Trax', ‘Forecaster’)
             // 2020-08-07 probably will be externalappname_sm
 
-            var addOnCodes = string.Join(", ", entitlementCodes.Select(code => $"'{code}'"));
-            // q=*:*&fq=addon_code_sm:('Code1', 'Code2')
 
             // check based on update date
             var query = $"__smallupdateddate_tdt:[{formattedStartDate} TO {formattedEndDate}]";
-            // TODO: change the query once add on code is available
-            //var query = $"__smallupdateddate_tdt:[{formattedStartDate} TO {formattedEndDate}] AND addon_code_sm:({addOnCodes})";
             var solrQuery = new SolrQuery(query);
+
             // Filter to only include Asset Family records
-            var solrUpdatedResults = await _solrPublishedContent.QueryAsync(solrQuery, SolrConfig.FilterToAssetFamily);
+            var queryOptions = SolrConfig.FilterToAssetFamily;
+            
+            // then filter to only the entitlements
+            
+            //var addOnCodes = string.Join(", ", entitlementCodes.Select(code => $"'{code}'"));
+            // q=*:*&fq=addon_code_sm:('Code1', 'Code2')
+            // NOTE: the above sample does not do an OR join. If an asset has ["Code1", "Code3"] it will not be found
+            // Need to OR individual queries
+            var addonQueries = string.Join(" OR ", entitlementCodes.Select(code => $"addon_code_sm:({code})"));
+            //queryOptions.FilterQueries.Add(new SolrQuery($"addon_code_sm:({addOnCodes})"));
+            queryOptions.FilterQueries.Add(new SolrQuery(addonQueries));
+
+            var solrUpdatedResults = await _solrPublishedContent.QueryAsync(solrQuery, queryOptions);
             var updatedContent = solrUpdatedResults.ConvertToB2BUpdatedContent();
             return updatedContent;
         }

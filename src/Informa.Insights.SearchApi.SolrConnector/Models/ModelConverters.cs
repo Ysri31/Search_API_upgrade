@@ -1,5 +1,6 @@
 ﻿using Informa.Insights.EntitlementsApi.Models;
 using Informa.Insights.SearchApi.Models;
+using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using SolrNet;
 using System;
@@ -186,12 +187,11 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         /// <returns></returns>
         public static IEnumerable<ExternalAppAsset> GetExternalAssets(string assetsJson, string externalAppName)
         {
-            var assets = JObject.Parse(assetsJson);
-            var externalAppAssets = assets.Values()
-                .Select(item => item.ToObject<ExternalAppAsset>())
+            var assetJson = JsonConvert.DeserializeObject<AssetJson>(assetsJson);
+            var appAssets = assetJson.Asset
                 .Where(asset => externalAppName.Equals(asset.ExternalAppName, StringComparison.OrdinalIgnoreCase))
                 .ToList();
-            return externalAppAssets;
+            return appAssets;
         }
 
         /// <summary>

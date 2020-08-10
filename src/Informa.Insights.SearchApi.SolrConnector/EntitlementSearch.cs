@@ -43,22 +43,21 @@ namespace Informa.Insights.SearchApi.SolrConnector
             try
             {
                 // wrap each code in quotes to do an equals comparison
-                var addOnCodes = string.Join(", ", entitlementCodes.Select(code => $"'{code}'"));
+                //var addOnCodes = string.Join(", ", entitlementCodes.Select(code => $"'{code}'"));
                 var trimmedAppName = deliverySourceId.Trim();
-                // q=*:*&fq=addon_code_sm:('Code1', 'Code2') AND externalAppName:('Trax', ‘Forecaster’)
-                var query = $"addon_code_sm:({addOnCodes}) AND externalAppName_sm:('{trimmedAppName}')";
+                // NOTE: This is just pseudo-code
+                // q=*:*&fq=addon_code_sm:('Code1', 'Code2') AND externalAppName:('Trax', 'Forecaster')
+                //var query = $"addon_code_sm:({addOnCodes}) AND externalAppName_sm:('{trimmedAppName}')";
+                var query = $"externalAppName_sm:('{trimmedAppName}')";
 
-                var solrQuery = new SolrQuery(query);
-                var results = await _solr.QueryAsync(solrQuery, SolrConfig.StandardQueryOptions);
-                
-                // TODO: check if this is any faster
-                // Brian's recommendation used filter query, instead of query
-                //var optionsWithFilterQuery = SolrConfig.StandardQueryOptions;
-                //optionsWithFilterQuery.FilterQueries = new List<ISolrQuery>()
-                //{
-                //    new SolrQuery(query)
-                //};
-                //var results2 = await _solr.QueryAsync(new SolrQuery("*:*"), optionsWithFilterQuery);
+                var solrQuery = new SolrQuery("*:*");
+
+                QueryOptions queryOptions = SolrConfig.FilterToAssetFamily;
+
+                var addonQueries = string.Join(" OR ", entitlementCodes.Select(code => $"addon_code_sm:({code})"));
+                queryOptions.FilterQueries.Add(new SolrQuery(addonQueries));
+
+                var results = await _solr.QueryAsync(solrQuery, queryOptions);
 
                 var contentResults = results.ConvertToExternalApplicationContent(trimmedAppName);
                 return contentResults;
