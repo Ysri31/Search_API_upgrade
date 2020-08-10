@@ -5,7 +5,7 @@ info:
     name: Leander Vanderbijl
   description: API description for content queries to the insights authoring (cms) platform
   title: Informa Insights CMS Search API
-  version: 0.1.8
+  version: 0.1.9
 servers:
   - url: https://api.insights.com/{basePath}/
     variables:
@@ -422,8 +422,8 @@ components:
           type: array
           items:
             type: string
-    ContentUpdateResponse:
-      title: response for content updates
+    ContentUpdatesResponse:
+      title: response for multiple content updates
       type: object
       properties:
         ContentUpdateResults:
@@ -431,6 +431,13 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/ContentUpdateResult'
+    ContentUpdateResponse:
+      title: response for single content update
+      type: object
+      properties:
+        ContentUpdateResult:
+          description: content update results
+          $ref: '#/components/schemas/ContentUpdateResult'
     ContentUpdateResult:
       title: result for an individual content update
       type: object
@@ -608,11 +615,11 @@ paths:
                 $ref: "#/components/schemas/LegacyContentLookupResponse"
         'default':
           $ref: '#/components/responses/Error'
-  /updateContent:
+  /updateContents:
     post:
       tags:
         - search
-      description: updates Solr product codes and add-ons
+      description: updates Solr product codes and add-ons for multiple content records
       security:
         - cmscontent_auth: [read:cmscontent_auth]
       requestBody:
@@ -620,6 +627,27 @@ paths:
           'application/json':
             schema:
               $ref: "#/components/schemas/ContentUpdates"
+      responses:
+        '200':
+          description: Response for updating Content
+          content:
+            'application/json':
+              schema:
+                $ref: "#/components/schemas/ContentUpdatesResponse"
+        'default':
+          $ref: '#/components/responses/Error'
+  /updateContent:
+    post:
+      tags:
+        - search
+      description: updates Solr product codes and add-ons for a single content record
+      security:
+        - cmscontent_auth: [read:cmscontent_auth]
+      requestBody:
+        content:
+          'application/json':
+            schema:
+              $ref: "#/components/schemas/ContentUpdate"
       responses:
         '200':
           description: Response for updating Content
