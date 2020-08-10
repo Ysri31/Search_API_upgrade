@@ -226,6 +226,11 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         [SolrField("articlenumberurl_s")]
         public string CanonicalUrl { get; set; }
 
+        /// <summary>
+        /// List of External app names
+        /// </summary>
+        [SolrField("externalAppName_sm")]
+        public List<string> ExternalAppNames { get; set; }
     }
 }
 

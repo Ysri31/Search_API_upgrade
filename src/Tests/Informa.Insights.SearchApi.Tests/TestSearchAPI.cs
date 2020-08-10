@@ -77,10 +77,10 @@ namespace Informa.Insights.SearchApi.Tests
                 }
             };
 
-            var rawResponse = searchController.UpdateContentPost(contentUpdates).Result;
+            var rawResponse = searchController.UpdateContentsPost(contentUpdates).Result;
             Assert.IsNotNull(rawResponse);
             var objectResponse = rawResponse as ObjectResult;
-            var response = objectResponse.Value as ContentUpdateResponse;
+            var response = objectResponse.Value as ContentUpdatesResponse;
             Assert.IsNotNull(response);
             Assert.IsNotNull(response.ContentUpdateResults);
             Assert.IsTrue(response.ContentUpdateResults.Any(r => r.ContentId == contentId));
@@ -110,10 +110,10 @@ namespace Informa.Insights.SearchApi.Tests
                 }
             };
 
-            var rawResponse = searchController.UpdateContentPost(contentUpdates).Result;
+            var rawResponse = searchController.UpdateContentsPost(contentUpdates).Result;
             Assert.IsNotNull(rawResponse);
             var objectResponse = rawResponse as ObjectResult;
-            var response = objectResponse.Value as ContentUpdateResponse;
+            var response = objectResponse.Value as ContentUpdatesResponse;
             Assert.IsNotNull(response);
             Assert.IsNotNull(response.ContentUpdateResults);
             Assert.IsTrue(response.ContentUpdateResults.Any(r => r.ContentId == contentId));
@@ -147,10 +147,10 @@ namespace Informa.Insights.SearchApi.Tests
                 }
             };
 
-            var rawResponse = searchController.UpdateContentPost(contentUpdates).Result;
+            var rawResponse = searchController.UpdateContentsPost(contentUpdates).Result;
             Assert.IsNotNull(rawResponse);
             var objectResponse = rawResponse as ObjectResult;
-            var response = objectResponse.Value as ContentUpdateResponse;
+            var response = objectResponse.Value as ContentUpdatesResponse;
             Assert.IsNotNull(response);
             Assert.IsNotNull(response.ContentUpdateResults);
             Assert.IsTrue(response.ContentUpdateResults.Any(r => r.ContentId == contentId));
@@ -179,10 +179,10 @@ namespace Informa.Insights.SearchApi.Tests
                 }
             };
 
-            var rawResponse = searchController.UpdateContentPost(contentUpdates).Result;
+            var rawResponse = searchController.UpdateContentsPost(contentUpdates).Result;
             Assert.IsNotNull(rawResponse);
             var objectResponse = rawResponse as ObjectResult;
-            var response = objectResponse.Value as ContentUpdateResponse;
+            var response = objectResponse.Value as ContentUpdatesResponse;
             Assert.IsNotNull(response);
             Assert.IsNotNull(response.ContentUpdateResults);
             Assert.IsTrue(response.ContentUpdateResults.Any(r => r.ContentId == contentId));
@@ -226,17 +226,6 @@ namespace Informa.Insights.SearchApi.Tests
                 Assert.Fail("Invalid result");
             }
             return null;
-        }
-
-        private SearchApiController GetSearchApiController()
-        {
-            var solrContentSearch = ServiceProvider.GetService<ContentSearch>();
-            var contentUpdater = ServiceProvider.GetService<ContentUpdater>();
-            var searchImpl = new SearchControllerImpl(solrContentSearch, contentUpdater);
-            var lookupImpl = new LookupControllerImpl(solrContentSearch);
-            var b2BImpl = new B2BControllerImpl(solrContentSearch);
-            var searchController = new SearchApiController(searchImpl, lookupImpl, b2BImpl);
-            return searchController;
         }
     }
 }

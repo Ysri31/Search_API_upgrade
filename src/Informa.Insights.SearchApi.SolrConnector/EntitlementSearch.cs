@@ -48,7 +48,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
                 // NOTE: This is just pseudo-code
                 // q=*:*&fq=addon_code_sm:('Code1', 'Code2') AND externalAppName:('Trax', 'Forecaster')
                 //var query = $"addon_code_sm:({addOnCodes}) AND externalAppName_sm:('{trimmedAppName}')";
-                var query = $"externalAppName_sm:('{trimmedAppName}')";
+                var query = $"externalAppName_sm:({trimmedAppName})";
 
                 var solrQuery = new SolrQuery("*:*");
 
