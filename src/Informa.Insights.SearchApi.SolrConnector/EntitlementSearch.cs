@@ -46,7 +46,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
                 var addOnCodes = string.Join(", ", entitlementCodes.Select(code => $"'{code}'"));
                 var trimmedAppName = deliverySourceId.Trim();
                 // q=*:*&fq=addon_code_sm:('Code1', 'Code2') AND externalAppName:('Trax', ‘Forecaster’)
-                var query = $"addon_code_sm:({addOnCodes}) AND externalAppName:('{trimmedAppName}')";
+                var query = $"addon_code_sm:({addOnCodes}) AND externalAppName_sm:('{trimmedAppName}')";
 
                 var solrQuery = new SolrQuery(query);
                 var results = await _solr.QueryAsync(solrQuery, SolrConfig.StandardQueryOptions);
