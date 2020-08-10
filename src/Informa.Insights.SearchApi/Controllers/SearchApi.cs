@@ -222,21 +222,21 @@ namespace Informa.Insights.SearchApi.Controllers
         /// <summary>
         /// 
         /// </summary>
-        /// <remarks>updates Solr product codes and add-ons</remarks>
+        /// <remarks>updates Solr product codes and add-ons for multiple content records</remarks>
         /// <param name="contentUpdates"></param>
         /// <response code="200">Response for updating Content</response>
         /// <response code="0">Unspecific error</response>
         [HttpPost]
-        [Route("/v1/updateContent")]
+        [Route("/v1/updateContents")]
         [ValidateModelState]
-        [SwaggerOperation("UpdateContentPost")]
-        [SwaggerResponse(statusCode: 200, type: typeof(ContentUpdateResponse), description: "Response for updating Content")]
+        [SwaggerOperation("UpdateContentsPost")]
+        [SwaggerResponse(statusCode: 200, type: typeof(ContentUpdatesResponse), description: "Response for updating Content")]
         [SwaggerResponse(statusCode: 0, type: typeof(Error), description: "Unspecific error")]
-        public virtual async Task<IActionResult> UpdateContentPost([FromBody]List<ContentUpdate> contentUpdates)
+        public virtual async Task<IActionResult> UpdateContentsPost([FromBody] List<ContentUpdate> contentUpdates)
         {
             Request.LogRequest(contentUpdates);
             // check the request
-            if (contentUpdates == null || 
+            if (contentUpdates == null ||
                 !contentUpdates.Any())
             {
                 return BadRequest("updates field is required.");
@@ -249,7 +249,42 @@ namespace Informa.Insights.SearchApi.Controllers
 
             try
             {
-                var results = await _searchImpl.UpdateContent(contentUpdates);
+                var results = await _searchImpl.UpdateContents(contentUpdates);
+                var response = new ObjectResult(results);
+                return response;
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex, $"Failed to Update Content. {ex.Message}");
+                return StatusCode(500, ex);
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>updates Solr product codes and add-ons for a single content record</remarks>
+        /// <param name="contentUpdate"></param>
+        /// <response code="200">Response for updating Content</response>
+        /// <response code="0">Unspecific error</response>
+        [HttpPost]
+        [Route("/v1/updateContent")]
+        [ValidateModelState]
+        [SwaggerOperation("UpdateContentPost")]
+        [SwaggerResponse(statusCode: 200, type: typeof(ContentUpdateResponse), description: "Response for updating Content")]
+        [SwaggerResponse(statusCode: 0, type: typeof(Error), description: "Unspecific error")]
+        public virtual async Task<IActionResult> UpdateContentPost([FromBody] ContentUpdate contentUpdate)
+        {
+            Request.LogRequest(contentUpdate);
+            // check the request
+            if (contentUpdate == null)
+            {
+                return BadRequest("contentUpdate data is required.");
+            }
+
+            try
+            {
+                var results = await _searchImpl.UpdateContent(contentUpdate);
                 var response = new ObjectResult(results);
                 return response;
             }

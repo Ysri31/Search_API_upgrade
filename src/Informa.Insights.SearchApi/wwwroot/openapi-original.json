@@ -7,7 +7,7 @@
     },
     "description" : "API description for content queries to the insights authoring (cms) platform",
     "title" : "Informa Insights CMS Search API",
-    "version" : "0.1.8"
+    "version" : "0.1.9"
   },
   "servers" : [ {
     "description" : "Prod Content API",
@@ -331,14 +331,54 @@
         "tags" : [ "search" ]
       }
     },
-    "/updateContent" : {
+    "/updateContents" : {
       "post" : {
-        "description" : "updates Solr product codes and add-ons",
+        "description" : "updates Solr product codes and add-ons for multiple content records",
         "requestBody" : {
           "content" : {
             "application/json" : {
               "schema" : {
                 "$ref" : "#/components/schemas/ContentUpdates"
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ContentUpdatesResponse"
+                }
+              }
+            },
+            "description" : "Response for updating Content"
+          },
+          "default" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            },
+            "description" : "Unspecific error"
+          }
+        },
+        "security" : [ {
+          "cmscontent_auth" : [ "read:cmscontent_auth" ]
+        } ],
+        "tags" : [ "search" ]
+      }
+    },
+    "/updateContent" : {
+      "post" : {
+        "description" : "updates Solr product codes and add-ons for a single content record",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ContentUpdate"
               }
             }
           }
@@ -864,6 +904,7 @@
               "updateDate" : "updateDate",
               "regions" : [ "regions", "regions" ],
               "keywords" : [ "keywords", "keywords" ],
+              "canonicalUrl" : "canonicalUrl",
               "contentId" : "contentId",
               "productTypes" : [ "productTypes", "productTypes" ],
               "title" : "title",
@@ -898,6 +939,7 @@
               "updateDate" : "updateDate",
               "regions" : [ "regions", "regions" ],
               "keywords" : [ "keywords", "keywords" ],
+              "canonicalUrl" : "canonicalUrl",
               "contentId" : "contentId",
               "productTypes" : [ "productTypes", "productTypes" ],
               "title" : "title",
@@ -932,6 +974,7 @@
               "updateDate" : "updateDate",
               "regions" : [ "regions", "regions" ],
               "keywords" : [ "keywords", "keywords" ],
+              "canonicalUrl" : "canonicalUrl",
               "contentId" : "contentId",
               "productTypes" : [ "productTypes", "productTypes" ],
               "title" : "title",
@@ -966,6 +1009,7 @@
               "updateDate" : "updateDate",
               "regions" : [ "regions", "regions" ],
               "keywords" : [ "keywords", "keywords" ],
+              "canonicalUrl" : "canonicalUrl",
               "contentId" : "contentId",
               "productTypes" : [ "productTypes", "productTypes" ],
               "title" : "title",
@@ -1000,6 +1044,7 @@
               "updateDate" : "updateDate",
               "regions" : [ "regions", "regions" ],
               "keywords" : [ "keywords", "keywords" ],
+              "canonicalUrl" : "canonicalUrl",
               "contentId" : "contentId",
               "productTypes" : [ "productTypes", "productTypes" ],
               "title" : "title",
@@ -1059,6 +1104,7 @@
             "updateDate" : "updateDate",
             "regions" : [ "regions", "regions" ],
             "keywords" : [ "keywords", "keywords" ],
+            "canonicalUrl" : "canonicalUrl",
             "contentId" : "contentId",
             "productTypes" : [ "productTypes", "productTypes" ],
             "title" : "title",
@@ -1093,6 +1139,7 @@
             "updateDate" : "updateDate",
             "regions" : [ "regions", "regions" ],
             "keywords" : [ "keywords", "keywords" ],
+            "canonicalUrl" : "canonicalUrl",
             "contentId" : "contentId",
             "productTypes" : [ "productTypes", "productTypes" ],
             "title" : "title",
@@ -1127,6 +1174,7 @@
             "updateDate" : "updateDate",
             "regions" : [ "regions", "regions" ],
             "keywords" : [ "keywords", "keywords" ],
+            "canonicalUrl" : "canonicalUrl",
             "contentId" : "contentId",
             "productTypes" : [ "productTypes", "productTypes" ],
             "title" : "title",
@@ -1161,6 +1209,7 @@
             "updateDate" : "updateDate",
             "regions" : [ "regions", "regions" ],
             "keywords" : [ "keywords", "keywords" ],
+            "canonicalUrl" : "canonicalUrl",
             "contentId" : "contentId",
             "productTypes" : [ "productTypes", "productTypes" ],
             "title" : "title",
@@ -1195,6 +1244,7 @@
             "updateDate" : "updateDate",
             "regions" : [ "regions", "regions" ],
             "keywords" : [ "keywords", "keywords" ],
+            "canonicalUrl" : "canonicalUrl",
             "contentId" : "contentId",
             "productTypes" : [ "productTypes", "productTypes" ],
             "title" : "title",
@@ -1262,6 +1312,7 @@
           "updateDate" : "updateDate",
           "regions" : [ "regions", "regions" ],
           "keywords" : [ "keywords", "keywords" ],
+          "canonicalUrl" : "canonicalUrl",
           "contentId" : "contentId",
           "productTypes" : [ "productTypes", "productTypes" ],
           "title" : "title",
@@ -1413,6 +1464,10 @@
               "type" : "string"
             },
             "type" : "array"
+          },
+          "canonicalUrl" : {
+            "description" : "Relative URL for Asset Family landing page",
+            "type" : "string"
           }
         },
         "type" : "object"
@@ -1623,7 +1678,7 @@
         "title" : "individual content item with product codes and add-ons",
         "type" : "object"
       },
-      "ContentUpdateResponse" : {
+      "ContentUpdatesResponse" : {
         "example" : {
           "ContentUpdateResults" : [ {
             "contentId" : "contentId",
@@ -1644,7 +1699,23 @@
             "type" : "array"
           }
         },
-        "title" : "response for content updates",
+        "title" : "response for multiple content updates",
+        "type" : "object"
+      },
+      "ContentUpdateResponse" : {
+        "example" : {
+          "ContentUpdateResult" : {
+            "contentId" : "contentId",
+            "exists" : true,
+            "updated" : true
+          }
+        },
+        "properties" : {
+          "ContentUpdateResult" : {
+            "$ref" : "#/components/schemas/ContentUpdateResult"
+          }
+        },
+        "title" : "response for single content update",
         "type" : "object"
       },
       "ContentUpdateResult" : {

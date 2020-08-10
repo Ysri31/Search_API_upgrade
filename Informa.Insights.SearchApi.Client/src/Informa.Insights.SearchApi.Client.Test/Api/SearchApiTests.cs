@@ -160,38 +160,27 @@ namespace Informa.Insights.SearchApi.Client.Test
         }
 
         /// <summary>
-        /// Test TaxonomyGet
-        /// </summary>
-        [Fact]
-        public void TaxonomyGetTest()
-        {
-            // TODO uncomment below to test the method and replace null with proper value
-            //var response = instance.TaxonomyGet();
-            //Assert.IsType<TaxonomyResponse> (response, "response is TaxonomyResponse");
-        }
-        
-        /// <summary>
-        /// Test TaxonomyTaxonomyIdGet
-        /// </summary>
-        [Fact]
-        public void TaxonomyTaxonomyIdGetTest()
-        {
-            // TODO uncomment below to test the method and replace null with proper value
-            //int taxonomyId = null;
-            //var response = instance.TaxonomyTaxonomyIdGet(taxonomyId);
-            //Assert.IsType<TaxonomyValuesResponse> (response, "response is TaxonomyValuesResponse");
-        }
-        
-        /// <summary>
         /// Test UpdateContentPost
         /// </summary>
         [Fact]
         public void UpdateContentPostTest()
         {
             // TODO uncomment below to test the method and replace null with proper value
-            //ContentUpdates contentUpdates = null;
-            //var response = instance.UpdateContentPost(contentUpdates);
+            //ContentUpdate contentUpdate = null;
+            //var response = instance.UpdateContentPost(contentUpdate);
             //Assert.IsType<ContentUpdateResponse> (response, "response is ContentUpdateResponse");
+        }
+        
+        /// <summary>
+        /// Test UpdateContentsPost
+        /// </summary>
+        [Fact]
+        public void UpdateContentsPostTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //List<ContentUpdate> contentUpdate = null;
+            //var response = instance.UpdateContentsPost(contentUpdate);
+            //Assert.IsType<ContentUpdatesResponse> (response, "response is ContentUpdatesResponse");
         }
         
     }

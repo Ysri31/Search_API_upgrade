@@ -19,10 +19,17 @@ namespace Informa.Insights.SearchApi.Controllers.Implementations
         Task<ContentQueryResponse> Search(ContentQuery contentQuery);
 
         /// <summary>
-        /// Implementation of the /updateContent endpoint
+        /// Implementation of the /updateContents endpoint
         /// </summary>
         /// <param name="contentUpdates"></param>
         /// <returns></returns>
-        Task<ContentUpdateResponse> UpdateContent(List<ContentUpdate> contentUpdates);
+        Task<ContentUpdatesResponse> UpdateContents(List<ContentUpdate> contentUpdates);
+        
+        /// <summary>
+        /// Implementation of the /updateContent endpoint
+        /// </summary>
+        /// <param name="contentUpdate"></param>
+        /// <returns></returns>
+        Task<ContentUpdateResponse> UpdateContent(ContentUpdate contentUpdate);
     }
 }

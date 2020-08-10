@@ -50,7 +50,7 @@ namespace Informa.Insights.SearchApi.Controllers.Implementations
         /// </summary>
         /// <param name="contentUpdates"></param>
         /// <returns></returns>
-        public async Task<ContentUpdateResponse> UpdateContent(List<ContentUpdate> contentUpdates)
+        public async Task<ContentUpdatesResponse> UpdateContents(List<ContentUpdate> contentUpdates)
         {
             try
             {
@@ -61,9 +61,33 @@ namespace Informa.Insights.SearchApi.Controllers.Implementations
                     results.Add(contentUpdateResult);
                 }
 
-                var response = new ContentUpdateResponse()
+                var response = new ContentUpdatesResponse()
                 {
                     ContentUpdateResults = results
+                };
+                return response;
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex, $"Error updating content. {ex.Message}");
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// Implementation of the /updateContent endpoint
+        /// </summary>
+        /// <param name="contentUpdate"></param>
+        /// <returns></returns>
+        public async Task<ContentUpdateResponse> UpdateContent(ContentUpdate contentUpdate)
+        {
+            try
+            {
+                var contentUpdateResult = await UpdateSolrContentProductCodesAndAddOnCodes(contentUpdate);
+
+                var response = new ContentUpdateResponse()
+                {
+                    ContentUpdateResult = contentUpdateResult
                 };
                 return response;
             }

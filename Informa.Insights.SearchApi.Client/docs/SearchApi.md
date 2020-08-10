@@ -11,6 +11,7 @@ Method | HTTP request | Description
 [**LookupPost**](SearchApi.md#lookuppost) | **POST** /lookup | 
 [**SearchPost**](SearchApi.md#searchpost) | **POST** /search | 
 [**UpdateContentPost**](SearchApi.md#updatecontentpost) | **POST** /updateContent | 
+[**UpdateContentsPost**](SearchApi.md#updatecontentspost) | **POST** /updateContents | 
 
 
 <a name="b2bcontentassetspost"></a>
@@ -445,11 +446,11 @@ Name | Type | Description  | Notes
 
 <a name="updatecontentpost"></a>
 # **UpdateContentPost**
-> ContentUpdateResponse UpdateContentPost (List<ContentUpdate> contentUpdate = null)
+> ContentUpdateResponse UpdateContentPost (ContentUpdate contentUpdate = null)
 
 
 
-updates Solr product codes and add-ons
+updates Solr product codes and add-ons for a single content record
 
 ### Example
 ```csharp
@@ -471,7 +472,7 @@ namespace Example
             config.AccessToken = "YOUR_ACCESS_TOKEN";
 
             var apiInstance = new SearchApi(config);
-            var contentUpdate = new List<ContentUpdate>(); // List<ContentUpdate> |  (optional) 
+            var contentUpdate = new ContentUpdate(); // ContentUpdate |  (optional) 
 
             try
             {
@@ -493,11 +494,84 @@ namespace Example
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **contentUpdate** | [**List&lt;ContentUpdate&gt;**](ContentUpdate.md)|  | [optional] 
+ **contentUpdate** | [**ContentUpdate**](ContentUpdate.md)|  | [optional] 
 
 ### Return type
 
 [**ContentUpdateResponse**](ContentUpdateResponse.md)
+
+### Authorization
+
+[cmscontent_auth](../README.md#cmscontent_auth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Response for updating Content |  -  |
+| **0** | Unspecific error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a name="updatecontentspost"></a>
+# **UpdateContentsPost**
+> ContentUpdatesResponse UpdateContentsPost (List<ContentUpdate> contentUpdate = null)
+
+
+
+updates Solr product codes and add-ons for multiple content records
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using Informa.Insights.SearchApi.Client.Api;
+using Informa.Insights.SearchApi.Client.Client;
+using Informa.Insights.SearchApi.Client.Model;
+
+namespace Example
+{
+    public class UpdateContentsPostExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://api.insights.com/v1";
+            // Configure OAuth2 access token for authorization: cmscontent_auth
+            config.AccessToken = "YOUR_ACCESS_TOKEN";
+
+            var apiInstance = new SearchApi(config);
+            var contentUpdate = new List<ContentUpdate>(); // List<ContentUpdate> |  (optional) 
+
+            try
+            {
+                ContentUpdatesResponse result = apiInstance.UpdateContentsPost(contentUpdate);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling SearchApi.UpdateContentsPost: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **contentUpdate** | [**List&lt;ContentUpdate&gt;**](ContentUpdate.md)|  | [optional] 
+
+### Return type
+
+[**ContentUpdatesResponse**](ContentUpdatesResponse.md)
 
 ### Authorization
 
