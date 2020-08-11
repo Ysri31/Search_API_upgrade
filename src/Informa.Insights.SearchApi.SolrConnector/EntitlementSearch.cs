@@ -48,13 +48,13 @@ namespace Informa.Insights.SearchApi.SolrConnector
                 // NOTE: This is just pseudo-code
                 // q=*:*&fq=addon_code_sm:('Code1', 'Code2') AND externalAppName:('Trax', 'Forecaster')
                 //var query = $"addon_code_sm:({addOnCodes}) AND externalAppName_sm:('{trimmedAppName}')";
-                var query = $"externalAppName_sm:({trimmedAppName})";
+                var query = $"{SolrFieldNames.ExternalAppNames}:({trimmedAppName})";
 
                 var solrQuery = new SolrQuery("*:*");
 
                 QueryOptions queryOptions = SolrConfig.FilterToAssetFamily;
 
-                var addonQueries = string.Join(" OR ", entitlementCodes.Select(code => $"addon_code_sm:({code})"));
+                var addonQueries = string.Join(" OR ", entitlementCodes.Select(code => $"{SolrFieldNames.AddonCodes}:({code})"));
                 queryOptions.FilterQueries.Add(new SolrQuery(addonQueries));
 
                 var results = await _solr.QueryAsync(solrQuery, queryOptions);

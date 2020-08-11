@@ -201,7 +201,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
             try
             {
                 var trimmedQuery = contentId.Trim();
-                var q = new SolrQueryByField("article_number_t", trimmedQuery);
+                var q = new SolrQueryByField(SolrFieldNames.ContentId, trimmedQuery);
                 var results = await _solrAllContent.QueryAsync(q, SolrConfig.StandardQueryOptions);
 
                 return results;
@@ -251,7 +251,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
             try
             {
                 var trimmedQuery = contentId.Trim();
-                var q = new SolrQueryByField("article_number_t", trimmedQuery);
+                var q = new SolrQueryByField(SolrFieldNames.ContentId, trimmedQuery);
                 var results = await _solrPublishedContent.QueryAsync(q, SolrConfig.StandardQueryOptions);
 
                 return results;
@@ -314,8 +314,8 @@ namespace Informa.Insights.SearchApi.SolrConnector
             }
             var updateSpecs = new List<AtomicUpdateSpec>()
                 {
-                    new AtomicUpdateSpec("product_code_sm", AtomicUpdateType.Set, productCodesArray),
-                    new AtomicUpdateSpec("addon_code_sm", AtomicUpdateType.Set, addOnCodesArray)
+                    new AtomicUpdateSpec(SolrFieldNames.ProductCodes, AtomicUpdateType.Set, productCodesArray),
+                    new AtomicUpdateSpec(SolrFieldNames.AddonCodes, AtomicUpdateType.Set, addOnCodesArray)
                 };
             return updateSpecs;
         }
@@ -358,7 +358,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
 
             var updateSpecs = new List<AtomicUpdateSpec>()
             {
-                new AtomicUpdateSpec("externalAppName_sm", AtomicUpdateType.Set, externalAppNames.ToArray()),
+                new AtomicUpdateSpec(SolrFieldNames.ExternalAppNames, AtomicUpdateType.Set, externalAppNames.ToArray()),
                 new AtomicUpdateSpec("assets_s", AtomicUpdateType.Set, JsonConvert.SerializeObject(assetsJson))
             };
             return updateSpecs;

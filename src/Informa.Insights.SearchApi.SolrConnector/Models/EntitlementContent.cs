@@ -15,10 +15,10 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         /// This contains zero or more external application names.
         /// Typically only 1
         /// </summary>
-        [SolrField("externalAppName")]
+        [SolrField(SolrFieldNames.ExternalAppNames)]
         public List<string> ExternalAppName { get; set; }
 
-        [SolrField("article_number_t")]
+        [SolrField(SolrFieldNames.ContentId)]
         public string AssetFamilyID { get; set; }
 
         public string PrimaryProductID { get; }

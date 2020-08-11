@@ -67,7 +67,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
             try
             {
                 var trimmedQuery = searchQuery.Trim();
-                var query = $"article_number_t:{trimmedQuery} OR title_t:(*{trimmedQuery}*)";
+                var query = $"{SolrFieldNames.ContentId}:{trimmedQuery} OR {SolrFieldNames.Title}:(*{trimmedQuery}*)";
                 var contentResults = await QuerySolrForAllContentResults(query);
                 return contentResults;
             }
@@ -99,7 +99,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
             try
             {
                 var trimmedQuery = id.Trim();
-                var q = new SolrQueryByField("article_number_t", trimmedQuery);
+                var q = new SolrQueryByField(SolrFieldNames.ContentId, trimmedQuery);
                 var results = await _solrAllContent.QueryAsync(q, SolrConfig.StandardQueryOptions);
                 var contentResults = results.ConvertToContentResults();
                 return contentResults;
@@ -133,7 +133,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
             {
                 var trimmedQuery = title.Trim();
                 // must be an asset family
-                var query = $"title_t:(*{trimmedQuery}*)";
+                var query = $"{SolrFieldNames.Title}:(*{trimmedQuery}*)";
                 var contentResults = await QuerySolrForPublishedContentResults(query);
                 return contentResults;
 
@@ -202,7 +202,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
 
             try
             {
-                var queryList = contentIds.Select(id => $"article_number_t:{id.Trim()}");
+                var queryList = contentIds.Select(id => $"{SolrFieldNames.ContentId}:{id.Trim()}");
                 var query = string.Join(" OR ", queryList);
                 var solrQuery = new SolrQuery(query);
                 var results = await _solrAllContent.QueryAsync(solrQuery, SolrConfig.StandardQueryOptions);
@@ -322,7 +322,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
 
             try
             {
-                var query = $"article_number_t:{contentId.Trim()}";
+                var query = $"{SolrFieldNames.ContentId}:{contentId.Trim()}";
                 var solrQuery = new SolrQuery(query);
                 var results = await _solrAllContent.QueryAsync(solrQuery, SolrConfig.StandardQueryOptions);
                 var searchResults = results.ConvertToB2BContentAssetResults();
@@ -425,7 +425,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
             // q=*:*&fq=addon_code_sm:('Code1', 'Code2')
             // NOTE: the above sample does not do an OR join. If an asset has ["Code1", "Code3"] it will not be found
             // Need to OR individual queries
-            var addonQueries = string.Join(" OR ", entitlementCodes.Select(code => $"addon_code_sm:({code})"));
+            var addonQueries = string.Join(" OR ", entitlementCodes.Select(code => $"{SolrFieldNames.AddonCodes}:({code})"));
             //queryOptions.FilterQueries.Add(new SolrQuery($"addon_code_sm:({addOnCodes})"));
             queryOptions.FilterQueries.Add(new SolrQuery(addonQueries));
 

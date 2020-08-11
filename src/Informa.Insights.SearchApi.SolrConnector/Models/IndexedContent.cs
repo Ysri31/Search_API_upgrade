@@ -3,6 +3,7 @@ using Serilog;
 using SolrNet.Attributes;
 using System;
 using System.Collections.Generic;
+using System.Data.SqlTypes;
 using System.Linq;
 using System.Net.Mime;
 
@@ -33,13 +34,13 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         /// <summary>
         /// Sitecore ContentId
         /// </summary>
-        [SolrField("article_number_t")]
+        [SolrField(SolrFieldNames.ContentId)]
         public string ArticleNumber { get; set; }
 
         /// <summary>
         /// This has name of article as displayed on Assetfamily page
         /// </summary>
-        [SolrField("title_t")]
+        [SolrField(SolrFieldNames.Title)]
         public string Title { get; set; }
 
         /// <summary>
@@ -204,7 +205,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         /// <summary>
         /// List of product codes
         /// </summary>
-        [SolrField("product_code_sm")]
+        [SolrField(SolrFieldNames.ProductCodes)]
         public List<string> ProductCodes { get; set; }
 
         /// <summary>
@@ -217,7 +218,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         /// <summary>
         /// List of add-on codes (aka entitlement codes)
         /// </summary>
-        [SolrField("addon_code_sm")]
+        [SolrField(SolrFieldNames.AddonCodes)]
         public List<string> AddOnCodes { get; set; }
 
         /// <summary>
@@ -229,7 +230,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         /// <summary>
         /// List of External app names
         /// </summary>
-        [SolrField("externalAppName_sm")]
+        [SolrField(SolrFieldNames.ExternalAppNames)]
         public List<string> ExternalAppNames { get; set; }
     }
 }
