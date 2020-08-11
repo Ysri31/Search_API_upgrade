@@ -1,7 +1,10 @@
 ﻿using Informa.Insights.SearchApi.Models;
+using Informa.Insights.SearchApi.Services;
+using Informa.Insights.SearchApi.Services.Sitecore;
 using Informa.Insights.SearchApi.SolrConnector;
 using Serilog;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -12,14 +15,18 @@ namespace Informa.Insights.SearchApi.Controllers.Implementations
     /// </summary>
     public class B2BControllerImpl : IB2BControllerImpl
     {
-        readonly ContentSearch _solrContentSearch;
+        private readonly ContentSearch _solrContentSearch;
+        private readonly ISitecoreService _sitecoreService;
+
         /// <summary>
         /// 
         /// </summary>
         /// <param name="solrContentSearch"></param>
-        public B2BControllerImpl(ContentSearch solrContentSearch)
+        /// <param name="sitecoreService"></param>
+        public B2BControllerImpl(ContentSearch solrContentSearch, ISitecoreService sitecoreService)
         {
             _solrContentSearch = solrContentSearch;
+            _sitecoreService = sitecoreService;
         }
 
         #region public methods
@@ -54,9 +61,13 @@ namespace Informa.Insights.SearchApi.Controllers.Implementations
         {
             try
             {
+                var deletedContentIds = await GetDeletedContentIds(b2BContentQuery);
+
                 var contentResults = await _solrContentSearch.QueryB2BContent(b2BContentQuery.StartDate,
                                                b2BContentQuery.EndDate,
-                                               b2BContentQuery.Entitlements);
+                                               b2BContentQuery.Entitlements, 
+                                               deletedContentIds);
+
                 var response = B2BContentQueryResponse.SuccessfulResponse(contentResults);
                 return response;
             }
@@ -67,6 +78,29 @@ namespace Informa.Insights.SearchApi.Controllers.Implementations
                 return exResponse;
             }
 
+        }
+
+        private async Task<List<string>> GetDeletedContentIds(B2BContentQuery b2BContentQuery)
+        {
+            try
+            {
+                var deletedContentRequest = new DeletedContentRequest()
+                {
+                    StartDate = b2BContentQuery.StartDate,
+                    EndDate = b2BContentQuery.EndDate,
+                    Site = "omdia"// I still don't know what to put here
+                };
+
+                var deletedContentResponse = await _sitecoreService.GetDeletedContent(deletedContentRequest);
+
+                var deletedContentIds = deletedContentResponse.DeletedContent;
+                return deletedContentIds;
+            }
+            catch (Exception ex)
+            {
+                Log.Error($"Failed to get the list of deleted content IDs. {ex.Message}");
+                return new List<string>();
+            }
         }
 
         private async Task<B2BContentAssetQueryResponse> LookupContentAssets(B2BContentAssetQuery b2BContentAssetQuery)

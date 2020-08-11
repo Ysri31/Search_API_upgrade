@@ -67,7 +67,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
             try
             {
                 var trimmedQuery = searchQuery.Trim();
-                var query = $"article_number_t:{trimmedQuery} OR title_t:(*{trimmedQuery}*)";
+                var query = $"{SolrFieldNames.ContentId}:{trimmedQuery} OR {SolrFieldNames.Title}:(*{trimmedQuery}*)";
                 var contentResults = await QuerySolrForAllContentResults(query);
                 return contentResults;
             }
@@ -99,7 +99,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
             try
             {
                 var trimmedQuery = id.Trim();
-                var q = new SolrQueryByField("article_number_t", trimmedQuery);
+                var q = new SolrQueryByField(SolrFieldNames.ContentId, trimmedQuery);
                 var results = await _solrAllContent.QueryAsync(q, SolrConfig.StandardQueryOptions);
                 var contentResults = results.ConvertToContentResults();
                 return contentResults;
@@ -133,7 +133,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
             {
                 var trimmedQuery = title.Trim();
                 // must be an asset family
-                var query = $"title_t:(*{trimmedQuery}*)";
+                var query = $"{SolrFieldNames.Title}:(*{trimmedQuery}*)";
                 var contentResults = await QuerySolrForPublishedContentResults(query);
                 return contentResults;
 
@@ -202,7 +202,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
 
             try
             {
-                var queryList = contentIds.Select(id => $"article_number_t:{id.Trim()}");
+                var queryList = contentIds.Select(id => $"{SolrFieldNames.ContentId}:{id.Trim()}");
                 var query = string.Join(" OR ", queryList);
                 var solrQuery = new SolrQuery(query);
                 var results = await _solrAllContent.QueryAsync(solrQuery, SolrConfig.StandardQueryOptions);
@@ -322,7 +322,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
 
             try
             {
-                var query = $"article_number_t:{contentId.Trim()}";
+                var query = $"{SolrFieldNames.ContentId}:{contentId.Trim()}";
                 var solrQuery = new SolrQuery(query);
                 var results = await _solrAllContent.QueryAsync(solrQuery, SolrConfig.StandardQueryOptions);
                 var searchResults = results.ConvertToB2BContentAssetResults();
@@ -353,7 +353,10 @@ namespace Informa.Insights.SearchApi.SolrConnector
             };
             return results;
         }
-        public async Task<B2BContentResults> QueryB2BContent(string startDate, string endDate, List<EntitlementCode> entitlements)
+        public async Task<B2BContentResults> QueryB2BContent(string startDate, 
+            string endDate, 
+            List<EntitlementCode> entitlements, 
+            List<string> deletedContentIds)
         {
             // check for query validity
             if (!DateTime.TryParse(startDate, out DateTime startDateValue))
@@ -376,7 +379,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
 
                 var updatedContent = await QuerySolrForUpdatedB2BContent(startDateValue, endDateValue, entitlementCodes);
 
-                var deletedContent = await QuerySolrForDeletedB2BContent(startDateValue, endDateValue, entitlementCodes);
+                var deletedContent = await QuerySolrForDeletedB2BContent(entitlementCodes, deletedContentIds);
 
                 var b2bContentResults = new B2BContentResults()
                 {
@@ -413,7 +416,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
 
 
             // check based on update date
-            var query = $"__smallupdateddate_tdt:[{formattedStartDate} TO {formattedEndDate}]";
+            var query = $"{SolrFieldNames.UpdateDate}:[{formattedStartDate} TO {formattedEndDate}]";
             var solrQuery = new SolrQuery(query);
 
             // Filter to only include Asset Family records
@@ -425,7 +428,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
             // q=*:*&fq=addon_code_sm:('Code1', 'Code2')
             // NOTE: the above sample does not do an OR join. If an asset has ["Code1", "Code3"] it will not be found
             // Need to OR individual queries
-            var addonQueries = string.Join(" OR ", entitlementCodes.Select(code => $"addon_code_sm:({code})"));
+            var addonQueries = string.Join(" OR ", entitlementCodes.Select(code => $"{SolrFieldNames.AddonCodes}:({code})"));
             //queryOptions.FilterQueries.Add(new SolrQuery($"addon_code_sm:({addOnCodes})"));
             queryOptions.FilterQueries.Add(new SolrQuery(addonQueries));
 
@@ -434,13 +437,24 @@ namespace Informa.Insights.SearchApi.SolrConnector
             return updatedContent;
         }
 
-        private async Task<List<B2BDeletedContent>> QuerySolrForDeletedB2BContent(DateTime startDateValue,
-            DateTime endDateValue,
-            IEnumerable<string> entitlementCodes)
+        private async Task<List<B2BDeletedContent>> QuerySolrForDeletedB2BContent(IEnumerable<string> entitlementCodes, 
+            List<string> deletedContentIds)
         {
-            // TODO: BIG TODO: how to find deleted content
-            // see https://itmebusiness.atlassian.net/browse/IPP-4099
-            return new List<B2BDeletedContent>();
+            // the deleted Content IDs are already filtered by the date range.
+            // just look them up
+            var query = string.Join(" OR ", deletedContentIds.Select(id => $"{SolrFieldNames.ContentId}:{id}"));
+            var solrQuery = new SolrQuery(query);
+
+            // Filter to only include Asset Family records
+            var queryOptions = SolrConfig.FilterToAssetFamily;
+            // then filter to only the entitlements
+            var addonQueries = string.Join(" OR ", entitlementCodes.Select(code => $"{SolrFieldNames.AddonCodes}:({code})"));
+            queryOptions.FilterQueries.Add(new SolrQuery(addonQueries));
+
+            // Check the MASTER content
+            var solrDeletedResults = await _solrAllContent.QueryAsync(solrQuery, queryOptions);
+            var updatedContent = solrDeletedResults.ConvertToB2BDeletedContent();
+            return updatedContent;
         }
 
         #endregion

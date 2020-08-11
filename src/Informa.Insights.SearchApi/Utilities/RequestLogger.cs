@@ -24,11 +24,11 @@ namespace Informa.Insights.SearchApi.Utilities
             {
                 if (body != null)
                 {
-                    Log.Information($"Request received: {request.Method} {request.Path}: {JsonConvert.SerializeObject(body)}");
+                    Log.Information($"Request received: {request?.Method} {request?.Path}: {JsonConvert.SerializeObject(body)}");
                 }
                 else
                 {
-                    Log.Information($"Request received: {request.Method} {request.Path}");
+                    Log.Information($"Request received: {request?.Method} {request?.Path}");
                 }
             }
             catch (Exception ex)

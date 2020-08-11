@@ -1,5 +1,7 @@
 ﻿using Informa.Insights.SearchApi.Config;
+using Informa.Insights.SearchApi.Controllers;
 using Informa.Insights.SearchApi.Controllers.Implementations;
+using Informa.Insights.SearchApi.Services;
 using Informa.Insights.SearchApi.SolrConnector;
 using Informa.Insights.SearchApi.SolrConnector.Models;
 using Microsoft.Extensions.Configuration;
@@ -22,6 +24,18 @@ namespace Informa.Insights.SearchApi.Tests
         protected void InitializeTest()
         {
             SetupConfiguration();
+        }
+
+        protected SearchApiController GetSearchApiController()
+        {
+            var solrContentSearch = ServiceProvider.GetService<ContentSearch>();
+            var contentUpdater = ServiceProvider.GetService<ContentUpdater>();
+            var sitecoreService = ServiceProvider.GetService<ISitecoreService>();
+            var searchImpl = new SearchControllerImpl(solrContentSearch, contentUpdater);
+            var lookupImpl = new LookupControllerImpl(solrContentSearch);
+            var b2BImpl = new B2BControllerImpl(solrContentSearch, sitecoreService);
+            var searchController = new SearchApiController(searchImpl, lookupImpl, b2BImpl);
+            return searchController;
         }
 
         /// <summary>
@@ -53,6 +67,7 @@ namespace Informa.Insights.SearchApi.Tests
             serviceCollection.AddSolrNet<AllContent>(AppSecrets.MasterSolrBaseUri);
             serviceCollection.AddSingleton<ContentSearch>();
             serviceCollection.AddSingleton<ContentUpdater>();
+            serviceCollection.AddSingleton<ISitecoreService, SitecoreService>();
 
             ServiceProvider = serviceCollection
                 .BuildServiceProvider();

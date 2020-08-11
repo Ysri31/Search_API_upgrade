@@ -14,11 +14,6 @@ namespace Informa.Insights.SearchApi.SolrConnector
         public const string AssetFamilyTemplateName = "Asset Family";
 
         /// <summary>
-        /// "_templatename"
-        /// </summary>
-        public const string TemplateNameField = "_templatename";
-
-        /// <summary>
         /// Standard Query Options.
         /// Return up to 1000 results.
         /// </summary>
@@ -39,7 +34,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
                 //&fq={TemplateNameField}:{AssetFamilyTemplateName}
                 options.FilterQueries = new List<ISolrQuery>()
                 {
-                    new SolrQuery($"{TemplateNameField}:\"{AssetFamilyTemplateName}\"")
+                    new SolrQuery($"{SolrFieldNames.TemplateName}:\"{AssetFamilyTemplateName}\"")
                 };
                 return options;
             }

@@ -97,6 +97,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
 
             return contentResults;
         }
+
         public static List<B2BUpdatedContent> ConvertToB2BUpdatedContent(this SolrQueryResults<PublishedContent> results)
         {
             var contentResults = new List<B2BUpdatedContent>();
@@ -138,6 +139,23 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
                 }
             }
             return contentResults;
+        }
+
+        public static List<B2BDeletedContent> ConvertToB2BDeletedContent(this SolrQueryResults<AllContent> solrDeletedResults)
+        {
+            if (solrDeletedResults == null || !solrDeletedResults.Any())
+            {
+                return new List<B2BDeletedContent>();
+            }
+
+            var deletedContent = solrDeletedResults?.Select(content =>
+                new B2BDeletedContent()
+                {
+                    ContentId = content.ArticleNumber
+                }
+            ).ToList();
+
+            return deletedContent;
         }
 
         public static List<B2BContentAssetResult> ConvertToB2BContentAssetResults(this SolrQueryResults<AllContent> results)
@@ -187,8 +205,16 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         /// <returns></returns>
         public static IEnumerable<ExternalAppAsset> GetExternalAssets(string assetsJson, string externalAppName)
         {
+            if (assetsJson == null)
+            {
+                return new List<ExternalAppAsset>();
+            }
             var assetJson = JsonConvert.DeserializeObject<AssetJson>(assetsJson);
-            var appAssets = assetJson.Asset
+            if (assetJson.Asset == null || !assetJson.Asset.Any())
+            {
+                return new List<ExternalAppAsset>();
+            }
+            var appAssets = assetJson.Asset?
                 .Where(asset => externalAppName.Equals(asset.ExternalAppName, StringComparison.OrdinalIgnoreCase))
                 .ToList();
             return appAssets;

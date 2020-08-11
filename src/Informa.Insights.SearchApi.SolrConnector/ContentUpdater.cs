@@ -1,4 +1,6 @@
-﻿using Informa.Insights.SearchApi.SolrConnector.Models;
+﻿using Informa.Insights.SearchApi.Models;
+using Informa.Insights.SearchApi.SolrConnector.Models;
+using Newtonsoft.Json;
 using Serilog;
 using SolrNet;
 using SolrNet.Commands;
@@ -34,7 +36,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
             var masterDocs = await LookupMasterSolrDocs(contentId);
 
             // If we found nothing in either index, just quit
-            if ((publishedDocs == null || !publishedDocs.Any()) && 
+            if ((publishedDocs == null || !publishedDocs.Any()) &&
                 (masterDocs == null || !masterDocs.Any()))
             {
                 // assume not found
@@ -101,6 +103,82 @@ namespace Informa.Insights.SearchApi.SolrConnector
             return contentEntitlements;
         }
 
+        /// <summary>
+        /// FOR TEST PURPOSES ONLY.
+        /// I need to put some test data in for Trax and Forecaster
+        /// </summary>
+        /// <param name="contentId"></param>
+        /// <param name="externalAppName"></param>
+        /// <param name="externalAppAsset"></param>
+        /// <returns></returns>
+        public async Task<SolrUpdateResult> UpdateContentExternalApps(string contentId, string externalAppName, ExternalAppAsset externalAppAsset)
+        {
+            // Web is the first priority
+            var publishedDocs = await LookupPublishedSolrDocs(contentId);
+            var masterDocs = await LookupMasterSolrDocs(contentId);
+
+            var contentIdUpdated = false;
+
+            // If we found nothing in either index, just quit
+            if ((publishedDocs == null || !publishedDocs.Any()) &&
+                (masterDocs == null || !masterDocs.Any()))
+            {
+                // assume not found
+                return new SolrUpdateResult()
+                {
+                    ContentId = contentId,
+                    Exists = false,
+                    Updated = false
+                };
+            }
+
+            if (publishedDocs != null)
+            {
+                foreach (var doc in publishedDocs)
+                {
+                    try
+                    {
+                        var updateSpecs = CreateExternalAppUpdateSpecs(externalAppName, externalAppAsset, doc);
+
+                        var updateSucceeded = await UpdatePublishedDoc(doc, updateSpecs);
+                        contentIdUpdated = contentIdUpdated || updateSucceeded;
+                    }
+                    catch (Exception ex)
+                    {
+                        Log.Error(ex, $"Failed to update Solr doc. {ex.Message}");
+                    }
+                }
+            }
+
+            if (masterDocs != null)
+            {
+                foreach (var doc in masterDocs)
+                {
+                    try
+                    {
+                        var updateSpecs = CreateExternalAppUpdateSpecs(externalAppName, externalAppAsset, doc);
+
+                        var updateSucceeded = await UpdateMasterDoc(doc, updateSpecs);
+                        contentIdUpdated = contentIdUpdated || updateSucceeded; // 0 = OK
+                    }
+                    catch (Exception ex)
+                    {
+                        Log.Error(ex, $"Failed to update Solr doc. {ex.Message}");
+                    }
+                }
+            }
+
+            var result = new SolrUpdateResult()
+            {
+                ContentId = contentId,
+                Exists = true,
+                Updated = contentIdUpdated
+            };
+            return result;
+
+        }
+
+
         #endregion
 
         #region Private helper methods
@@ -123,7 +201,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
             try
             {
                 var trimmedQuery = contentId.Trim();
-                var q = new SolrQueryByField("article_number_t", trimmedQuery);
+                var q = new SolrQueryByField(SolrFieldNames.ContentId, trimmedQuery);
                 var results = await _solrAllContent.QueryAsync(q, SolrConfig.StandardQueryOptions);
 
                 return results;
@@ -173,7 +251,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
             try
             {
                 var trimmedQuery = contentId.Trim();
-                var q = new SolrQueryByField("article_number_t", trimmedQuery);
+                var q = new SolrQueryByField(SolrFieldNames.ContentId, trimmedQuery);
                 var results = await _solrPublishedContent.QueryAsync(q, SolrConfig.StandardQueryOptions);
 
                 return results;
@@ -236,9 +314,53 @@ namespace Informa.Insights.SearchApi.SolrConnector
             }
             var updateSpecs = new List<AtomicUpdateSpec>()
                 {
-                    new AtomicUpdateSpec("product_code_sm", AtomicUpdateType.Set, productCodesArray),
-                    new AtomicUpdateSpec("addon_code_sm", AtomicUpdateType.Set, addOnCodesArray)
+                    new AtomicUpdateSpec(SolrFieldNames.ProductCodes, AtomicUpdateType.Set, productCodesArray),
+                    new AtomicUpdateSpec(SolrFieldNames.AddonCodes, AtomicUpdateType.Set, addOnCodesArray)
                 };
+            return updateSpecs;
+        }
+
+
+        /// <summary>
+        /// Formats the <paramref name="productCodes"/> and <paramref name="addOnCodes"/>
+        /// for a Solr Atomic Update that will SET both fields.
+        /// </summary>
+        /// <param name="productCodes"></param>
+        /// <param name="addOnCodes"></param>
+        /// <param name="doc"></param>
+        /// <returns></returns>
+        private static List<AtomicUpdateSpec> CreateExternalAppUpdateSpecs(string externalAppName, ExternalAppAsset externalAppAsset, IndexedContent doc)
+        {
+            var externalAppNames = doc.ExternalAppNames ?? new List<string>();
+            if (!externalAppNames.Contains(externalAppName))
+            {
+                externalAppNames.Add(externalAppName);
+            }
+
+            AssetJson assetsJson;
+            if (!string.IsNullOrEmpty(doc.AssetsJson))
+            {
+                assetsJson = JsonConvert.DeserializeObject<AssetJson>(doc.AssetsJson);
+            }
+            else
+            {
+                assetsJson = new AssetJson();
+            }
+            if (assetsJson.Asset == null)
+            {
+                assetsJson.Asset = new List<ExternalAppAsset>();
+            }
+
+            if (!assetsJson.Asset.Any(a => a.ExternalAppName.Equals(externalAppName)))
+            {
+                assetsJson.Asset.Add(externalAppAsset);
+            }
+
+            var updateSpecs = new List<AtomicUpdateSpec>()
+            {
+                new AtomicUpdateSpec(SolrFieldNames.ExternalAppNames, AtomicUpdateType.Set, externalAppNames.ToArray()),
+                new AtomicUpdateSpec("assets_s", AtomicUpdateType.Set, JsonConvert.SerializeObject(assetsJson))
+            };
             return updateSpecs;
         }
 
