@@ -187,8 +187,16 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         /// <returns></returns>
         public static IEnumerable<ExternalAppAsset> GetExternalAssets(string assetsJson, string externalAppName)
         {
+            if (assetsJson == null)
+            {
+                return new List<ExternalAppAsset>();
+            }
             var assetJson = JsonConvert.DeserializeObject<AssetJson>(assetsJson);
-            var appAssets = assetJson.Asset
+            if (assetJson.Asset == null || !assetJson.Asset.Any())
+            {
+                return new List<ExternalAppAsset>();
+            }
+            var appAssets = assetJson.Asset?
                 .Where(asset => externalAppName.Equals(asset.ExternalAppName, StringComparison.OrdinalIgnoreCase))
                 .ToList();
             return appAssets;
