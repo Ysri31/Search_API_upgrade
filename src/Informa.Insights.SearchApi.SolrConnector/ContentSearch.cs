@@ -353,7 +353,10 @@ namespace Informa.Insights.SearchApi.SolrConnector
             };
             return results;
         }
-        public async Task<B2BContentResults> QueryB2BContent(string startDate, string endDate, List<EntitlementCode> entitlements)
+        public async Task<B2BContentResults> QueryB2BContent(string startDate, 
+            string endDate, 
+            List<EntitlementCode> entitlements, 
+            List<string> deletedContentIds)
         {
             // check for query validity
             if (!DateTime.TryParse(startDate, out DateTime startDateValue))
@@ -376,7 +379,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
 
                 var updatedContent = await QuerySolrForUpdatedB2BContent(startDateValue, endDateValue, entitlementCodes);
 
-                var deletedContent = await QuerySolrForDeletedB2BContent(startDateValue, endDateValue, entitlementCodes);
+                var deletedContent = await QuerySolrForDeletedB2BContent(entitlementCodes, deletedContentIds);
 
                 var b2bContentResults = new B2BContentResults()
                 {
@@ -413,7 +416,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
 
 
             // check based on update date
-            var query = $"__smallupdateddate_tdt:[{formattedStartDate} TO {formattedEndDate}]";
+            var query = $"{SolrFieldNames.UpdateDate}:[{formattedStartDate} TO {formattedEndDate}]";
             var solrQuery = new SolrQuery(query);
 
             // Filter to only include Asset Family records
@@ -434,13 +437,24 @@ namespace Informa.Insights.SearchApi.SolrConnector
             return updatedContent;
         }
 
-        private async Task<List<B2BDeletedContent>> QuerySolrForDeletedB2BContent(DateTime startDateValue,
-            DateTime endDateValue,
-            IEnumerable<string> entitlementCodes)
+        private async Task<List<B2BDeletedContent>> QuerySolrForDeletedB2BContent(IEnumerable<string> entitlementCodes, 
+            List<string> deletedContentIds)
         {
-            // TODO: BIG TODO: how to find deleted content
-            // see https://itmebusiness.atlassian.net/browse/IPP-4099
-            return new List<B2BDeletedContent>();
+            // the deleted Content IDs are already filtered by the date range.
+            // just look them up
+            var query = string.Join(" OR ", deletedContentIds.Select(id => $"{SolrFieldNames.ContentId}:{id}"));
+            var solrQuery = new SolrQuery(query);
+
+            // Filter to only include Asset Family records
+            var queryOptions = SolrConfig.FilterToAssetFamily;
+            // then filter to only the entitlements
+            var addonQueries = string.Join(" OR ", entitlementCodes.Select(code => $"{SolrFieldNames.AddonCodes}:({code})"));
+            queryOptions.FilterQueries.Add(new SolrQuery(addonQueries));
+
+            // Check the MASTER content
+            var solrDeletedResults = await _solrAllContent.QueryAsync(solrQuery, queryOptions);
+            var updatedContent = solrDeletedResults.ConvertToB2BDeletedContent();
+            return updatedContent;
         }
 
         #endregion

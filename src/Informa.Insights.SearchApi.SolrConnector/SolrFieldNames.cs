@@ -36,5 +36,10 @@ namespace Informa.Insights.SearchApi.SolrConnector
         /// "title_t"
         /// </summary>
         public const string Title = "title_t";
+
+        /// <summary>
+        /// "__smallupdateddate_tdt"
+        /// </summary>
+        public const string UpdateDate = "__smallupdateddate_tdt";
     }
 }

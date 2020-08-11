@@ -12,6 +12,7 @@ using Informa.Insights.SearchApi.Config;
 using Informa.Insights.SearchApi.Controllers.Implementations;
 using Informa.Insights.SearchApi.Filters;
 using Informa.Insights.SearchApi.OpenApi;
+using Informa.Insights.SearchApi.Services;
 using Informa.Insights.SearchApi.SolrConnector;
 using Informa.Insights.SearchApi.SolrConnector.Models;
 using IT.Common.AWS.Serilog;
@@ -86,8 +87,11 @@ namespace Informa.Insights.SearchApi
             else
             {
                 services.AddScoped<IEntitlementSearch, EntitlementSearch>();
-
             }
+
+            services.AddSingleton<ISitecoreService, SitecoreService>();
+
+
             // Add framework services.
             services
                 // Don't need the full MVC stack for an API, see https://andrewlock.net/comparing-startup-between-the-asp-net-core-3-templates/

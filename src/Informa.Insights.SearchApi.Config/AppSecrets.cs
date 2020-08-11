@@ -247,6 +247,8 @@ namespace Informa.Insights.SearchApi.Config
             }
         }
 
+        public string SitecoreServicesBaseUri => GetValue(nameof(SitecoreServicesBaseUri));
+
         #endregion
     }
 }
