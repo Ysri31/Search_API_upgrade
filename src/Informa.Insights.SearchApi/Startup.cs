@@ -108,15 +108,15 @@ namespace Informa.Insights.SearchApi
             services
                 .AddSwaggerGen(c =>
                 {
-                    c.SwaggerDoc("0.1.2", new OpenApiInfo
+                    c.SwaggerDoc("Informa.Insights.SearchApi", new OpenApiInfo
                     {
                         Title = "Informa Insights CMS Search API",
                         Description = "Informa Insights CMS Search API (ASP.NET Core 3.1)",
-                        TermsOfService = new Uri("https://github.com/openapitools/openapi-generator"),
+                        TermsOfService = new Uri("https://omdia.com"),
                         Contact = new OpenApiContact
                         {
                             Name = "Leander Vanderbijl",
-                            Url = new Uri("https://github.com/openapitools/openapi-generator"),
+                            Url = new Uri("https://omdia.com"),
                             Email = "leander.vanderbijl@informa.com"
                         },
                         License = new OpenApiLicense
@@ -124,7 +124,7 @@ namespace Informa.Insights.SearchApi
                             Name = "NoLicense",
                             Url = new Uri("http://localhost")
                         },
-                        Version = "0.1.2",
+                        Version = "0.1.9",
                     });
                     c.CustomSchemaIds(type => type.FriendlyId(true));
                     c.DescribeAllEnumsAsStrings();
@@ -168,7 +168,7 @@ namespace Informa.Insights.SearchApi
                 .UseSwaggerUI(c =>
                 {
                     //TODO: Either use the SwaggerGen generated Swagger contract (generated from C# classes)
-                    c.SwaggerEndpoint("/swagger/0.1.2/openapi.json", "Informa Insights CMS Search API");
+                    c.SwaggerEndpoint("/swagger/Informa.Insights.SearchApi/openapi.json", "Informa Insights CMS Search API");
 
                     //TODO: Or alternatively use the original Swagger contract that's included in the static files
                     // c.SwaggerEndpoint("/openapi-original.json", "Informa Insights CMS Search API Original");
