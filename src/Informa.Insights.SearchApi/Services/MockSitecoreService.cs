@@ -8,6 +8,11 @@ namespace Informa.Insights.SearchApi.Services
 {
     public class MockSitecoreService : ISitecoreService
     {
+        public async Task<bool> TestConnectivity()
+        {
+            return true;
+        }
+
         public async Task<DeletedContentResponse> GetDeletedContent(DeletedContentRequest deletedContentRequest)
         {
             var response = new DeletedContentResponse()
