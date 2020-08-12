@@ -107,7 +107,8 @@ namespace Informa.Insights.SearchApi.Controllers.Implementations
         {
             try
             {
-                var contentResults = await _solrContentSearch.LookupContentAssets(b2BContentAssetQuery.ContentId);
+                var entitlementCodes = b2BContentAssetQuery.Entitlements?.Select(code => code.Code).ToList();
+                var contentResults = await _solrContentSearch.LookupContentAssets(b2BContentAssetQuery.ContentId, entitlementCodes);
                 var response = B2BContentAssetQueryResponse.SuccessfulResponse(contentResults);
                 return response;
             }

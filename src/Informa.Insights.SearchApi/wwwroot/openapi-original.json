@@ -7,7 +7,7 @@
     },
     "description" : "API description for content queries to the insights authoring (cms) platform",
     "title" : "Informa Insights CMS Search API",
-    "version" : "0.1.9"
+    "version" : "0.1.10"
   },
   "servers" : [ {
     "description" : "Prod Content API",
@@ -1515,12 +1515,24 @@
       },
       "B2BContentAssetQuery" : {
         "example" : {
+          "entitlements" : [ {
+            "code" : "code"
+          }, {
+            "code" : "code"
+          } ],
           "contentId" : "contentId"
         },
         "properties" : {
           "contentId" : {
             "description" : "A sitecore Content ID, aka Article Number. Ex OM123456",
             "type" : "string"
+          },
+          "entitlements" : {
+            "description" : "List of authorized entitlements for the request.",
+            "items" : {
+              "$ref" : "#/components/schemas/EntitlementCode"
+            },
+            "type" : "array"
           }
         },
         "title" : "object to represent a B2B Content Asset query",

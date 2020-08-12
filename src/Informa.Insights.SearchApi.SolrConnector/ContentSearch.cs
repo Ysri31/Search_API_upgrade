@@ -312,7 +312,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
             }
         }
 
-        public async Task<List<B2BContentAssetResult>> LookupContentAssets(string contentId)
+        public async Task<List<B2BContentAssetResult>> LookupContentAssets(string contentId, List<string> entitlementCodes)
         {
             // Must search for something
             if (contentId == null)
@@ -324,7 +324,14 @@ namespace Informa.Insights.SearchApi.SolrConnector
             {
                 var query = $"{SolrFieldNames.ContentId}:{contentId.Trim()}";
                 var solrQuery = new SolrQuery(query);
-                var results = await _solrAllContent.QueryAsync(solrQuery, SolrConfig.StandardQueryOptions);
+                // Filter to only include Asset Family records
+                var queryOptions = SolrConfig.FilterToAssetFamily;
+
+                // Need to OR individual queries
+                var addonQueries = string.Join(" OR ", entitlementCodes.Select(code => $"{SolrFieldNames.AddonCodes}:({code})"));
+                queryOptions.FilterQueries.Add(new SolrQuery(addonQueries));
+
+                var results = await _solrAllContent.QueryAsync(solrQuery, queryOptions);
                 var searchResults = results.ConvertToB2BContentAssetResults();
                 return searchResults;
             }
