@@ -9,6 +9,8 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Net;
+using System.Net.Http;
+using System.Net.Http.Headers;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -18,9 +20,12 @@ namespace Informa.Insights.SearchApi.Services
     /// Service to call the Sitecore API.
     /// This is for getting Deleted content, and possibly to handle asset downloads
     /// </summary>
-    public class SitecoreService : ISitecoreService 
+    public class SitecoreService : ISitecoreService
     {
-        private const string DELETED_CONTENT_PATH = "deletedContent";
+        /// <summary>
+        /// "deletedContent"
+        /// </summary>
+        public const string DELETED_CONTENT_PATH = "deletedContent";
         private readonly string _deletedContentUri;
 
         /// <summary>
@@ -85,6 +90,37 @@ namespace Informa.Insights.SearchApi.Services
                 string message = $"Error accessing deleted content from {url}";
                 Log.Error(ex, message);
                 throw new DeletedContentQueryException(message, ex);
+            }
+        }
+
+        /// <summary>
+        /// Tests if we can connect to the Sitecore Services
+        /// </summary>
+        /// <returns></returns>
+        public async Task<bool> TestConnectivity()
+        {
+            try
+            {
+                // There is no healthcheck or default URL
+                // Send a request for deleted content
+                // Only wait 2 seconds for API to respond
+                using var httpClient = new HttpClient() { Timeout = new TimeSpan(0, 0, 2) };
+                using var request = new HttpRequestMessage(HttpMethod.Post, _deletedContentUri)
+                {
+                    Content = new StringContent("{\"StartDate\": \"2020-08-01\",\"EndDate\": \"2020-08-01\",\"Site\": \"Omdia\"}")
+                };
+                // Have to have content to be able to set content type
+                request.Content.Headers.ContentType = new MediaTypeHeaderValue("application/json");
+                var testUriResponse = await httpClient.SendAsync(request);
+
+                // if you send "{}" then BadRequest will be returned
+                return testUriResponse.StatusCode == HttpStatusCode.BadRequest ||
+                    testUriResponse.StatusCode == HttpStatusCode.OK;
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex, $"Failed to connect to Sitecore API. {ex.Message}");
+                return false;
             }
         }
     }

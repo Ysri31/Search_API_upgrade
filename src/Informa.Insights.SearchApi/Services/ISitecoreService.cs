@@ -13,6 +13,12 @@ namespace Informa.Insights.SearchApi.Services
     public interface ISitecoreService
     {
         /// <summary>
+        /// Tests if we can connect to the Sitecore Services
+        /// </summary>
+        /// <returns></returns>
+        Task<bool> TestConnectivity();
+
+        /// <summary>
         /// Gets the list of deleted asset families from sitecore
         /// </summary>
         /// <param name="deletedContentRequest"></param>

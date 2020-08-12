@@ -1,4 +1,5 @@
 ﻿using Informa.Insights.SearchApi.Config;
+using Informa.Insights.SearchApi.Services;
 using Informa.Insights.SearchApi.SolrConnector;
 using Microsoft.AspNetCore.Mvc;
 using Serilog;
@@ -18,15 +19,19 @@ namespace Informa.Insights.SearchApi.Controllers
         private readonly string _solrPublishedContentUri;
         private readonly string _solrAllContentUri;
         private readonly string _solrTestUri;
+        private readonly string _sitecoreServicesBaseUri;
 
         private readonly ContentSearch _solrContentSearch;
+        private readonly ISitecoreService _sitecoreService;
 
         ///
-        public HealthCheckController(AppSecrets appSecrets, ContentSearch solrContentSearch)
+        public HealthCheckController(AppSecrets appSecrets, ContentSearch solrContentSearch, ISitecoreService sitecoreService)
         {
             _solrPublishedContentUri = appSecrets.WebSolrBaseUri;
             _solrAllContentUri = appSecrets.MasterSolrBaseUri;
             _solrTestUri = appSecrets.SolrTestUri;
+            _sitecoreServicesBaseUri = appSecrets.SitecoreServicesBaseUri;
+            _sitecoreService = sitecoreService;
             _solrContentSearch = solrContentSearch;
         }
 
@@ -45,8 +50,8 @@ namespace Informa.Insights.SearchApi.Controllers
                 //var healthy = solrPingResult.Item1 ? "Alive." : "Mostly Dead.";
                 bool solrUrlResult = await TestSolrTestUrl();
                 bool solrSearchResult = solrUrlResult && await TestSolrSearch();
-
-                var healthy = (solrUrlResult && solrSearchResult) ? "Alive." : "Mostly Dead.";
+                bool sitecoreServicesTestResult = await TestSitecoreServices();
+                var healthy = (solrUrlResult && solrSearchResult && sitecoreServicesTestResult) ? "Alive." : "Mostly Dead.";
 
                 var environment = AppSecrets.GetEnvironmentName();
 
@@ -57,8 +62,10 @@ namespace Informa.Insights.SearchApi.Controllers
                     $"SolrPublishedContentUri={_solrPublishedContentUri}\n" +
                     $"SolrAllContentUri={_solrAllContentUri}\n" +
                     $"Solr URL test = {solrUrlResult}\n" +
-                    $"Solr Search test = {solrSearchResult}";
-                Log.Information(healthMessage);
+                    $"Solr Search test = {solrSearchResult}\n" +
+                    $"SitecoreServicesBaseUri={_sitecoreServicesBaseUri}\n" +
+                    $"Sitecore Services test = {sitecoreServicesTestResult}";
+            Log.Information(healthMessage);
 
                 //var dnsCheck = await CheckUris();
                 //healthMessage += "\n\n" + dnsCheck;
@@ -70,6 +77,7 @@ namespace Informa.Insights.SearchApi.Controllers
                 var healthMessage = $"Dead.\n" +
                     $"SolrTestUri={_solrTestUri}\n" +
                     $"SolrBaseUri={_solrPublishedContentUri}\n" +
+                    $"SitecoreServicesBaseUri={_sitecoreServicesBaseUri}\n" +
                     $"{ex.Message} {ex.StackTrace}";
                 Log.Error(healthMessage);
                 return healthMessage;
@@ -128,7 +136,6 @@ namespace Informa.Insights.SearchApi.Controllers
                 Log.Error(ex, $"Failed to connect to Solr. {ex.Message}");
                 return false;
             }
-
         }        
         
         private async Task<bool> TestSolrSearch()
@@ -143,7 +150,20 @@ namespace Informa.Insights.SearchApi.Controllers
                 Log.Error(ex, $"Failed to connect to Solr. {ex.Message}");
                 return false;
             }
+        }
 
+        private async Task<bool> TestSitecoreServices()
+        {
+            try
+            {
+                var result = await _sitecoreService.TestConnectivity();
+                return result;
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex, $"Failed to connect to Sitecore API. {ex.Message}");
+                return false;
+            }
         }
 
     }
