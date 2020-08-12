@@ -5,7 +5,7 @@ info:
     name: Leander Vanderbijl
   description: API description for content queries to the insights authoring (cms) platform
   title: Informa Insights CMS Search API
-  version: 0.1.9
+  version: 0.1.10
 servers:
   - url: https://api.insights.com/{basePath}/
     variables:
@@ -376,6 +376,11 @@ components:
         contentId:
           description: A sitecore Content ID, aka Article Number. Ex OM123456
           type: string
+        entitlements:
+          description: List of authorized entitlements for the request.
+          type: array
+          items:
+            $ref: '#/components/schemas/EntitlementCode'
     B2BContentAssetQueryResponse:
       title: The list of assets associated with a piece of Content
       type: object
