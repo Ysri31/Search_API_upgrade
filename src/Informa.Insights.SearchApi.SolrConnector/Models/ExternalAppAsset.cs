@@ -11,8 +11,8 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
     public class ExternalAppAsset : SolrAsset
     {
         public string ExternalAppName { get; set; }
-        public string ExternalAppUrlTemplate { get; set; }
-        public string ExternalAppID { get; set; }
+        //public string ExternalAppUrlTemplate { get; set; }
+        public string ExternalAppID => this.ParseTraxDatasetId();
     }
 
     /// <summary>
