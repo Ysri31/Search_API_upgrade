@@ -386,7 +386,11 @@ namespace Informa.Insights.SearchApi.SolrConnector
 
                 var updatedContent = await QuerySolrForUpdatedB2BContent(startDateValue, endDateValue, entitlementCodes);
 
-                var deletedContent = await QuerySolrForDeletedB2BContent(entitlementCodes, deletedContentIds);
+                // Just return all the deleted Content IDs
+                var deletedContent = deletedContentIds.Select(id => new B2BDeletedContent() { ContentId = id }).ToList();
+
+                // NOTE: If we ever want to query for deleted content within a subscription, put this back in
+                //var deletedContent = await QuerySolrForDeletedB2BContent(entitlementCodes, deletedContentIds);
 
                 var b2bContentResults = new B2BContentResults()
                 {
