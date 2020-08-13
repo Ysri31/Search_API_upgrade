@@ -190,8 +190,8 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
                     contentResults.Add(new ExternalApplicationContent()
                     {
                         ExternalApplicationContentId = asset.ExternalAppID,
-                        InsightsAssetFamilyId = result.AssetFamilyID,
-                        InsightsAssetId = result.PrimaryProductID
+                        InsightsAssetFamilyId = result.AssetFamilyID
+                        //InsightsAssetId = result.PrimaryProductID
                     });
                 }
             }

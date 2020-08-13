@@ -20,7 +20,7 @@ namespace Informa.Insights.SearchApi.Controllers
         private readonly string _solrAllContentUri;
         private readonly string _solrTestUri;
         private readonly string _sitecoreServicesBaseUri;
-
+        private readonly bool _useMockEntitlementsApi;
         private readonly ContentSearch _solrContentSearch;
         private readonly ISitecoreService _sitecoreService;
 
@@ -31,6 +31,7 @@ namespace Informa.Insights.SearchApi.Controllers
             _solrAllContentUri = appSecrets.MasterSolrBaseUri;
             _solrTestUri = appSecrets.SolrTestUri;
             _sitecoreServicesBaseUri = appSecrets.SitecoreServicesBaseUri;
+            _useMockEntitlementsApi = appSecrets.UseMockEntitlementsApi;
             _sitecoreService = sitecoreService;
             _solrContentSearch = solrContentSearch;
         }
@@ -62,9 +63,10 @@ namespace Informa.Insights.SearchApi.Controllers
                     $"SolrPublishedContentUri={_solrPublishedContentUri}\n" +
                     $"SolrAllContentUri={_solrAllContentUri}\n" +
                     $"Solr URL test = {solrUrlResult}\n" +
-                    $"Solr Search test = {solrSearchResult}\n" +
-                    $"SitecoreServicesBaseUri={_sitecoreServicesBaseUri}\n" +
-                    $"Sitecore Services test = {sitecoreServicesTestResult}";
+                    $"Solr Search test = {solrSearchResult}\n\n" +
+                    $"Sitecore Services BaseUri={_sitecoreServicesBaseUri}\n" +
+                    $"Sitecore Services test = {sitecoreServicesTestResult}\n\n" +
+                    $"Use Mock Entitlements Api = {_useMockEntitlementsApi}";
             Log.Information(healthMessage);
 
                 //var dnsCheck = await CheckUris();
@@ -82,6 +84,17 @@ namespace Informa.Insights.SearchApi.Controllers
                 Log.Error(healthMessage);
                 return healthMessage;
             }
+        }
+
+        /// <summary>
+        /// Checks if the site is returing mock data
+        /// </summary>
+        /// <returns></returns>
+        [HttpGet]
+        [Route("~/AreYouLyingToMe")]
+        public bool AreYouLyingToMe()
+        {
+            return _useMockEntitlementsApi;
         }
 
         //private async Task<string> CheckUris()

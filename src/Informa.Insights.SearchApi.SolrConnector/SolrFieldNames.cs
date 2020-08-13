@@ -15,7 +15,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
         /// <summary>
         /// "externalAppName_sm"
         /// </summary>
-        public const string ExternalAppNames = "externalAppName_sm";
+        public const string ExternalAppNames = "externalappname_sm";
 
         /// <summary>
         /// "addon_code_sm"

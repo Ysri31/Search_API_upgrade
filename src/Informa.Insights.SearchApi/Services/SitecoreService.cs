@@ -103,8 +103,8 @@ namespace Informa.Insights.SearchApi.Services
             {
                 // There is no healthcheck or default URL
                 // Send a request for deleted content
-                // Only wait 2 seconds for API to respond
-                using var httpClient = new HttpClient() { Timeout = new TimeSpan(0, 0, 2) };
+                // Only wait 5 seconds for API to respond
+                using var httpClient = new HttpClient() { Timeout = new TimeSpan(0, 0, 5) };
                 using var request = new HttpRequestMessage(HttpMethod.Post, _deletedContentUri)
                 {
                     Content = new StringContent("{\"StartDate\": \"2020-08-01\",\"EndDate\": \"2020-08-01\",\"Site\": \"Omdia\"}")

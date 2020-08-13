@@ -32,7 +32,8 @@ namespace Informa.Insights.SearchApi.SolrConnector
         /// <param name="deliverySourceId">External application identifier. Ex. "Trax"</param>
         /// <param name="entitlementCodes">List of entitlement codes</param>
         /// <returns></returns>
-        public async Task<List<ExternalApplicationContent>> GetEntitledExternalApplicationContent(string deliverySourceId, List<string> entitlementCodes)
+        public async Task<List<ExternalApplicationContent>> GetEntitledExternalApplicationContent(string deliverySourceId, 
+            List<string> entitlementCodes)
         {
             // Must search for something
             if (string.IsNullOrWhiteSpace(deliverySourceId) || entitlementCodes == null || !entitlementCodes.Any())
@@ -42,24 +43,20 @@ namespace Informa.Insights.SearchApi.SolrConnector
 
             try
             {
-                // wrap each code in quotes to do an equals comparison
-                //var addOnCodes = string.Join(", ", entitlementCodes.Select(code => $"'{code}'"));
-                var trimmedAppName = deliverySourceId.Trim();
-                // NOTE: This is just pseudo-code
-                // q=*:*&fq=addon_code_sm:('Code1', 'Code2') AND externalAppName:('Trax', 'Forecaster')
-                //var query = $"addon_code_sm:({addOnCodes}) AND externalAppName_sm:('{trimmedAppName}')";
-                var query = $"{SolrFieldNames.ExternalAppNames}:({trimmedAppName})";
+                var externalAppName = ExternalApps.GetSafeAppName(deliverySourceId);
+
+                var query = $"{SolrFieldNames.ExternalAppNames}:({externalAppName})";
 
                 var solrQuery = new SolrQuery("*:*");
 
-                QueryOptions queryOptions = SolrConfig.FilterToAssetFamily;
+                var queryOptions = SolrConfig.FilterToAssetFamily;
 
                 var addonQueries = string.Join(" OR ", entitlementCodes.Select(code => $"{SolrFieldNames.AddonCodes}:({code})"));
                 queryOptions.FilterQueries.Add(new SolrQuery(addonQueries));
 
-                var results = await _solr.QueryAsync(solrQuery, queryOptions);
+                var results = await _solr.QueryAsync(query, queryOptions);
 
-                var contentResults = results.ConvertToExternalApplicationContent(trimmedAppName);
+                var contentResults = results.ConvertToExternalApplicationContent(externalAppName);
                 return contentResults;
             }
             catch (SolrConnectionException solrEx)
