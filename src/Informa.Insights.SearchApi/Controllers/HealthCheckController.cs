@@ -86,6 +86,17 @@ namespace Informa.Insights.SearchApi.Controllers
             }
         }
 
+        /// <summary>
+        /// Checks if the site is returing mock data
+        /// </summary>
+        /// <returns></returns>
+        [HttpGet]
+        [Route("~/AreYouLyingToMe")]
+        public bool AreYouLyingToMe()
+        {
+            return _useMockEntitlementsApi;
+        }
+
         //private async Task<string> CheckUris()
         //{
         //    var uris = new List<string>()
