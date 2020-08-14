@@ -66,16 +66,12 @@ namespace Informa.Insights.SearchApi.SolrConnector
         {
             var sillyList = new List<string>()
             {
-                "OM344404",
-                "OM579788",
-                "OM592163",
-                "OM620391",
-                "OM344399",
-                "OM344398",
-                "OM612756",
-                "OM612752",
-                "OM612764",
-                "OM612760"
+                "PT0106",
+                "PT0107",
+                "PT0108",
+                "PT0110",
+                "PT0115",
+                "PT0120"
             };
 
             var betterList = sillyList.Select(a =>
