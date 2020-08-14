@@ -65,10 +65,9 @@ pipeline {
          }
       }
    }
-   post {
-      always {
-         agent any
-         cleanWs deleteDirs: true
-      }
-   }
+   // post {
+   //    always {
+   //       cleanWs deleteDirs: true
+   //    }
+   // }
 }
