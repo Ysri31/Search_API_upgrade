@@ -13,13 +13,15 @@ pipeline {
             milestone label: '', ordinal:  Integer.parseInt(env.BUILD_ID)
             copyArtifacts(projectName: 'build/Insights-SearchApi')
             unzip dir: 'build', glob: '', zipFile: "${ZIPFILE}"
+            stash 'build'
          }
       }
       stage('Deploy to Dev') {
          agent any
          steps {
+             unstash 'build'
              step([$class: 'AWSCodeDeployPublisher', applicationName: "ins-dev-${APPLICATION_SUFFIX}", deploymentGroupAppspec: true, deploymentGroupName: 'dev', deploymentMethod: 'deploy', excludes: '', iamRoleArn: '', includes: '**', region: 'us-east-1', s3bucket: 'insights-artifacts', s3prefix: "dev/${PROJECT}/${BUILD_NUMBER}/", subdirectory: '/build', versionFileName: "${ZIPFILE}", waitForCompletion: true])
-             stash 'build'
+             cleanWs deleteDirs: true
          }
          
       }
@@ -31,7 +33,8 @@ pipeline {
          steps {
              unstash 'build'
              step([$class: 'AWSCodeDeployPublisher', applicationName: "ins-qa-${APPLICATION_SUFFIX}", deploymentGroupAppspec: true, deploymentGroupName: 'qa', deploymentMethod: 'deploy', excludes: '', iamRoleArn: '', includes: '**', region: 'us-east-1', s3bucket: 'insights-artifacts', s3prefix: "qa/${PROJECT}/${BUILD_NUMBER}/", subdirectory: '/build', versionFileName: "${ZIPFILE}", waitForCompletion: true])
-             stash 'build'
+            //  stash 'build'
+             cleanWs deleteDirs: true
          }
       }
       stage('Deploy to UAT') {
@@ -42,6 +45,7 @@ pipeline {
          steps {
              unstash 'build'
              step([$class: 'AWSCodeDeployPublisher', applicationName: "ins-uat-${APPLICATION_SUFFIX}", deploymentGroupAppspec: true, deploymentGroupName: 'uat', deploymentMethod: 'deploy', excludes: '', iamRoleArn: '', includes: '**', region: 'us-east-1', s3bucket: 'insights-artifacts', s3prefix: "uat/${PROJECT}/${BUILD_NUMBER}/", subdirectory: '/build', versionFileName: "${ZIPFILE}", waitForCompletion: true])
+             cleanWs deleteDirs: true
          }
       }
       stage('Deploy to PRF') {
@@ -52,6 +56,7 @@ pipeline {
          steps {
              unstash 'build'
              step([$class: 'AWSCodeDeployPublisher', applicationName: "ins-prf-${APPLICATION_SUFFIX}", deploymentGroupAppspec: true, deploymentGroupName: 'prf', deploymentMethod: 'deploy', excludes: '', iamRoleArn: '', includes: '**', region: 'us-east-1', s3bucket: 'insights-artifacts', s3prefix: "prf/${PROJECT}/${BUILD_NUMBER}/", subdirectory: '/build', versionFileName: "${ZIPFILE}", waitForCompletion: true])
+             cleanWs deleteDirs: true
          }
       }
       stage('Deploy to Prod') {
@@ -62,6 +67,7 @@ pipeline {
          steps {
              unstash 'build'
              step([$class: 'AWSCodeDeployPublisher', iamRoleArn: 'arn:aws:iam::575140659645:role/jenkins', externalId: 'arn:aws:iam::575140659645:role/jenkins', applicationName: "ins-prd-${APPLICATION_SUFFIX}", deploymentGroupAppspec: true, deploymentGroupName: 'prd', deploymentMethod: 'deploy', excludes: '', includes: '**', region: 'us-east-1', s3bucket: 'insights-artifacts', s3prefix: "prd/${PROJECT}/${BUILD_NUMBER}/", subdirectory: '/build', versionFileName: "${ZIPFILE}", waitForCompletion: true])
+             cleanWs deleteDirs: true
          }
       }
    }
