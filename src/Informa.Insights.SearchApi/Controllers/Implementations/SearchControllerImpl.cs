@@ -155,7 +155,7 @@ namespace Informa.Insights.SearchApi.Controllers.Implementations
         {
             try
             {
-                var searchResults = await _solrContentSearch.QueryContentByTitle(title);
+                var searchResults = await _solrContentSearch.QueryAllContentByTitle(title);
                 var response = ContentQueryResponse.SuccessfulResponse(searchResults);
 
                 return response;

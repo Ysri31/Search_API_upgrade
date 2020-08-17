@@ -121,7 +121,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
         /// </summary>
         /// <param name="title"></param>
         /// <returns></returns>
-        public async Task<List<ContentResult>> QueryContentByTitle(string title)
+        public async Task<List<ContentResult>> QueryAllContentByTitle(string title)
         {
             // Must search for something
             if (string.IsNullOrWhiteSpace(title))
@@ -134,7 +134,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
                 var trimmedQuery = title.Trim();
                 // must be an asset family
                 var query = $"{SolrFieldNames.Title}:(*{trimmedQuery}*)";
-                var contentResults = await QuerySolrForPublishedContentResults(query);
+                var contentResults = await QuerySolrForAllContentResults(query);
                 return contentResults;
 
             }
