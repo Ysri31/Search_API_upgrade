@@ -32,6 +32,7 @@ namespace Informa.Insights.EntitlementsApi.Client452.Test
     /// </remarks>
     public class EntitlementsApiTests
     {
+        private const string BASE_PATH = "https://search-api.insightsdev.informatech.com/v1/web/entitlements";
         private Api.EntitlementsApi instance;
 
         /// <summary>
@@ -40,7 +41,7 @@ namespace Informa.Insights.EntitlementsApi.Client452.Test
         [SetUp]
         public void Init()
         {
-            instance = new Api.EntitlementsApi();
+            instance = new Api.EntitlementsApi(BASE_PATH);
         }
 
         /// <summary>
@@ -69,11 +70,12 @@ namespace Informa.Insights.EntitlementsApi.Client452.Test
         [Test]
         public void DeliverysourceDeliverySourceIdContentsPostTest()
         {
-            // TODO uncomment below to test the method and replace null with proper value
-            //string deliverySourceId = null;
-            //GetEntitledContentRequest getEntitledContentRequest = null;
-            //var response = instance.DeliverysourceDeliverySourceIdContentsPost(deliverySourceId, getEntitledContentRequest);
-            //Assert.IsInstanceOf(typeof(GetEntitledContentResponse), response, "response is GetEntitledContentResponse");
+            string deliverySourceId = "trax";
+            List<string> entitlementCodes = new List<string>() { "FOO" };
+            GetEntitledContentRequest getEntitledContentRequest = new GetEntitledContentRequest(entitlementCodes);
+            var response = instance.DeliverysourceDeliverySourceIdContentsPost(deliverySourceId, getEntitledContentRequest);
+            Assert.IsInstanceOf(typeof(GetEntitledContentResponse), response, "response is GetEntitledContentResponse");
+            // On Dev, we should be returning 
         }
         
     }
