@@ -263,7 +263,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
 
             try
             {
-                var queryList = legacyContentIds.Select(id => $"escenic_id_t:{id.Trim()}");
+                var queryList = legacyContentIds.Select(id => $"escenic_id_t:\"{id.Trim()}\"");
                 var query = string.Join(" OR ", queryList);
                 var solrQuery = new SolrQuery(query);
                 // Always look for Legacy ID in the Master index
