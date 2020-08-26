@@ -22,9 +22,13 @@ namespace Informa.Insights.SearchApi.SolrConnector
         /// Standard Query Options.
         /// Return up to 1000 results.
         /// </summary>
-        public static readonly QueryOptions StandardQueryOptions = new QueryOptions()
+        public static QueryOptions StandardQueryOptions => new QueryOptions()
         {
-            Rows = 1000
+            Rows = 1000,
+            FilterQueries = new List<ISolrQuery>()
+            {
+                OnlyLatestVersion
+            }
         };
 
         /// <summary>
@@ -36,13 +40,26 @@ namespace Informa.Insights.SearchApi.SolrConnector
             get
             {
                 var options = StandardQueryOptions;
-                //&fq={TemplateNameField}:{AssetFamilyTemplateName}
-                options.FilterQueries = new List<ISolrQuery>()
-                {
-                    new SolrQuery($"{SolrFieldNames.TemplateName}:\"{AssetFamilyTemplateName}\"")
-                };
+                options.FilterQueries.Add(TemplateNameEqualsAssetFamily);
                 return options;
             }
         }
+
+        /// <summary>
+        /// Solr Query: _templatename:"Asset Family"
+        /// </summary>
+        public static SolrQuery TemplateNameEqualsAssetFamily => new SolrQuery($"{SolrFieldNames.TemplateName}:\"{AssetFamilyTemplateName}\"");
+
+        /// <summary>
+        /// Solr Query: _latestversion:true
+        /// </summary>
+        public static SolrQuery OnlyLatestVersion => new SolrQuery($"{SolrFieldNames.LatestVersion}:true");
+        
+        /// <summary>
+        /// Solr Query: *:*
+        /// </summary>
+        public static SolrQuery QueryEverything => new SolrQuery("*:*");
+
+        
     }
 }

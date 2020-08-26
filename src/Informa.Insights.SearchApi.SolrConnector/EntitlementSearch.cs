@@ -15,11 +15,11 @@ namespace Informa.Insights.SearchApi.SolrConnector
     public class EntitlementSearch : IEntitlementSearch
     {
 
-        private readonly ISolrOperations<EntitlementContent> _solr;
+        private readonly ISolrOperations<EntitlementContent> _solrPublishedContent;
 
-        public EntitlementSearch(ISolrOperations<EntitlementContent> solr)
+        public EntitlementSearch(ISolrOperations<EntitlementContent> solrPublishedContent)
         {
-            _solr = solr;
+            _solrPublishedContent = solrPublishedContent;
         }
 
         #region Content Query
@@ -47,14 +47,14 @@ namespace Informa.Insights.SearchApi.SolrConnector
 
                 var query = $"{SolrFieldNames.ExternalAppNames}:({externalAppName})";
 
-                var solrQuery = new SolrQuery("*:*");
+                var solrQuery = SolrConfig.QueryEverything;
 
                 var queryOptions = SolrConfig.FilterToAssetFamily;
 
                 var addonQueries = string.Join(" OR ", entitlementCodes.Select(code => $"{SolrFieldNames.AddonCodes}:({code})"));
                 queryOptions.FilterQueries.Add(new SolrQuery(addonQueries));
 
-                var results = await _solr.QueryAsync(query, queryOptions);
+                var results = await _solrPublishedContent.QueryAsync(query, queryOptions);
 
                 var contentResults = results.ConvertToExternalApplicationContent(externalAppName);
                 return contentResults;

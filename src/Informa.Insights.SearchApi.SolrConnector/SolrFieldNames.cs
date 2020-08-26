@@ -35,6 +35,8 @@
 
         public const string IsParentArticle = "isparentarticle_b";
 
+        public const string LatestVersion = "_latestversion";
+
         public const string LegacyContentId = "escenic_id_t";
 
         public const string ModifiedDate = "modified_date_tdt";
