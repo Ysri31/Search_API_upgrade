@@ -46,38 +46,38 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         /// <summary>
         /// Displayed on Hero banner of the AssetFamily page
         /// </summary>
-        [SolrField("sub_title_t")]
+        [SolrField(SolrFieldNames.Subtitle)]
         public string Subtitle { get; set; }
 
         /// <summary>
         /// List of all the Authors.
         /// Search page has facets to filter data on authors. 
         /// </summary>
-        [SolrField("facetauthornames_sm")]
+        [SolrField(SolrFieldNames.Authors)]
         public List<string> Authors { get; set; }
 
         /// <summary>
         /// Summary is displayed on AssetFamily pages and also for Features listing component
         /// </summary>
-        [SolrField("summary_t")]
+        [SolrField(SolrFieldNames.Summary)]
         public string Summary { get; set; }
 
         /// <summary>
         /// Body of Asset Family. This is the main content of Assetfamily
         /// </summary>
-        [SolrField("body_t")]
+        [SolrField(SolrFieldNames.Body)]
         public string Body { get; set; }
 
         /// <summary>
         /// Facet is used on Search page for filtering. 
         /// </summary>
-        [SolrField("facetcontenttype_s")]
+        [SolrField(SolrFieldNames.ContentType)]
         public string ContentType { get; set; }
         
         /// <summary>
         /// Content subtype
         /// </summary>
-        [SolrField("Contentsubtype_s")]
+        [SolrField(SolrFieldNames.ContentSubtype)]
         public string ContentSubtype { get; set; }
 
         //Contentsubtype_s
@@ -85,31 +85,32 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         /// <summary>
         /// Taxonomy. To be used for filtering search results
         /// </summary>
-        [SolrField("facetregions_sm")]
+        [SolrField(SolrFieldNames.Regions)]
         public List<string> Regions { get; set; }
 
         /// <summary>
         /// Taxonomy. Not in use on Search filtering as of now
         /// </summary>
-        [SolrField("facetcompanies_sm")]
+        [SolrField(SolrFieldNames.Companies)]
         public List<string> Companies { get; set; }
 
         /// <summary>
         /// Used for Date based filtering on Search page
         /// </summary>
-        [SolrField("actual_publish_date_tdt")]
+        [SolrField(SolrFieldNames.PublishedDate)]
         public DateTime PublishedDate { get; set; }
 
         /// <summary>
-        /// Taxonomy. This will get moved to Product level. Its used in Search Results for filtering.
-        /// </summary>
-        [SolrField("facetservicearea_sm")] // will change to facetproducts_sm
-        public List<string> ServiceAreas { get; set; }
+        /// Taxonomy. Service Areas and Product names.
+        /// Needs to be parsed.
+        /// ex. [service area1, service area1|Product1, service area1|Product2, service area2, service area2|Product1]        /// </summary>
+        [SolrField(SolrFieldNames.ServiceAreasAndProducts)]
+        public List<string> ServiceAreasAndProducts { get; set; }
 
         /// <summary>
         /// Taxonomy. Specific to France Telecom
         /// </summary>
-        [SolrField("facetfrancetelecom_sm")]
+        [SolrField(SolrFieldNames.FranceTelecomFacets)]
         public List<string> FranceTelecomFacets { get; set; }
 
         /// <summary>
@@ -117,10 +118,10 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         /// Used to display search results. 
         /// JSON contains media-id, displayname, actual size in kb , mime/type
         /// </summary>
-        [SolrField("assets_s")]
+        [SolrField(SolrFieldNames.AssetsJson)]
         public string AssetsJson { get; set; }
 
-        [SolrField("isparentarticle_b")]
+        [SolrField(SolrFieldNames.IsParentArticle)]
         public bool IsParentArticle { get; set; }
 
         /// <summary>
@@ -139,31 +140,35 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         /// <summary>
         /// The full sitecore unique ID.
         /// </summary>
-        [SolrUniqueKey("_uniqueid")]
+        [SolrUniqueKey(SolrFieldNames.UniqueId)]
         public string UniqueId { get; set; }
 
         /// <summary>
         /// Sitecore GUID, but with dashes removed
         /// </summary>
-        [SolrField("_group")]
+        [SolrField(SolrFieldNames.Group)]
         public string Group { get; set; }
 
         /// <summary>
         /// Name = content title (sometimes)
         /// </summary>
-        [SolrField("_name")]
+        [SolrField(SolrFieldNames.Name)]
         public string Name { get; set; }
 
         /// <summary>
         /// Creator = Sitecore Creator (not necessarily the published author)
         /// </summary>
-        [SolrField("_creator")]
+        [SolrField(SolrFieldNames.Creator)]
         public string Creator { get; set; }
 
-        // All of the following fields are not documented
-
-        [SolrField("_templatename")]
+        /// <summary>
+        /// The type of template.
+        /// "Asset Family", "Product Page", etc.
+        /// </summary>
+        [SolrField(SolrFieldNames.TemplateName)]
         public string TemplateName { get; set; }
+
+        // All of the following fields are not documented
 
         [SolrField("_fullpath")]
         public string FullPath { get; set; }
@@ -175,31 +180,34 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         [SolrField("__workflow_state")]
         public string WorkflowState { get; set; }
 
-        //[SolrField("searchpublicationcode_s")]
-        //public string SearchPublicationCode { get; set; }
-
-        [SolrField("modified_date_tdt")]
+        /// <summary>
+        /// Date when the content was modified
+        /// </summary>
+        [SolrField(SolrFieldNames.ModifiedDate)]
         public DateTime ModifiedDate { get; set; }
 
-        [SolrField("__smallupdateddate_tdt")]
+        /// <summary>
+        /// Date when the content was last updated.
+        /// </summary>
+        [SolrField(SolrFieldNames.UpdateDate)]
         public DateTime UpdateDate { get; set; }
 
         /// <summary>
         /// List of Hot Topics
         /// </summary>
-        [SolrField("facethottopics_sm")]
+        [SolrField(SolrFieldNames.HotTopics)]
         public List<string> HotTopics { get; set; }
 
         /// <summary>
         /// List of Product Types
         /// </summary>
-        [SolrField("facetproducttype_sm")]
+        [SolrField(SolrFieldNames.ProductTypes)]
         public List<string> ProductTypes { get; set; }
 
         /// <summary>
         /// Legacy Content ID - escenic_id_t
         /// </summary>
-        [SolrField("escenic_id_t")]
+        [SolrField(SolrFieldNames.LegacyContentId)]
         public string LegacyContentId { get; set; }
 
         /// <summary>
@@ -207,13 +215,6 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         /// </summary>
         [SolrField(SolrFieldNames.ProductCodes)]
         public List<string> ProductCodes { get; set; }
-
-        /// <summary>
-        /// List of products
-        /// </summary>
-        //TODO: this needs to be updated to have a valid mapping
-        //[SolrField("product_code_sm")]
-        public List<string> Products { get; }
 
         /// <summary>
         /// List of add-on codes (aka entitlement codes)
@@ -224,7 +225,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         /// <summary>
         /// Relative URL to the Asset Family page
         /// </summary>
-        [SolrField("articlenumberurl_s")]
+        [SolrField(SolrFieldNames.CanonicalUrl)]
         public string CanonicalUrl { get; set; }
 
         /// <summary>

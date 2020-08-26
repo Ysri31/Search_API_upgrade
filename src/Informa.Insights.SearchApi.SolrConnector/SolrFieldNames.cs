@@ -1,45 +1,78 @@
-﻿using System;
-
-namespace Informa.Insights.SearchApi.SolrConnector
+﻿namespace Informa.Insights.SearchApi.SolrConnector
 {
     /// <summary>
     /// Constants for Solr Field names
     /// </summary>
     public static class SolrFieldNames
     {
-        /// <summary>
-        /// "_templatename"
-        /// </summary>
-        public const string TemplateName = "_templatename";
-
-        /// <summary>
-        /// "externalAppName_sm"
-        /// </summary>
-        public const string ExternalAppNames = "externalappname_sm";
-
-        /// <summary>
-        /// "addon_code_sm"
-        /// </summary>
         public const string AddonCodes = "addon_code_sm";
 
+        public const string AssetsJson = "assets_s";
+
+        public const string Authors = "facetauthornames_sm";
+
+        public const string Body = "body_t";
+
+        public const string CanonicalUrl = "articlenumberurl_s";
+
+        public const string Companies = "facetcompanies_sm";
+
+        public const string ContentId = "article_number_t";
+
+        public const string ContentSubtype = "contentsubtype_s";
+
+        public const string ContentType = "facetcontenttype_s";
+
+        public const string Creator = "_creator";
+
+        public const string ExternalAppNames = "externalappname_sm";
+
+        public const string FranceTelecomFacets = "facetfrancetelecom_sm";
+
+        public const string Group = "_group";
+
+        public const string HotTopics = "facethottopics_sm";
+
+        public const string IsParentArticle = "isparentarticle_b";
+
+        public const string LegacyContentId = "escenic_id_t";
+
+        public const string ModifiedDate = "modified_date_tdt";
+
+        public const string Name = "_name";
+
         /// <summary>
-        /// "product_code_sm"
+        /// On an Asset Family, this is a comma-separated string of 0:many product codes.
+        /// On a Product Page, this should be a discrete value.
         /// </summary>
+        public const string ProductCode = "productcode_t";
+
         public const string ProductCodes = "product_code_sm";
 
         /// <summary>
-        /// "article_number_t"
+        /// Only applicable for Product Pages (_templatename:"Product Page")
         /// </summary>
-        public const string ContentId = "article_number_t";
+        public const string ProductEntitlementCode = "product_entitlement_code_t_en";
 
-        /// <summary>
-        /// "title_t"
-        /// </summary>
+        public const string ProductTypes = "facetproducttype_sm";
+
+        public const string PublishedDate = "actual_publish_date_tdt";
+
+        public const string Regions = "facetregions_sm";
+
+        public const string ServiceAreasAndProducts = "facetproducts_sm";
+
+        public const string Subtitle = "sub_title_t";
+
+        public const string Summary = "summary_t";
+
+        public const string TemplateName = "_templatename";
+
         public const string Title = "title_t";
 
-        /// <summary>
-        /// "__smallupdateddate_tdt"
-        /// </summary>
+        public const string UniqueId = "_uniqueid";
+
         public const string UpdateDate = "__smallupdateddate_tdt";
+
     }
 }

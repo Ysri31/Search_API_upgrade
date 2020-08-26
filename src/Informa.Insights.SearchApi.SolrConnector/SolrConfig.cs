@@ -14,6 +14,11 @@ namespace Informa.Insights.SearchApi.SolrConnector
         public const string AssetFamilyTemplateName = "Asset Family";
 
         /// <summary>
+        /// "Product Page" is the template name
+        /// </summary>
+        public const string ProductPageTemplateName = "Product Page";
+
+        /// <summary>
         /// Standard Query Options.
         /// Return up to 1000 results.
         /// </summary>

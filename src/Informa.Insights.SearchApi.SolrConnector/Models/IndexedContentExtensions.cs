@@ -16,7 +16,6 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
             // TODO: review this content
             if (string.IsNullOrEmpty(indexedContent.ArticleNumber) ||
                 string.IsNullOrEmpty(indexedContent.TemplateName) ||
-                string.IsNullOrEmpty(indexedContent.Name) ||
                 string.IsNullOrEmpty(indexedContent.Title))
             {
                 Log.Warning($"Invalid Solr result. {indexedContent.GetJson()}");

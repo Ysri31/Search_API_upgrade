@@ -2,6 +2,7 @@
 using Informa.Insights.SearchApi.Models;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
+using Serilog;
 using SolrNet;
 using System;
 using System.Collections.Generic;
@@ -77,7 +78,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
             new ContentLookupResult()
             {
                 ContentId = result.ArticleNumber,
-                Title = result.Name,
+                Title = result.Title,
                 Exists = true // The query will only return found objects
             }).ToList();
 
@@ -91,7 +92,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
             {
                 LegacyContentId = result.LegacyContentId,
                 ContentId = result.ArticleNumber,
-                Title = result.Name,
+                Title = result.Title,
                 Exists = true // The query will only return found objects
             }).ToList();
 
@@ -108,7 +109,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
                     contentResults.Add(new B2BUpdatedContent()
                     {
                         ContentId = result.ArticleNumber,
-                        Title = result.Name,
+                        Title = result.Title,
                         Subtitle = result.Subtitle,
                         Authors = result.Authors ?? new List<string>(),
                         Summary = result.Summary,
@@ -117,7 +118,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
                         Regions = result.Regions ?? new List<string>(),
                         Companies = result.Companies ?? new List<string>(),
                         PublishedDate = result.PublishedDate.ToISO8601_YYYYMMDD(),
-                        ServiceAreas = result.ServiceAreas ?? new List<string>(),
+                        ServiceAreas = ParseServiceAreas(result.ServiceAreasAndProducts),
                         FranceTelecomFacets = result.FranceTelecomFacets ?? new List<string>(),
                         Assets = GetAssets(result.AssetsJson),
                         IsParentArticle = result.IsParentArticle,
@@ -130,7 +131,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
                         ProductTypes = result.ProductTypes,
                         CanonicalUrl = result.CanonicalUrl,
                         ContentSubtype = result.ContentSubtype,
-                        Products = result.Products
+                        Products = ParseProductNames(result.ServiceAreasAndProducts)
                     });
                 }
                 else
@@ -246,6 +247,66 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
                 return new List<Asset>();
             }
             return assets;
+        }
+
+        /// <summary>
+        /// Takes the combined values and returns a distinct list of service areas
+        /// </summary>
+        /// <param name="serviceAreasAndProducts"></param>
+        /// <returns></returns>
+        public static List<string> ParseServiceAreas(IEnumerable<string> serviceAreasAndProducts)
+        {
+            // ex. [service area1, service area1|Product1, service area1|Product2, service area2, service area2|Product1]
+            try
+            {
+                if (serviceAreasAndProducts == null || !serviceAreasAndProducts.Any())
+                {
+                    return new List<string>();
+                }
+                // Each service area will be listed on its own
+                // so we can exclude any that don't have a |
+                var serviceAreas = serviceAreasAndProducts.Where(sap=>!sap.Contains('|'));
+                if (serviceAreas == null || !serviceAreas.Any())
+                {
+                    return new List<string>();
+                }
+                return serviceAreas.Distinct().ToList();
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex, "Failed to parse service areas");
+                return new List<string>();
+            }
+        }
+        
+        /// <summary>
+        /// Takes the combined values and returns a distinct list of product names
+        /// </summary>
+        /// <param name="serviceAreasAndProducts"></param>
+        /// <returns></returns>
+        public static List<string> ParseProductNames(IEnumerable<string> serviceAreasAndProducts)
+        {
+            // ex. [service area1, service area1|Product1, service area1|Product2, service area2, service area2|Product1]
+            try
+            {
+                if (serviceAreasAndProducts == null || !serviceAreasAndProducts.Any())
+                {
+                    return new List<string>();
+                }
+                // Each service area will be listed on its own
+                // so we can exclude any that don't have a |
+                var products = serviceAreasAndProducts.Where(sap=>sap.Contains('|')).Select(sap=>sap.Split('|')[1]);
+                if (products == null || !products.Any())
+                {
+                    return new List<string>();
+                }
+                return products.Distinct().ToList();
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex, "Failed to parse product names");
+                return new List<string>();
+            }
         }
     }
 }
