@@ -132,7 +132,6 @@ namespace Informa.Insights.SearchApi.SolrConnector
             try
             {
                 var trimmedQuery = title.Trim();
-                // must be an asset family
                 var query = $"{SolrFieldNames.Title}:(*{trimmedQuery}*)";
                 var contentResults = await QuerySolrForAllContentResults(query);
                 return contentResults;
@@ -263,13 +262,15 @@ namespace Informa.Insights.SearchApi.SolrConnector
 
             try
             {
-                var queryList = legacyContentIds.Select(id => $"escenic_id_t:\"{id.Trim()}\"");
+                var trimmedLegacyContentIds = legacyContentIds.Select(id => id.Trim()).Distinct();
+
+                var queryList = trimmedLegacyContentIds.Select(id => $"escenic_id_t:\"{id}\"");
                 var query = string.Join(" OR ", queryList);
                 var solrQuery = new SolrQuery(query);
                 // Always look for Legacy ID in the Master index
                 var results = await _solrAllContent.QueryAsync(solrQuery, SolrConfig.StandardQueryOptions);
                 var legacyContentResults = results.ConvertToLegacyContentLookupResults();
-                AddMissingLegacyContentIds(legacyContentResults, legacyContentIds);
+                AddMissingLegacyContentIds(legacyContentResults, trimmedLegacyContentIds);
                 return legacyContentResults;
             }
             catch (SolrConnectionException solrEx)
@@ -291,7 +292,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
         /// </summary>
         /// <param name="legacyContentResults"></param>
         /// <param name="legacyContentIds"></param>
-        private void AddMissingLegacyContentIds(List<LegacyContentLookupResult> legacyContentResults, List<string> legacyContentIds)
+        private void AddMissingLegacyContentIds(List<LegacyContentLookupResult> legacyContentResults, IEnumerable<string> legacyContentIds)
         {
             // extract the found ContentIds
             var foundIds = legacyContentResults.Select(a => a.LegacyContentId).Distinct().ToList();
