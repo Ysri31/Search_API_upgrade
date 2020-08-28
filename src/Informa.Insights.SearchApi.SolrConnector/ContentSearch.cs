@@ -263,9 +263,15 @@ namespace Informa.Insights.SearchApi.SolrConnector
             try
             {
                 var trimmedLegacyContentIds = legacyContentIds.Select(id => id.Trim()).Distinct();
+                // OLD was
+                // escenic_id_t:"CES003-000727" OR escenic_id_t:"CES003-000714"
+                // NEW is
+                // escenic_id_t:("CES003-000727" "CES003-000714")
+                // because Solr will OR between
 
-                var queryList = trimmedLegacyContentIds.Select(id => $"escenic_id_t:\"{id}\"");
-                var query = string.Join(" OR ", queryList);
+                var queryList = trimmedLegacyContentIds.Select(id => $"\"{id}\"");
+                var joinedList = string.Join(" ", queryList);
+                var query = $"escenic_id_t:({joinedList})";
                 var solrQuery = new SolrQuery(query);
                 // Always look for Legacy ID in the Master index
                 var results = await _solrAllContent.QueryAsync(solrQuery, SolrConfig.StandardQueryOptions);
