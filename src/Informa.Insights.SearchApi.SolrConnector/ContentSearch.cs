@@ -16,11 +16,15 @@ namespace Informa.Insights.SearchApi.SolrConnector
     {
         private readonly ISolrOperations<PublishedContent> _solrPublishedContent;
         private readonly ISolrOperations<AllContent> _solrAllContent;
+        private readonly ISolrOperations<LegacyLookupContent> _solrAllContent_LegacyLookup;
 
-        public ContentSearch(ISolrOperations<PublishedContent> solrPublishedContent, ISolrOperations<AllContent> solrAllContent)
+        public ContentSearch(ISolrOperations<PublishedContent> solrPublishedContent, 
+            ISolrOperations<AllContent> solrAllContent, 
+            ISolrOperations<LegacyLookupContent> solrAllContent_LegacyLookup)
         {
             _solrPublishedContent = solrPublishedContent;
             _solrAllContent = solrAllContent;
+            _solrAllContent_LegacyLookup = solrAllContent_LegacyLookup;
         }
 
 
@@ -263,12 +267,18 @@ namespace Informa.Insights.SearchApi.SolrConnector
             try
             {
                 var trimmedLegacyContentIds = legacyContentIds.Select(id => id.Trim()).Distinct();
+                // OLD was
+                // escenic_id_t:"CES003-000727" OR escenic_id_t:"CES003-000714"
+                // NEW is
+                // escenic_id_t:("CES003-000727" "CES003-000714")
+                // because Solr will OR between
 
-                var queryList = trimmedLegacyContentIds.Select(id => $"escenic_id_t:\"{id}\"");
-                var query = string.Join(" OR ", queryList);
+                var queryList = trimmedLegacyContentIds.Select(id => $"\"{id}\"");
+                var joinedList = string.Join(" ", queryList);
+                var query = $"escenic_id_t:({joinedList})";
                 var solrQuery = new SolrQuery(query);
                 // Always look for Legacy ID in the Master index
-                var results = await _solrAllContent.QueryAsync(solrQuery, SolrConfig.StandardQueryOptions);
+                var results = await _solrAllContent_LegacyLookup.QueryAsync(solrQuery, SolrConfig.LegacyContentLookupQueryOptions);
                 var legacyContentResults = results.ConvertToLegacyContentLookupResults();
                 AddMissingLegacyContentIds(legacyContentResults, trimmedLegacyContentIds);
                 return legacyContentResults;

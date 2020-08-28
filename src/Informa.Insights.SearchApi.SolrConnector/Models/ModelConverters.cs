@@ -85,7 +85,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
             return contentResults;
         }
 
-        public static List<LegacyContentLookupResult> ConvertToLegacyContentLookupResults(this SolrQueryResults<AllContent> results)
+        public static List<LegacyContentLookupResult> ConvertToLegacyContentLookupResults(this SolrQueryResults<LegacyLookupContent> results)
         {
             var contentResults = results.Select(result =>
             new LegacyContentLookupResult()
