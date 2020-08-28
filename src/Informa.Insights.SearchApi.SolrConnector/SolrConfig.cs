@@ -1,8 +1,10 @@
-﻿using SolrNet;
+﻿using Informa.Insights.SearchApi.SolrConnector.Models;
+using SolrNet;
 using SolrNet.Commands.Parameters;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Threading;
 
 namespace Informa.Insights.SearchApi.SolrConnector
 {
@@ -44,6 +46,18 @@ namespace Informa.Insights.SearchApi.SolrConnector
                 return options;
             }
         }
+        public static QueryOptions LegacyContentLookupQueryOptions
+        {
+            get
+            {
+                var options = FilterToAssetFamily;
+
+                // We only need 3 fields
+                options.Fields = LegacyLookupContent.FieldList;
+
+                return options;
+            }
+        }
 
         /// <summary>
         /// Solr Query: _templatename:"Asset Family"
@@ -54,12 +68,12 @@ namespace Informa.Insights.SearchApi.SolrConnector
         /// Solr Query: _latestversion:true
         /// </summary>
         public static SolrQuery OnlyLatestVersion => new SolrQuery($"{SolrFieldNames.LatestVersion}:true");
-        
+
         /// <summary>
         /// Solr Query: *:*
         /// </summary>
         public static SolrQuery QueryEverything => new SolrQuery("*:*");
 
-        
+
     }
 }

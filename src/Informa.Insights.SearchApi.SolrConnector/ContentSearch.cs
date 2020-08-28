@@ -16,11 +16,15 @@ namespace Informa.Insights.SearchApi.SolrConnector
     {
         private readonly ISolrOperations<PublishedContent> _solrPublishedContent;
         private readonly ISolrOperations<AllContent> _solrAllContent;
+        private readonly ISolrOperations<LegacyLookupContent> _solrAllContent_LegacyLookup;
 
-        public ContentSearch(ISolrOperations<PublishedContent> solrPublishedContent, ISolrOperations<AllContent> solrAllContent)
+        public ContentSearch(ISolrOperations<PublishedContent> solrPublishedContent, 
+            ISolrOperations<AllContent> solrAllContent, 
+            ISolrOperations<LegacyLookupContent> solrAllContent_LegacyLookup)
         {
             _solrPublishedContent = solrPublishedContent;
             _solrAllContent = solrAllContent;
+            _solrAllContent_LegacyLookup = solrAllContent_LegacyLookup;
         }
 
 
@@ -274,7 +278,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
                 var query = $"escenic_id_t:({joinedList})";
                 var solrQuery = new SolrQuery(query);
                 // Always look for Legacy ID in the Master index
-                var results = await _solrAllContent.QueryAsync(solrQuery, SolrConfig.StandardQueryOptions);
+                var results = await _solrAllContent_LegacyLookup.QueryAsync(solrQuery, SolrConfig.LegacyContentLookupQueryOptions);
                 var legacyContentResults = results.ConvertToLegacyContentLookupResults();
                 AddMissingLegacyContentIds(legacyContentResults, trimmedLegacyContentIds);
                 return legacyContentResults;

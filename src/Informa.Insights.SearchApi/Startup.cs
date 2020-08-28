@@ -68,6 +68,7 @@ namespace Informa.Insights.SearchApi
             //services.AddSolrNet(AppSecrets.SolrBaseUri);
             services.AddSolrNet<PublishedContent>(AppSecrets.WebSolrBaseUri);
             services.AddSolrNet<AllContent>(AppSecrets.MasterSolrBaseUri);
+            services.AddSolrNet<LegacyLookupContent>(AppSecrets.MasterSolrBaseUri);
             
             // Entitlements needs to query the WEB index, not MASTER
             services.AddSolrNet<EntitlementContent>(AppSecrets.WebSolrBaseUri);
