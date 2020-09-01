@@ -49,7 +49,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
 
                 var solrQuery = SolrConfig.QueryEverything;
 
-                var queryOptions = SolrConfig.FilterToAssetFamily;
+                var queryOptions = SolrConfig.EntitlementQueryOptions;
 
                 var filterByAddonCodes = SolrConfig.FilterByAddonCodes(entitlementCodes);
                 queryOptions.FilterQueries.Add(filterByAddonCodes);

@@ -65,6 +65,12 @@ namespace Informa.Insights.SearchApi.Tests
             var serviceCollection = new ServiceCollection();
             serviceCollection.AddSolrNet<PublishedContent>(AppSecrets.WebSolrBaseUri);
             serviceCollection.AddSolrNet<AllContent>(AppSecrets.MasterSolrBaseUri);
+            
+            serviceCollection.AddSolrNet<PublishedUpdatableContent>(AppSecrets.WebSolrBaseUri);
+            serviceCollection.AddSolrNet<AllUpdatableContent>(AppSecrets.MasterSolrBaseUri);
+            
+            serviceCollection.AddSolrNet<BasicSearchContent>(AppSecrets.MasterSolrBaseUri);
+            serviceCollection.AddSolrNet<DeletedContent>(AppSecrets.MasterSolrBaseUri);
 
             serviceCollection.AddSolrNet<B2BIndexedContent>(AppSecrets.WebSolrBaseUri);
             serviceCollection.AddSolrNet<B2BAssetContent>(AppSecrets.WebSolrBaseUri);

@@ -25,6 +25,23 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         }
 
         /// <summary>
+        /// True if all the required fields are present.
+        /// </summary>
+        /// <returns></returns>
+        public static bool IsValidContent(this BasicSearchContent basicSearchContent)
+        {
+            // TODO: review this content
+            if (string.IsNullOrEmpty(basicSearchContent.ArticleNumber) ||
+                string.IsNullOrEmpty(basicSearchContent.TemplateName) ||
+                string.IsNullOrEmpty(basicSearchContent.Title))
+            {
+                Log.Warning($"Invalid Solr result. {basicSearchContent.GetJson()}");
+                return false;
+            }
+            return true;
+        }
+
+        /// <summary>
         /// True if all the required fields are present for a B2B result
         /// </summary>
         /// <returns></returns>

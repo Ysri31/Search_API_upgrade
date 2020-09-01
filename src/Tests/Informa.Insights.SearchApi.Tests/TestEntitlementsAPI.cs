@@ -26,7 +26,7 @@ namespace Informa.Insights.SearchApi.Tests
             InitializeTest();
         }
 
-
+        /*
         [TestMethod]
         public void SetupTraxContentWithAddOns()
         {
@@ -67,6 +67,6 @@ namespace Informa.Insights.SearchApi.Tests
             Assert.IsNotNull(result);
             Assert.IsTrue(result.Updated);
         }
-
+        */
     }
 }

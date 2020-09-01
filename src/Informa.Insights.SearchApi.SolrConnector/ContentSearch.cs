@@ -17,6 +17,8 @@ namespace Informa.Insights.SearchApi.SolrConnector
         private readonly ISolrOperations<PublishedContent> _solrPublishedContent;
         private readonly ISolrOperations<B2BIndexedContent> _solrPublishedContent_B2B;
         private readonly ISolrOperations<AllContent> _solrAllContent;
+        private readonly ISolrOperations<DeletedContent> _solrAllContent_Deleted;
+        private readonly ISolrOperations<BasicSearchContent> _solrAllContent_BasicSearch;
         private readonly ISolrOperations<LegacyLookupContent> _solrAllContent_LegacyLookup;
         private readonly ISolrOperations<LookupContent> _solrAllContent_Lookup;
         private readonly ISolrOperations<B2BAssetContent> _solrAllContent_B2BAssets;
@@ -26,7 +28,9 @@ namespace Informa.Insights.SearchApi.SolrConnector
             ISolrOperations<LegacyLookupContent> solrAllContent_LegacyLookup,
             ISolrOperations<LookupContent> solrAllContent_Lookup,
             ISolrOperations<B2BIndexedContent> solrPublishedContent_B2B,
-            ISolrOperations<B2BAssetContent> solrAllContent_B2BAssets)
+            ISolrOperations<B2BAssetContent> solrAllContent_B2BAssets,
+            ISolrOperations<BasicSearchContent> solrAllContent_BasicSearch,
+            ISolrOperations<DeletedContent> solrAllContent_Deleted)
         {
             _solrPublishedContent = solrPublishedContent;
             _solrAllContent = solrAllContent;
@@ -34,6 +38,8 @@ namespace Informa.Insights.SearchApi.SolrConnector
             _solrAllContent_Lookup = solrAllContent_Lookup;
             _solrPublishedContent_B2B = solrPublishedContent_B2B;
             _solrAllContent_B2BAssets = solrAllContent_B2BAssets;
+            _solrAllContent_BasicSearch = solrAllContent_BasicSearch;
+            _solrAllContent_Deleted = solrAllContent_Deleted;
         }
 
 
@@ -114,7 +120,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
             {
                 var trimmedQuery = id.Trim();
                 var q = new SolrQueryByField(SolrFieldNames.ContentId, trimmedQuery);
-                var results = await _solrAllContent.QueryAsync(q, SolrConfig.StandardQueryOptions);
+                var results = await _solrAllContent_BasicSearch.QueryAsync(q, SolrConfig.BasicSearchQueryOptions);
                 var contentResults = results.ConvertToContentResults();
                 return contentResults;
             }
@@ -163,21 +169,21 @@ namespace Informa.Insights.SearchApi.SolrConnector
             }
         }
 
-        /// <summary>
-        /// Sends the <paramref name="query"/> to Solr,
-        /// filters to only return Asset Families,
-        /// and converts to <see cref="ContentResult"/>.
-        /// </summary>
-        /// <param name="query"></param>
-        /// <returns></returns>
-        private async Task<List<ContentResult>> QuerySolrForPublishedContentResults(string query)
-        {
-            var solrQuery = new SolrQuery(query);
-            // Only looking for Asset Families - use filter query on template name
-            var results = await _solrPublishedContent.QueryAsync(solrQuery, SolrConfig.FilterToAssetFamily);
-            var contentResults = results.ConvertToContentResults();
-            return contentResults;
-        }
+        ///// <summary>
+        ///// Sends the <paramref name="query"/> to Solr,
+        ///// filters to only return Asset Families,
+        ///// and converts to <see cref="ContentResult"/>.
+        ///// </summary>
+        ///// <param name="query"></param>
+        ///// <returns></returns>
+        //private async Task<List<ContentResult>> QuerySolrForPublishedContentResults(string query)
+        //{
+        //    var solrQuery = new SolrQuery(query);
+        //    // Only looking for Asset Families - use filter query on template name
+        //    var results = await _solrPublishedContent.QueryAsync(solrQuery, SolrConfig.FilterToAssetFamily);
+        //    var contentResults = results.ConvertToContentResults();
+        //    return contentResults;
+        //}
 
         /// <summary>
         /// Sends the <paramref name="query"/> to Solr,
@@ -190,7 +196,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
         {
             var solrQuery = new SolrQuery(query);
             // Only looking for Asset Families - use filter query on template name
-            var results = await _solrAllContent.QueryAsync(solrQuery, SolrConfig.FilterToAssetFamily);
+            var results = await _solrAllContent_BasicSearch.QueryAsync(solrQuery, SolrConfig.BasicSearchQueryOptions);
             var contentResults = results.ConvertToContentResults();
             return contentResults;
         }
@@ -486,13 +492,13 @@ namespace Informa.Insights.SearchApi.SolrConnector
             var solrQuery = new SolrQuery(query);
 
             // Filter to only include Asset Family records
-            var queryOptions = SolrConfig.FilterToAssetFamily;
+            var queryOptions = SolrConfig.DeletedContentQueryOptions;
             // then filter to only the entitlements
             var filterByAddonCodes = SolrConfig.FilterByAddonCodes(entitlementCodes);
             queryOptions.FilterQueries.Add(filterByAddonCodes);
 
             // Check the MASTER content
-            var solrDeletedResults = await _solrAllContent.QueryAsync(solrQuery, queryOptions);
+            var solrDeletedResults = await _solrAllContent_Deleted.QueryAsync(solrQuery, queryOptions);
             var updatedContent = solrDeletedResults.ConvertToB2BDeletedContent();
             return updatedContent;
         }

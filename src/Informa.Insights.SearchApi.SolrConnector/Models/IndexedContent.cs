@@ -31,6 +31,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
     /// </summary>
     public abstract class IndexedContent
     {
+
         /// <summary>
         /// Sitecore ContentId
         /// </summary>

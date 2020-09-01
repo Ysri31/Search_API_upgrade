@@ -25,7 +25,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
         /// Standard Query Options.
         /// Return up to 1000 results.
         /// </summary>
-        public static QueryOptions StandardQueryOptions => new QueryOptions()
+        private static QueryOptions StandardQueryOptions => new QueryOptions()
         {
             Rows = 1000,
             FilterQueries = new List<ISolrQuery>()
@@ -38,7 +38,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
         /// Filter to only return Asset Families
         /// Return up to 1000 results.
         /// </summary>
-        public static QueryOptions FilterToAssetFamily
+        private static QueryOptions FilterToAssetFamily
         {
             get
             {
@@ -95,6 +95,58 @@ namespace Informa.Insights.SearchApi.SolrConnector
 
                 // We only need the B2B fields
                 options.Fields = B2BAssetContent.FieldList;
+
+                return options;
+            }
+        }
+
+        public static QueryOptions BasicSearchQueryOptions
+        {
+            get
+            {
+                var options = FilterToAssetFamily;
+
+                // We only need the returned fields
+                options.Fields = BasicSearchContent.FieldList;
+
+                return options;
+            }
+        }
+
+        public static QueryOptions DeletedContentQueryOptions
+        {
+            get
+            {
+                var options = FilterToAssetFamily;
+
+                // We only need the deleted fields
+                options.Fields = BasicSearchContent.FieldList;
+
+                return options;
+            }
+        }
+
+        public static QueryOptions EntitlementQueryOptions
+        {
+            get
+            {
+                var options = FilterToAssetFamily;
+
+                // We only need the entitlement fields
+                options.Fields = EntitlementContent.FieldList;
+
+                return options;
+            }
+        }
+
+        public static QueryOptions UpdatableContentQueryOptions
+        {
+            get
+            {
+                var options = FilterToAssetFamily;
+
+                // We only need the entitlement fields
+                options.Fields = UpdatableContent.FieldList;
 
                 return options;
             }

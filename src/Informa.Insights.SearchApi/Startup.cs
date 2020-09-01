@@ -70,6 +70,12 @@ namespace Informa.Insights.SearchApi
             // have something more specific.
             services.AddSolrNet<PublishedContent>(AppSecrets.WebSolrBaseUri);
             services.AddSolrNet<AllContent>(AppSecrets.MasterSolrBaseUri);
+            
+            services.AddSolrNet<PublishedUpdatableContent>(AppSecrets.WebSolrBaseUri);
+            services.AddSolrNet<AllUpdatableContent>(AppSecrets.MasterSolrBaseUri);
+            
+            services.AddSolrNet<BasicSearchContent>(AppSecrets.MasterSolrBaseUri);
+            services.AddSolrNet<DeletedContent>(AppSecrets.MasterSolrBaseUri);
 
             // B2B only looks at published content - use web index
             services.AddSolrNet<B2BIndexedContent>(AppSecrets.WebSolrBaseUri);

@@ -42,7 +42,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
             return contentResults;
         }
 
-        public static List<ContentResult> ConvertToContentResults(this SolrQueryResults<AllContent> results)
+        public static List<ContentResult> ConvertToContentResults(this SolrQueryResults<BasicSearchContent> results)
         {
             var contentResults = new List<ContentResult>();
             foreach (var result in results)
@@ -142,7 +142,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
             return contentResults;
         }
 
-        public static List<B2BDeletedContent> ConvertToB2BDeletedContent(this SolrQueryResults<AllContent> solrDeletedResults)
+        public static List<B2BDeletedContent> ConvertToB2BDeletedContent(this SolrQueryResults<DeletedContent> solrDeletedResults)
         {
             if (solrDeletedResults == null || !solrDeletedResults.Any())
             {
