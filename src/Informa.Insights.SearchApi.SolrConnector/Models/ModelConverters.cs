@@ -24,7 +24,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
                         //Solr Authors could be empty, and would then be null. Only need 1st author
                         Author = result.Authors?.FirstOrDefault(),
                         ContentId = result.ArticleNumber,
-                        ContentType = result.TemplateName,
+                        ContentType = result.ContentType, // NOTE: Was previously returning result.TemplateName,
                         //Subtitle = result.Subtitle,
                         Title = result.Title,
 
