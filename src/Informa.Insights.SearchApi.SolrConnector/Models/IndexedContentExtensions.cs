@@ -11,23 +11,6 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         /// True if all the required fields are present.
         /// </summary>
         /// <returns></returns>
-        public static bool IsValidContent(this IndexedContent indexedContent)
-        {
-            // TODO: review this content
-            if (string.IsNullOrEmpty(indexedContent.ArticleNumber) ||
-                string.IsNullOrEmpty(indexedContent.TemplateName) ||
-                string.IsNullOrEmpty(indexedContent.Title))
-            {
-                Log.Warning($"Invalid Solr result. {indexedContent.GetJson()}");
-                return false;
-            }
-            return true;
-        }
-
-        /// <summary>
-        /// True if all the required fields are present.
-        /// </summary>
-        /// <returns></returns>
         public static bool IsValidContent(this BasicSearchContent basicSearchContent)
         {
             // TODO: review this content

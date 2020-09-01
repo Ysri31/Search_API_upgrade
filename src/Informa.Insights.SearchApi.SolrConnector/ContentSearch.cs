@@ -14,26 +14,20 @@ namespace Informa.Insights.SearchApi.SolrConnector
 {
     public class ContentSearch
     {
-        private readonly ISolrOperations<PublishedContent> _solrPublishedContent;
         private readonly ISolrOperations<B2BIndexedContent> _solrPublishedContent_B2B;
-        private readonly ISolrOperations<AllContent> _solrAllContent;
         private readonly ISolrOperations<DeletedContent> _solrAllContent_Deleted;
         private readonly ISolrOperations<BasicSearchContent> _solrAllContent_BasicSearch;
         private readonly ISolrOperations<LegacyLookupContent> _solrAllContent_LegacyLookup;
         private readonly ISolrOperations<LookupContent> _solrAllContent_Lookup;
         private readonly ISolrOperations<B2BAssetContent> _solrAllContent_B2BAssets;
 
-        public ContentSearch(ISolrOperations<PublishedContent> solrPublishedContent, 
-            ISolrOperations<AllContent> solrAllContent, 
-            ISolrOperations<LegacyLookupContent> solrAllContent_LegacyLookup,
+        public ContentSearch(ISolrOperations<LegacyLookupContent> solrAllContent_LegacyLookup,
             ISolrOperations<LookupContent> solrAllContent_Lookup,
             ISolrOperations<B2BIndexedContent> solrPublishedContent_B2B,
             ISolrOperations<B2BAssetContent> solrAllContent_B2BAssets,
             ISolrOperations<BasicSearchContent> solrAllContent_BasicSearch,
             ISolrOperations<DeletedContent> solrAllContent_Deleted)
         {
-            _solrPublishedContent = solrPublishedContent;
-            _solrAllContent = solrAllContent;
             _solrAllContent_LegacyLookup = solrAllContent_LegacyLookup;
             _solrAllContent_Lookup = solrAllContent_Lookup;
             _solrPublishedContent_B2B = solrPublishedContent_B2B;
@@ -49,7 +43,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
         {
             try
             {
-                var response = await _solrPublishedContent.PingAsync();
+                var response = await _solrAllContent_BasicSearch.PingAsync();
                 if (response.Status == 0)
                 {
                     return new Tuple<bool, string>(true, $"OK QTime={response.QTime} ms");

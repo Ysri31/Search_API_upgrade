@@ -12,36 +12,6 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
 {
     public static class ModelConverters
     {
-        public static List<ContentResult> ConvertToContentResults(this SolrQueryResults<PublishedContent> results)
-        {
-            var contentResults = new List<ContentResult>();
-            foreach (var result in results)
-            {
-                if (result.IsValidContent())
-                {
-                    contentResults.Add(new ContentResult()
-                    {
-                        //Solr Authors could be empty, and would then be null. Only need 1st author
-                        Author = result.Authors?.FirstOrDefault(),
-                        ContentId = result.ArticleNumber,
-                        ContentType = result.TemplateName,
-                        //Subtitle = result.Subtitle,
-                        Title = result.Title,
-
-                        //Name = result.Name,
-                        //GUID = result.Group,
-                        //Code = result.ArticleNumber,
-                        //Status = result.WorkflowState
-                    });
-                }
-                else
-                {
-                    Serilog.Log.Debug($"Skipping content: {result}");
-                }
-            }
-            return contentResults;
-        }
-
         public static List<ContentResult> ConvertToContentResults(this SolrQueryResults<BasicSearchContent> results)
         {
             var contentResults = new List<ContentResult>();

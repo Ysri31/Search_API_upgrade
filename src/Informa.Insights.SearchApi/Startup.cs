@@ -66,11 +66,6 @@ namespace Informa.Insights.SearchApi
             services.AddAntiforgery();
             services.AddSingleton(AppSecrets);
             
-            // The PublishedContent and AllContent should only be used if we don't
-            // have something more specific.
-            services.AddSolrNet<PublishedContent>(AppSecrets.WebSolrBaseUri);
-            services.AddSolrNet<AllContent>(AppSecrets.MasterSolrBaseUri);
-            
             services.AddSolrNet<PublishedUpdatableContent>(AppSecrets.WebSolrBaseUri);
             services.AddSolrNet<AllUpdatableContent>(AppSecrets.MasterSolrBaseUri);
             
