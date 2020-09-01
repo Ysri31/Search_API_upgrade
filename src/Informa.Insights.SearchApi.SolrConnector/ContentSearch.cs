@@ -17,14 +17,17 @@ namespace Informa.Insights.SearchApi.SolrConnector
         private readonly ISolrOperations<PublishedContent> _solrPublishedContent;
         private readonly ISolrOperations<AllContent> _solrAllContent;
         private readonly ISolrOperations<LegacyLookupContent> _solrAllContent_LegacyLookup;
+        private readonly ISolrOperations<LookupContent> _solrAllContent_Lookup;
 
         public ContentSearch(ISolrOperations<PublishedContent> solrPublishedContent, 
             ISolrOperations<AllContent> solrAllContent, 
-            ISolrOperations<LegacyLookupContent> solrAllContent_LegacyLookup)
+            ISolrOperations<LegacyLookupContent> solrAllContent_LegacyLookup,
+            ISolrOperations<LookupContent> solrAllContent_Lookup)
         {
             _solrPublishedContent = solrPublishedContent;
             _solrAllContent = solrAllContent;
             _solrAllContent_LegacyLookup = solrAllContent_LegacyLookup;
+            _solrAllContent_Lookup = solrAllContent_Lookup;
         }
 
 
@@ -198,19 +201,33 @@ namespace Informa.Insights.SearchApi.SolrConnector
         public async Task<List<ContentLookupResult>> LookupContentByIds(List<string> contentIds)
         {
             // Must search for something
-            if (contentIds == null || !contentIds.Any())
+            if (contentIds == null)
+            {
+                return new List<ContentLookupResult>();
+            }
+
+            // clean up the input
+            var trimmedContentIds = contentIds?.Select(s => s.Trim()).Where(s => !string.IsNullOrEmpty(s));
+            if (!trimmedContentIds.Any())
             {
                 return new List<ContentLookupResult>();
             }
 
             try
             {
-                var queryList = contentIds.Select(id => $"{SolrFieldNames.ContentId}:{id.Trim()}");
-                var query = string.Join(" OR ", queryList);
+                // OLD was
+                // article_number_t:"OM123456" OR article_number_t:"OM222222"
+                // NEW is
+                // article_number_t:("OM123456" "OM222222")
+                // because Solr will OR between
+                var queryList = trimmedContentIds.Select(id => $"\"{id}\"");
+                var joinedList = string.Join(" ", queryList);
+                var query = $"{SolrFieldNames.ContentId}:({joinedList})";
+
                 var solrQuery = new SolrQuery(query);
-                var results = await _solrAllContent.QueryAsync(solrQuery, SolrConfig.StandardQueryOptions);
+                var results = await _solrAllContent_Lookup.QueryAsync(solrQuery, SolrConfig.ContentLookupQueryOptions);
                 var contentResults = results.ConvertToContentLookupResults();
-                AddMissingContentIds(contentResults, contentIds);
+                AddMissingContentIds(contentResults, trimmedContentIds);
                 return contentResults;
             }
             catch (SolrConnectionException solrEx)
@@ -232,7 +249,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
         /// </summary>
         /// <param name="contentResults"></param>
         /// <param name="contentIds"></param>
-        private void AddMissingContentIds(List<ContentLookupResult> contentResults, List<string> contentIds)
+        private void AddMissingContentIds(List<ContentLookupResult> contentResults, IEnumerable<string> contentIds)
         {
             // extract the found ContentIds
             var foundIds = contentResults.Select(a => a.ContentId).Distinct().ToList();
@@ -275,7 +292,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
 
                 var queryList = trimmedLegacyContentIds.Select(id => $"\"{id}\"");
                 var joinedList = string.Join(" ", queryList);
-                var query = $"escenic_id_t:({joinedList})";
+                var query = $"{SolrFieldNames.LegacyContentId}:({joinedList})";
                 var solrQuery = new SolrQuery(query);
                 // Always look for Legacy ID in the Master index
                 var results = await _solrAllContent_LegacyLookup.QueryAsync(solrQuery, SolrConfig.LegacyContentLookupQueryOptions);

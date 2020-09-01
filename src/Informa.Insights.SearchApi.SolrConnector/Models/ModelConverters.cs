@@ -72,7 +72,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
             return contentResults;
         }
 
-        public static List<ContentLookupResult> ConvertToContentLookupResults(this SolrQueryResults<AllContent> results)
+        public static List<ContentLookupResult> ConvertToContentLookupResults(this SolrQueryResults<LookupContent> results)
         {
             var contentResults = results.Select(result =>
             new ContentLookupResult()

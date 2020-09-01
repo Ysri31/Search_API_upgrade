@@ -59,6 +59,19 @@ namespace Informa.Insights.SearchApi.SolrConnector
             }
         }
 
+        public static QueryOptions ContentLookupQueryOptions
+        {
+            get
+            {
+                var options = FilterToAssetFamily;
+
+                // We only need 2 fields
+                options.Fields = LookupContent.FieldList;
+
+                return options;
+            }
+        }
+
         /// <summary>
         /// Solr Query: _templatename:"Asset Family"
         /// </summary>
