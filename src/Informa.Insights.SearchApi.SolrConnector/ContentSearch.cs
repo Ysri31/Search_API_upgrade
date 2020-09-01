@@ -15,19 +15,25 @@ namespace Informa.Insights.SearchApi.SolrConnector
     public class ContentSearch
     {
         private readonly ISolrOperations<PublishedContent> _solrPublishedContent;
+        private readonly ISolrOperations<B2BIndexedContent> _solrPublishedContent_B2B;
         private readonly ISolrOperations<AllContent> _solrAllContent;
         private readonly ISolrOperations<LegacyLookupContent> _solrAllContent_LegacyLookup;
         private readonly ISolrOperations<LookupContent> _solrAllContent_Lookup;
+        private readonly ISolrOperations<B2BAssetContent> _solrAllContent_B2BAssets;
 
         public ContentSearch(ISolrOperations<PublishedContent> solrPublishedContent, 
             ISolrOperations<AllContent> solrAllContent, 
             ISolrOperations<LegacyLookupContent> solrAllContent_LegacyLookup,
-            ISolrOperations<LookupContent> solrAllContent_Lookup)
+            ISolrOperations<LookupContent> solrAllContent_Lookup,
+            ISolrOperations<B2BIndexedContent> solrPublishedContent_B2B,
+            ISolrOperations<B2BAssetContent> solrAllContent_B2BAssets)
         {
             _solrPublishedContent = solrPublishedContent;
             _solrAllContent = solrAllContent;
             _solrAllContent_LegacyLookup = solrAllContent_LegacyLookup;
             _solrAllContent_Lookup = solrAllContent_Lookup;
+            _solrPublishedContent_B2B = solrPublishedContent_B2B;
+            _solrAllContent_B2BAssets = solrAllContent_B2BAssets;
         }
 
 
@@ -63,6 +69,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
         /// </summary>
         /// <param name="searchQuery"></param>
         /// <returns></returns>
+        [Obsolete("Use QueryAllContentById or QueryAllContentByTitle instead", true)]
         public async Task<List<ContentResult>> QueryAllContent(string searchQuery)
         {
             // Must search for something
@@ -353,13 +360,12 @@ namespace Informa.Insights.SearchApi.SolrConnector
                 var query = $"{SolrFieldNames.ContentId}:{contentId.Trim()}";
                 var solrQuery = new SolrQuery(query);
                 // Filter to only include Asset Family records
-                var queryOptions = SolrConfig.FilterToAssetFamily;
+                var queryOptions = SolrConfig.B2BAssetQueryOptions;
 
-                // Need to OR individual queries
-                var addonQueries = string.Join(" OR ", entitlementCodes.Select(code => $"{SolrFieldNames.AddonCodes}:({code})"));
-                queryOptions.FilterQueries.Add(new SolrQuery(addonQueries));
+                var filterByAddonCodes = SolrConfig.FilterByAddonCodes(entitlementCodes);
+                queryOptions.FilterQueries.Add(filterByAddonCodes);
 
-                var results = await _solrAllContent.QueryAsync(solrQuery, queryOptions);
+                var results = await _solrAllContent_B2BAssets.QueryAsync(solrQuery, queryOptions);
                 var searchResults = results.ConvertToB2BContentAssetResults();
                 return searchResults;
             }
@@ -459,23 +465,18 @@ namespace Informa.Insights.SearchApi.SolrConnector
             var solrQuery = new SolrQuery(query);
 
             // Filter to only include Asset Family records
-            var queryOptions = SolrConfig.FilterToAssetFamily;
-            
-            // then filter to only the entitlements
-            
-            //var addOnCodes = string.Join(", ", entitlementCodes.Select(code => $"'{code}'"));
-            // q=*:*&fq=addon_code_sm:('Code1', 'Code2')
-            // NOTE: the above sample does not do an OR join. If an asset has ["Code1", "Code3"] it will not be found
-            // Need to OR individual queries
-            var addonQueries = string.Join(" OR ", entitlementCodes.Select(code => $"{SolrFieldNames.AddonCodes}:({code})"));
-            //queryOptions.FilterQueries.Add(new SolrQuery($"addon_code_sm:({addOnCodes})"));
-            queryOptions.FilterQueries.Add(new SolrQuery(addonQueries));
+            var queryOptions = SolrConfig.B2BQueryOptions;
 
-            var solrUpdatedResults = await _solrPublishedContent.QueryAsync(solrQuery, queryOptions);
+            // then filter to only the entitlements
+            var filterByAddonCodes = SolrConfig.FilterByAddonCodes(entitlementCodes);
+            queryOptions.FilterQueries.Add(filterByAddonCodes);
+
+            var solrUpdatedResults = await _solrPublishedContent_B2B.QueryAsync(solrQuery, queryOptions);
             var updatedContent = solrUpdatedResults.ConvertToB2BUpdatedContent();
             return updatedContent;
         }
 
+        [Obsolete("This was not a reliable method for finding deleted content (because it may no longer exist).")]
         private async Task<List<B2BDeletedContent>> QuerySolrForDeletedB2BContent(IEnumerable<string> entitlementCodes, 
             List<string> deletedContentIds)
         {
@@ -487,8 +488,8 @@ namespace Informa.Insights.SearchApi.SolrConnector
             // Filter to only include Asset Family records
             var queryOptions = SolrConfig.FilterToAssetFamily;
             // then filter to only the entitlements
-            var addonQueries = string.Join(" OR ", entitlementCodes.Select(code => $"{SolrFieldNames.AddonCodes}:({code})"));
-            queryOptions.FilterQueries.Add(new SolrQuery(addonQueries));
+            var filterByAddonCodes = SolrConfig.FilterByAddonCodes(entitlementCodes);
+            queryOptions.FilterQueries.Add(filterByAddonCodes);
 
             // Check the MASTER content
             var solrDeletedResults = await _solrAllContent.QueryAsync(solrQuery, queryOptions);

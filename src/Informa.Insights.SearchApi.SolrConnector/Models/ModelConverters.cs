@@ -99,7 +99,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
             return contentResults;
         }
 
-        public static List<B2BUpdatedContent> ConvertToB2BUpdatedContent(this SolrQueryResults<PublishedContent> results)
+        public static List<B2BUpdatedContent> ConvertToB2BUpdatedContent(this SolrQueryResults<B2BIndexedContent> results)
         {
             var contentResults = new List<B2BUpdatedContent>();
             foreach (var result in results)
@@ -121,9 +121,9 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
                         ServiceAreas = ParseServiceAreas(result.ServiceAreasAndProducts),
                         FranceTelecomFacets = result.FranceTelecomFacets ?? new List<string>(),
                         Assets = GetAssets(result.AssetsJson),
-                        IsParentArticle = result.IsParentArticle,
-                        TempEntitlementCodes = result.TempEntitlementCodes,
-                        Keywords = result.Keywords ?? new List<string>(),
+                        //IsParentArticle = result.IsParentArticle,
+                        //TempEntitlementCodes = result.TempEntitlementCodes,
+                        //Keywords = result.Keywords ?? new List<string>(),
                         ModifiedDate = result.ModifiedDate.ToISO8601_YYYYMMDD(),
                         TemplateName = result.TemplateName,
                         UpdateDate = result.UpdateDate.ToISO8601_YYYYMMDD(),
@@ -159,12 +159,12 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
             return deletedContent;
         }
 
-        public static List<B2BContentAssetResult> ConvertToB2BContentAssetResults(this SolrQueryResults<AllContent> results)
+        public static List<B2BContentAssetResult> ConvertToB2BContentAssetResults(this SolrQueryResults<B2BAssetContent> results)
         {
             var contentAssetResults = new List<B2BContentAssetResult>();
             foreach (var result in results)
             {
-                if (result.IsValidB2BContent())
+                if (result.IsValidB2BAssetContent())
                 {
                     contentAssetResults.Add(new B2BContentAssetResult()
                     {

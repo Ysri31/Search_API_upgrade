@@ -65,9 +65,16 @@ namespace Informa.Insights.SearchApi
         {
             services.AddAntiforgery();
             services.AddSingleton(AppSecrets);
-            //services.AddSolrNet(AppSecrets.SolrBaseUri);
+            
+            // The PublishedContent and AllContent should only be used if we don't
+            // have something more specific.
             services.AddSolrNet<PublishedContent>(AppSecrets.WebSolrBaseUri);
             services.AddSolrNet<AllContent>(AppSecrets.MasterSolrBaseUri);
+
+            // B2B only looks at published content - use web index
+            services.AddSolrNet<B2BIndexedContent>(AppSecrets.WebSolrBaseUri);
+            services.AddSolrNet<B2BAssetContent>(AppSecrets.WebSolrBaseUri);
+
             services.AddSolrNet<LegacyLookupContent>(AppSecrets.MasterSolrBaseUri);
             services.AddSolrNet<LookupContent>(AppSecrets.MasterSolrBaseUri);
             

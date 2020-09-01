@@ -3,6 +3,7 @@ using SolrNet;
 using SolrNet.Commands.Parameters;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using System.Threading;
 
@@ -46,6 +47,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
                 return options;
             }
         }
+
         public static QueryOptions LegacyContentLookupQueryOptions
         {
             get
@@ -72,6 +74,32 @@ namespace Informa.Insights.SearchApi.SolrConnector
             }
         }
 
+        public static QueryOptions B2BQueryOptions
+        {
+            get
+            {
+                var options = FilterToAssetFamily;
+
+                // We only need the B2B fields
+                options.Fields = B2BIndexedContent.FieldList;
+
+                return options;
+            }
+        }
+
+        public static QueryOptions B2BAssetQueryOptions
+        {
+            get
+            {
+                var options = FilterToAssetFamily;
+
+                // We only need the B2B fields
+                options.Fields = B2BAssetContent.FieldList;
+
+                return options;
+            }
+        }
+
         /// <summary>
         /// Solr Query: _templatename:"Asset Family"
         /// </summary>
@@ -87,6 +115,20 @@ namespace Informa.Insights.SearchApi.SolrConnector
         /// </summary>
         public static SolrQuery QueryEverything => new SolrQuery("*:*");
 
+        /// <summary>
+        /// Solr Query: addon_code_sm:(code1 code2)
+        /// </summary>
+        /// <param name="entitlementCodes"></param>
+        /// <returns></returns>
+        public static SolrQuery FilterByAddonCodes(IEnumerable<string> entitlementCodes)
+        {
+            // Need to OR individual queries
+            // A space creates an OR query in Solr. ", " would create an AND query.
+            var joinedCodes = string.Join(" ", entitlementCodes.Distinct());
+            var addonQueries = $"{SolrFieldNames.AddonCodes}:({joinedCodes})";
+            var filterByAddonCodes = new SolrQuery(addonQueries);
+            return filterByAddonCodes;
+        }
 
     }
 }

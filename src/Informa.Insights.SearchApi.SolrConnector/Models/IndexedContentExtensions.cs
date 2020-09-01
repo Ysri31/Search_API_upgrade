@@ -28,7 +28,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         /// True if all the required fields are present for a B2B result
         /// </summary>
         /// <returns></returns>
-        public static bool IsValidB2BContent(this IndexedContent indexedContent)
+        public static bool IsValidB2BContent(this B2BIndexedContent indexedContent)
         {
             // TODO: review this content
             if (string.IsNullOrEmpty(indexedContent.ArticleNumber) ||
@@ -39,10 +39,26 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
             }
             return true;
         }
-
-        public static string GetJson(this IndexedContent indexedContent)
+        
+        /// <summary>
+        /// True if all the required fields are present for a B2B result
+        /// </summary>
+        /// <returns></returns>
+        public static bool IsValidB2BAssetContent(this B2BAssetContent indexedContent)
         {
-            var json = JsonConvert.SerializeObject(indexedContent);
+            // TODO: review this content
+            if (string.IsNullOrEmpty(indexedContent.ArticleNumber) ||
+                string.IsNullOrEmpty(indexedContent.AssetsJson))
+            {
+                Log.Warning($"Invalid Solr result. {indexedContent.GetJson()}");
+                return false;
+            }
+            return true;
+        }
+
+        public static string GetJson(this object obj)
+        {
+            var json = JsonConvert.SerializeObject(obj);
             return json;
         }
     }

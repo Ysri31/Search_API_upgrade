@@ -155,7 +155,7 @@ namespace Informa.Insights.SearchApi.Controllers
         {
             try
             {
-                var searchResults = await _solrContentSearch.QueryAllContent("test");
+                var searchResults = await _solrContentSearch.QueryAllContentByTitle("smart");
                 return searchResults != null;
             }
             catch (Exception ex)

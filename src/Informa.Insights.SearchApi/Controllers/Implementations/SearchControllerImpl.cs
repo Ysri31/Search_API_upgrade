@@ -108,6 +108,7 @@ namespace Informa.Insights.SearchApi.Controllers.Implementations
         /// </summary>
         /// <param name="searchQuery"></param>
         /// <returns></returns>
+        [Obsolete("Use SearchSolrByContentId or SearchSolrByTitle", true)]
         private async Task<ContentQueryResponse> SearchSolr(string searchQuery)
         {
             try
