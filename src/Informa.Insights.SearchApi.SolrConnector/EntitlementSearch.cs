@@ -49,10 +49,10 @@ namespace Informa.Insights.SearchApi.SolrConnector
 
                 var solrQuery = SolrConfig.QueryEverything;
 
-                var queryOptions = SolrConfig.FilterToAssetFamily;
+                var queryOptions = SolrConfig.EntitlementQueryOptions;
 
-                var addonQueries = string.Join(" OR ", entitlementCodes.Select(code => $"{SolrFieldNames.AddonCodes}:({code})"));
-                queryOptions.FilterQueries.Add(new SolrQuery(addonQueries));
+                var filterByAddonCodes = SolrConfig.FilterByAddonCodes(entitlementCodes);
+                queryOptions.FilterQueries.Add(filterByAddonCodes);
 
                 var results = await _solrPublishedContent.QueryAsync(query, queryOptions);
 

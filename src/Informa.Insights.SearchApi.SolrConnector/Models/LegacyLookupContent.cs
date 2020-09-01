@@ -5,6 +5,9 @@ using System.Linq;
 
 namespace Informa.Insights.SearchApi.SolrConnector.Models
 {
+    /// <summary>
+    /// Solr DTO for looking up content by Legacy ID
+    /// </summary>
     public class LegacyLookupContent
     {
         /// <summary>

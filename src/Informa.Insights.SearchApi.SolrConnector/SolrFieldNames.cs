@@ -23,22 +23,26 @@
 
         public const string ContentType = "facetcontenttype_s";
 
+        // Not needed - this can be removed
         public const string Creator = "_creator";
 
         public const string ExternalAppNames = "externalappname_sm";
 
         public const string FranceTelecomFacets = "facetfrancetelecom_sm";
 
+        // Guid - not needed?
         public const string Group = "_group";
 
         public const string HotTopics = "facethottopics_sm";
 
+        // Can be removed
         public const string IsParentArticle = "isparentarticle_b";
 
         public const string LatestVersion = "_latestversion";
 
         public const string LegacyContentId = "escenic_id_t";
 
+        // Not used
         public const string ModifiedDate = "modified_date_tdt";
 
         public const string Name = "_name";
@@ -58,6 +62,7 @@
 
         public const string ProductTypes = "facetproducttype_sm";
 
+        // Not used? All 
         public const string PublishedDate = "actual_publish_date_tdt";
 
         public const string Regions = "facetregions_sm";
@@ -72,6 +77,7 @@
 
         public const string Title = "title_t";
 
+        // Only needed when saving an update to Solr
         public const string UniqueId = "_uniqueid";
 
         public const string UpdateDate = "__smallupdateddate_tdt";

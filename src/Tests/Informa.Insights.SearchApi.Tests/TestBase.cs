@@ -63,8 +63,22 @@ namespace Informa.Insights.SearchApi.Tests
             AppSecrets = AppSecrets.Initialize(Configuration);
 
             var serviceCollection = new ServiceCollection();
-            serviceCollection.AddSolrNet<PublishedContent>(AppSecrets.WebSolrBaseUri);
-            serviceCollection.AddSolrNet<AllContent>(AppSecrets.MasterSolrBaseUri);
+            
+            serviceCollection.AddSolrNet<PublishedUpdatableContent>(AppSecrets.WebSolrBaseUri);
+            serviceCollection.AddSolrNet<AllUpdatableContent>(AppSecrets.MasterSolrBaseUri);
+            
+            serviceCollection.AddSolrNet<BasicSearchContent>(AppSecrets.MasterSolrBaseUri);
+            serviceCollection.AddSolrNet<DeletedContent>(AppSecrets.MasterSolrBaseUri);
+
+            serviceCollection.AddSolrNet<B2BIndexedContent>(AppSecrets.WebSolrBaseUri);
+            serviceCollection.AddSolrNet<B2BAssetContent>(AppSecrets.WebSolrBaseUri);
+
+            serviceCollection.AddSolrNet<LegacyLookupContent>(AppSecrets.MasterSolrBaseUri);
+            serviceCollection.AddSolrNet<LookupContent>(AppSecrets.MasterSolrBaseUri);
+
+            // Entitlements needs to query the WEB index, not MASTER
+            serviceCollection.AddSolrNet<EntitlementContent>(AppSecrets.WebSolrBaseUri);
+
             serviceCollection.AddSingleton<ContentSearch>();
             serviceCollection.AddSingleton<ContentUpdater>();
             serviceCollection.AddSingleton<ISitecoreService, SitecoreService>();

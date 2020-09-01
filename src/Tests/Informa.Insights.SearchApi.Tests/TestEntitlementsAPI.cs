@@ -26,7 +26,7 @@ namespace Informa.Insights.SearchApi.Tests
             InitializeTest();
         }
 
-
+        /*
         [TestMethod]
         public void SetupTraxContentWithAddOns()
         {
@@ -60,14 +60,13 @@ namespace Informa.Insights.SearchApi.Tests
             ExternalAppAsset externalAppAsset = new ExternalAppAsset()
             {
                 ExternalAppName = externalAppName,
-                ExternalAppUrlTemplate = "https://technology.informa.com/Trax?dsid=",
-                ExternalAppID = "148296"
+                Url = "https://technology.informa.com/Trax?dsid=148296"
             };
 
             var result = contentUpdater.UpdateContentExternalApps(contentId, externalAppName, externalAppAsset).Result;
             Assert.IsNotNull(result);
             Assert.IsTrue(result.Updated);
         }
-
+        */
     }
 }

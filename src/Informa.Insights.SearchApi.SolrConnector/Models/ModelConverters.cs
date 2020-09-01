@@ -12,7 +12,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
 {
     public static class ModelConverters
     {
-        public static List<ContentResult> ConvertToContentResults(this SolrQueryResults<PublishedContent> results)
+        public static List<ContentResult> ConvertToContentResults(this SolrQueryResults<BasicSearchContent> results)
         {
             var contentResults = new List<ContentResult>();
             foreach (var result in results)
@@ -24,7 +24,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
                         //Solr Authors could be empty, and would then be null. Only need 1st author
                         Author = result.Authors?.FirstOrDefault(),
                         ContentId = result.ArticleNumber,
-                        ContentType = result.TemplateName,
+                        ContentType = result.ContentType, // NOTE: Was previously returning result.TemplateName,
                         //Subtitle = result.Subtitle,
                         Title = result.Title,
 
@@ -42,37 +42,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
             return contentResults;
         }
 
-        public static List<ContentResult> ConvertToContentResults(this SolrQueryResults<AllContent> results)
-        {
-            var contentResults = new List<ContentResult>();
-            foreach (var result in results)
-            {
-                if (result.IsValidContent())
-                {
-                    contentResults.Add(new ContentResult()
-                    {
-                        //Solr Authors could be empty, and would then be null. Only need 1st author
-                        Author = result.Authors?.FirstOrDefault(),
-                        ContentId = result.ArticleNumber,
-                        ContentType = result.TemplateName,
-                        //Subtitle = result.Subtitle,
-                        Title = result.Title,
-
-                        //Name = result.Name,
-                        //GUID = result.Group,
-                        //Code = result.ArticleNumber,
-                        //Status = result.WorkflowState
-                    });
-                }
-                else
-                {
-                    Serilog.Log.Debug($"Skipping content: {result}");
-                }
-            }
-            return contentResults;
-        }
-
-        public static List<ContentLookupResult> ConvertToContentLookupResults(this SolrQueryResults<AllContent> results)
+        public static List<ContentLookupResult> ConvertToContentLookupResults(this SolrQueryResults<LookupContent> results)
         {
             var contentResults = results.Select(result =>
             new ContentLookupResult()
@@ -99,7 +69,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
             return contentResults;
         }
 
-        public static List<B2BUpdatedContent> ConvertToB2BUpdatedContent(this SolrQueryResults<PublishedContent> results)
+        public static List<B2BUpdatedContent> ConvertToB2BUpdatedContent(this SolrQueryResults<B2BIndexedContent> results)
         {
             var contentResults = new List<B2BUpdatedContent>();
             foreach (var result in results)
@@ -121,9 +91,9 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
                         ServiceAreas = ParseServiceAreas(result.ServiceAreasAndProducts),
                         FranceTelecomFacets = result.FranceTelecomFacets ?? new List<string>(),
                         Assets = GetAssets(result.AssetsJson),
-                        IsParentArticle = result.IsParentArticle,
-                        TempEntitlementCodes = result.TempEntitlementCodes,
-                        Keywords = result.Keywords ?? new List<string>(),
+                        //IsParentArticle = result.IsParentArticle,
+                        //TempEntitlementCodes = result.TempEntitlementCodes,
+                        //Keywords = result.Keywords ?? new List<string>(),
                         ModifiedDate = result.ModifiedDate.ToISO8601_YYYYMMDD(),
                         TemplateName = result.TemplateName,
                         UpdateDate = result.UpdateDate.ToISO8601_YYYYMMDD(),
@@ -142,7 +112,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
             return contentResults;
         }
 
-        public static List<B2BDeletedContent> ConvertToB2BDeletedContent(this SolrQueryResults<AllContent> solrDeletedResults)
+        public static List<B2BDeletedContent> ConvertToB2BDeletedContent(this SolrQueryResults<DeletedContent> solrDeletedResults)
         {
             if (solrDeletedResults == null || !solrDeletedResults.Any())
             {
@@ -159,12 +129,12 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
             return deletedContent;
         }
 
-        public static List<B2BContentAssetResult> ConvertToB2BContentAssetResults(this SolrQueryResults<AllContent> results)
+        public static List<B2BContentAssetResult> ConvertToB2BContentAssetResults(this SolrQueryResults<B2BAssetContent> results)
         {
             var contentAssetResults = new List<B2BContentAssetResult>();
             foreach (var result in results)
             {
-                if (result.IsValidB2BContent())
+                if (result.IsValidB2BAssetContent())
                 {
                     contentAssetResults.Add(new B2BContentAssetResult()
                     {

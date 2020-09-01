@@ -14,10 +14,10 @@ namespace Informa.Insights.SearchApi.SolrConnector
 {
     public class ContentUpdater
     {
-        private readonly ISolrOperations<AllContent> _solrAllContent;
-        private readonly ISolrOperations<PublishedContent> _solrPublishedContent;
+        private readonly ISolrOperations<AllUpdatableContent> _solrAllContent;
+        private readonly ISolrOperations<PublishedUpdatableContent> _solrPublishedContent;
 
-        public ContentUpdater(ISolrOperations<AllContent> solrAllContent, ISolrOperations<PublishedContent> solrPublishedContent)
+        public ContentUpdater(ISolrOperations<AllUpdatableContent> solrAllContent, ISolrOperations<PublishedUpdatableContent> solrPublishedContent)
         {
             _solrAllContent = solrAllContent;
             _solrPublishedContent = solrPublishedContent;
@@ -103,6 +103,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
             return contentEntitlements;
         }
 
+        /*
         /// <summary>
         /// FOR TEST PURPOSES ONLY.
         /// I need to put some test data in for Trax and Forecaster
@@ -178,7 +179,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
 
         }
 
-
+        */
         #endregion
 
         #region Private helper methods
@@ -190,7 +191,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
         /// </summary>
         /// <param name="contentId"></param>
         /// <returns></returns>
-        private async Task<IEnumerable<AllContent>> LookupMasterSolrDocs(string contentId)
+        private async Task<IEnumerable<AllUpdatableContent>> LookupMasterSolrDocs(string contentId)
         {
             // Must search for something
             if (string.IsNullOrWhiteSpace(contentId))
@@ -202,7 +203,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
             {
                 var trimmedQuery = contentId.Trim();
                 var q = new SolrQueryByField(SolrFieldNames.ContentId, trimmedQuery);
-                var results = await _solrAllContent.QueryAsync(q, SolrConfig.StandardQueryOptions);
+                var results = await _solrAllContent.QueryAsync(q, SolrConfig.UpdatableContentQueryOptions);
 
                 return results;
             }
@@ -225,7 +226,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
         /// <param name="doc"></param>
         /// <param name="updateSpecs"></param>
         /// <returns></returns>
-        private async Task<bool> UpdateMasterDoc(AllContent doc, List<AtomicUpdateSpec> updateSpecs)
+        private async Task<bool> UpdateMasterDoc(AllUpdatableContent doc, List<AtomicUpdateSpec> updateSpecs)
         {
             var updateResult = await _solrAllContent.AtomicUpdateAsync(doc, updateSpecs);
             // If one doc is updated, say we updated the content
@@ -240,7 +241,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
         /// </summary>
         /// <param name="contentId"></param>
         /// <returns></returns>
-        private async Task<IEnumerable<PublishedContent>> LookupPublishedSolrDocs(string contentId)
+        private async Task<IEnumerable<PublishedUpdatableContent>> LookupPublishedSolrDocs(string contentId)
         {
             // Must search for something
             if (string.IsNullOrWhiteSpace(contentId))
@@ -252,7 +253,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
             {
                 var trimmedQuery = contentId.Trim();
                 var q = new SolrQueryByField(SolrFieldNames.ContentId, trimmedQuery);
-                var results = await _solrPublishedContent.QueryAsync(q, SolrConfig.StandardQueryOptions);
+                var results = await _solrPublishedContent.QueryAsync(q, SolrConfig.UpdatableContentQueryOptions);
 
                 return results;
             }
@@ -276,7 +277,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
         /// <param name="doc"></param>
         /// <param name="updateSpecs"></param>
         /// <returns></returns>
-        private async Task<bool> UpdatePublishedDoc(PublishedContent doc, List<AtomicUpdateSpec> updateSpecs)
+        private async Task<bool> UpdatePublishedDoc(PublishedUpdatableContent doc, List<AtomicUpdateSpec> updateSpecs)
         {
             var updateResult = await _solrPublishedContent.AtomicUpdateAsync(doc, updateSpecs);
             // If one doc is updated, say we updated the content
@@ -320,16 +321,10 @@ namespace Informa.Insights.SearchApi.SolrConnector
             return updateSpecs;
         }
 
-
-        /// <summary>
-        /// Formats the <paramref name="productCodes"/> and <paramref name="addOnCodes"/>
-        /// for a Solr Atomic Update that will SET both fields.
-        /// </summary>
-        /// <param name="productCodes"></param>
-        /// <param name="addOnCodes"></param>
-        /// <param name="doc"></param>
-        /// <returns></returns>
-        private static List<AtomicUpdateSpec> CreateExternalAppUpdateSpecs(string externalAppName, ExternalAppAsset externalAppAsset, IndexedContent doc)
+        /*
+        //FOR TEST PURPOSES ONLY.
+        // I need to put some test data in for Trax and Forecaster
+        private static List<AtomicUpdateSpec> CreateExternalAppUpdateSpecs(string externalAppName, ExternalAppAsset externalAppAsset, UpdatableContent doc)
         {
             var externalAppNames = doc.ExternalAppNames ?? new List<string>();
             if (!externalAppNames.Contains(externalAppName))
@@ -364,6 +359,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
             return updateSpecs;
         }
 
+        */
 
         #endregion
 

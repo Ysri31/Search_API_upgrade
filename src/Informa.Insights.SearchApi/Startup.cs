@@ -65,10 +65,19 @@ namespace Informa.Insights.SearchApi
         {
             services.AddAntiforgery();
             services.AddSingleton(AppSecrets);
-            //services.AddSolrNet(AppSecrets.SolrBaseUri);
-            services.AddSolrNet<PublishedContent>(AppSecrets.WebSolrBaseUri);
-            services.AddSolrNet<AllContent>(AppSecrets.MasterSolrBaseUri);
+            
+            services.AddSolrNet<PublishedUpdatableContent>(AppSecrets.WebSolrBaseUri);
+            services.AddSolrNet<AllUpdatableContent>(AppSecrets.MasterSolrBaseUri);
+            
+            services.AddSolrNet<BasicSearchContent>(AppSecrets.MasterSolrBaseUri);
+            services.AddSolrNet<DeletedContent>(AppSecrets.MasterSolrBaseUri);
+
+            // B2B only looks at published content - use web index
+            services.AddSolrNet<B2BIndexedContent>(AppSecrets.WebSolrBaseUri);
+            services.AddSolrNet<B2BAssetContent>(AppSecrets.WebSolrBaseUri);
+
             services.AddSolrNet<LegacyLookupContent>(AppSecrets.MasterSolrBaseUri);
+            services.AddSolrNet<LookupContent>(AppSecrets.MasterSolrBaseUri);
             
             // Entitlements needs to query the WEB index, not MASTER
             services.AddSolrNet<EntitlementContent>(AppSecrets.WebSolrBaseUri);
