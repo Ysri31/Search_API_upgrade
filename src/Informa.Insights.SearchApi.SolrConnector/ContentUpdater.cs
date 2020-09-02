@@ -62,6 +62,15 @@ namespace Informa.Insights.SearchApi.SolrConnector
                         Log.Error(ex, $"Failed to update Solr doc. {ex.Message}");
                     }
                 }
+                try
+                {
+                    // Do one commit after all the changes are submitted
+                    await _solrPublishedContent.CommitAsync();
+                }
+                catch (Exception ex)
+                {
+                    Log.Error(ex, $"Failed to commit Solr updates. {ex.Message}");
+                }
             }
 
             if (masterDocs != null)
@@ -77,6 +86,15 @@ namespace Informa.Insights.SearchApi.SolrConnector
                     {
                         Log.Error(ex, $"Failed to update Solr doc. {ex.Message}");
                     }
+                }
+                try
+                {
+                    // Do one commit after all the changes are submitted
+                    await _solrAllContent.CommitAsync();
+                }
+                catch (Exception ex)
+                {
+                    Log.Error(ex, $"Failed to commit Solr updates. {ex.Message}");
                 }
             }
 
@@ -228,7 +246,12 @@ namespace Informa.Insights.SearchApi.SolrConnector
         /// <returns></returns>
         private async Task<bool> UpdateMasterDoc(AllUpdatableContent doc, List<AtomicUpdateSpec> updateSpecs)
         {
-            var updateResult = await _solrAllContent.AtomicUpdateAsync(doc, updateSpecs);
+            var parameters = new AtomicUpdateParameters()
+            {
+                CommitWithin = 1000
+            };
+            var updateResult = await _solrAllContent.AtomicUpdateAsync(doc, updateSpecs, parameters);
+            //await _solrAllContent.CommitAsync();
             // If one doc is updated, say we updated the content
             bool updateSucceeded = updateResult.Status == 0; // 0 = OK
             return updateSucceeded;
@@ -279,7 +302,13 @@ namespace Informa.Insights.SearchApi.SolrConnector
         /// <returns></returns>
         private async Task<bool> UpdatePublishedDoc(PublishedUpdatableContent doc, List<AtomicUpdateSpec> updateSpecs)
         {
-            var updateResult = await _solrPublishedContent.AtomicUpdateAsync(doc, updateSpecs);
+            var parameters = new AtomicUpdateParameters()
+            {
+                CommitWithin = 1000
+            };
+
+            var updateResult = await _solrPublishedContent.AtomicUpdateAsync(doc, updateSpecs, parameters);
+            //await _solrPublishedContent.CommitAsync();
             // If one doc is updated, say we updated the content
             bool updateSucceeded = updateResult.Status == 0; // 0 = OK
             return updateSucceeded;
