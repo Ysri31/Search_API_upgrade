@@ -28,6 +28,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
             SolrFieldNames.ServiceAreasAndProducts,
             SolrFieldNames.FranceTelecomFacets,
             SolrFieldNames.AssetsJson,
+            SolrFieldNames.AssetFamilyExportJson,
             SolrFieldNames.ModifiedDate,
             SolrFieldNames.TemplateName,
             SolrFieldNames.UpdateDate,
@@ -125,6 +126,12 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         [SolrField(SolrFieldNames.AssetsJson)]
         public string AssetsJson { get; set; }
 
+        /// <summary>
+        /// This has the JSON with Word and PDF exports.
+        /// JSON contains media-id, displayname, actual size in kb , mime/type
+        /// </summary>
+        [SolrField(SolrFieldNames.AssetFamilyExportJson)]
+        public string AssetFamilyExportJson { get; set; }
 
         /// <summary>
         /// The type of template.

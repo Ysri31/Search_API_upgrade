@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **Url** | **string** | relative URL to download the file from Sitecore | [optional] 
 **Extension** | **string** | File extension - can be used to determine MIME type | [optional] 
 **Size** | **string** | Size of the file in KB | [optional] 
+**ExportedContent** | **bool** | True if this is an export of the main body content (.pdf or .docx) | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

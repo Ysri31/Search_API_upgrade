@@ -16,7 +16,8 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         public static readonly ICollection<string> FieldList = new List<string>
         {
             SolrFieldNames.ContentId,
-            SolrFieldNames.AssetsJson
+            SolrFieldNames.AssetsJson,
+            SolrFieldNames.AssetFamilyExportJson
         };
 
         /// <summary>
@@ -32,5 +33,12 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         /// </summary>
         [SolrField(SolrFieldNames.AssetsJson)]
         public string AssetsJson { get; set; }
+
+        /// <summary>
+        /// This has the JSON with Word and PDF exports.
+        /// JSON contains media-id, displayname, actual size in kb , mime/type
+        /// </summary>
+        [SolrField(SolrFieldNames.AssetFamilyExportJson)]
+        public string AssetFamilyExportJson { get; set; }
     }
 }
