@@ -13,6 +13,7 @@ using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Text;
 using System.Threading.Tasks;
+using Informa.Insights.SearchApi.Utilities;
 
 namespace Informa.Insights.SearchApi.Services
 {
@@ -48,7 +49,7 @@ namespace Informa.Insights.SearchApi.Services
         public async Task<DeletedContentResponse> GetDeletedContent(DeletedContentRequest deletedContentRequest)
         {
             var url = _deletedContentUri;
-            Log.Information($"Requesting Deleted Content from {url}");
+            Log.Information($"GetDeletedContent(DeletedContentRequest={deletedContentRequest.ToJson()}");
             try
             {
                 //Create a WebRequest to get the file
@@ -56,6 +57,8 @@ namespace Informa.Insights.SearchApi.Services
                 httpRequest.Method = HttpMethods.Post;
 
                 var bodyJson = JsonConvert.SerializeObject(deletedContentRequest);
+                Log.Information($"Requesting Deleted Content. POST {url} body:{bodyJson}");
+
                 var data = Encoding.Default.GetBytes(bodyJson);
 
                 httpRequest.ContentType = "application/json";

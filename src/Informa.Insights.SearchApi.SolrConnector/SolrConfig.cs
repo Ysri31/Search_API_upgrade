@@ -33,6 +33,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
                 OnlyLatestVersion
             }
         };
+        
 
         /// <summary>
         /// Filter to only return Asset Families
@@ -74,12 +75,16 @@ namespace Informa.Insights.SearchApi.SolrConnector
             }
         }
 
+        /// <summary>
+        /// B2B Query Options allows up to 10,000 rows to be returned
+        /// </summary>
         public static QueryOptions B2BQueryOptions
         {
             get
             {
                 var options = FilterToAssetFamily;
-
+                // overrider number of results
+                options.Rows = 10000;
                 // We only need the B2B fields
                 options.Fields = B2BIndexedContent.FieldList;
 
