@@ -5,7 +5,7 @@ info:
     name: Leander Vanderbijl
   description: API description for content queries to the insights authoring (cms) platform
   title: Informa Insights CMS Search API
-  version: 0.1.10
+  version: 0.1.11
 servers:
   - url: https://api.insights.com/{basePath}/
     variables:
@@ -369,6 +369,9 @@ components:
         size:
           description: Size of the file in KB
           type: string
+        exportedContent:
+          description: True if this is an export of the main body content (.pdf or .docx)
+          type: boolean
     B2BContentAssetQuery:
       title: object to represent a B2B Content Asset query
       type: object

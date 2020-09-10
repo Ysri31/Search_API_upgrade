@@ -90,7 +90,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
                         PublishedDate = result.PublishedDate.ToISO8601_YYYYMMDD(),
                         ServiceAreas = ParseServiceAreas(result.ServiceAreasAndProducts),
                         FranceTelecomFacets = result.FranceTelecomFacets ?? new List<string>(),
-                        Assets = GetAssets(result.AssetsJson),
+                        Assets = GetAssets(result.AssetsJson, result.AssetFamilyExportJson),
                         //IsParentArticle = result.IsParentArticle,
                         //TempEntitlementCodes = result.TempEntitlementCodes,
                         //Keywords = result.Keywords ?? new List<string>(),
@@ -189,6 +189,22 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
                 .Where(asset => externalAppName.Equals(asset.ExternalAppName, StringComparison.OrdinalIgnoreCase))
                 .ToList();
             return appAssets;
+        }
+
+        /// <summary>
+        /// Converts the Solr Assets JSON AND Asset Family Exports Assets into a collection of <see cref="Asset"/>s.
+        /// </summary>
+        /// <returns></returns>
+        public static List<Asset> GetAssets(string assetsJson, string assetFamilyExportJson)
+        {
+            var primaryAssets = GetAssets(assetsJson);
+            var exportedAssets = GetAssets(assetFamilyExportJson);
+            foreach (var exportedAsset in exportedAssets)
+            {
+                exportedAsset.ExportedContent = true;
+            }
+            primaryAssets.AddRange(exportedAssets);
+            return primaryAssets;
         }
 
         /// <summary>

@@ -7,6 +7,8 @@
     {
         public const string AddonCodes = "addon_code_sm";
 
+        public const string AssetFamilyExportJson = "af_downloadable_s";
+
         public const string AssetsJson = "assets_s";
 
         public const string Authors = "facetauthornames_sm";
