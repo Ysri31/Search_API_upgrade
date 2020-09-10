@@ -232,7 +232,8 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
             {
                 return new List<Asset>();
             }
-            return assets;
+            var validAssets = assets.Where(a => a.IsValid()).ToList();
+            return validAssets;
         }
 
         /// <summary>
