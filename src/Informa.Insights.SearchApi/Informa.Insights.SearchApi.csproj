@@ -30,4 +30,7 @@
     <ProjectReference Include="..\Informa.Insights.SearchApi.Models\Informa.Insights.SearchApi.Models.csproj" />
     <ProjectReference Include="..\Informa.Insights.SearchApi.SolrConnector\Informa.Insights.SearchApi.SolrConnector.csproj" />
   </ItemGroup>
+  <PropertyGroup>
+    <IsTransformWebConfigDisabled>true</IsTransformWebConfigDisabled>
+  </PropertyGroup>
 </Project>
