@@ -26,6 +26,7 @@
   <ItemGroup>
     <ProjectReference Include="..\Informa.Insights.EntitlementsApi.Models\Informa.Insights.EntitlementsApi.Models.csproj" />
     <ProjectReference Include="..\Informa.Insights.SearchApi.Config\Informa.Insights.SearchApi.Config.csproj" />
+    <ProjectReference Include="..\Informa.Insights.SearchApi.Diagnostics\Informa.Insights.SearchApi.Diagnostics.csproj" />
     <ProjectReference Include="..\Informa.Insights.SearchApi.Models\Informa.Insights.SearchApi.Models.csproj" />
     <ProjectReference Include="..\Informa.Insights.SearchApi.SolrConnector\Informa.Insights.SearchApi.SolrConnector.csproj" />
   </ItemGroup>

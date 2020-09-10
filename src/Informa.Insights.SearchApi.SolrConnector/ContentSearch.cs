@@ -115,6 +115,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
                 var trimmedQuery = id.Trim();
                 var q = new SolrQueryByField(SolrFieldNames.ContentId, trimmedQuery);
                 var results = await _solrAllContent_BasicSearch.QueryAsync(q, SolrConfig.BasicSearchQueryOptions);
+                LogSolrResults(results);
                 var contentResults = results.ConvertToContentResults();
                 return contentResults;
             }
@@ -191,6 +192,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
             var solrQuery = new SolrQuery(query);
             // Only looking for Asset Families - use filter query on template name
             var results = await _solrAllContent_BasicSearch.QueryAsync(solrQuery, SolrConfig.BasicSearchQueryOptions);
+            LogSolrResults(results);
             var contentResults = results.ConvertToContentResults();
             return contentResults;
         }
@@ -233,6 +235,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
 
                 var solrQuery = new SolrQuery(query);
                 var results = await _solrAllContent_Lookup.QueryAsync(solrQuery, SolrConfig.ContentLookupQueryOptions);
+                LogSolrResults(results);
                 var contentResults = results.ConvertToContentLookupResults();
                 AddMissingContentIds(contentResults, trimmedContentIds);
                 return contentResults;
@@ -303,6 +306,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
                 var solrQuery = new SolrQuery(query);
                 // Always look for Legacy ID in the Master index
                 var results = await _solrAllContent_LegacyLookup.QueryAsync(solrQuery, SolrConfig.LegacyContentLookupQueryOptions);
+                LogSolrResults(results);
                 var legacyContentResults = results.ConvertToLegacyContentLookupResults();
                 AddMissingLegacyContentIds(legacyContentResults, trimmedLegacyContentIds);
                 return legacyContentResults;
@@ -366,6 +370,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
                 queryOptions.FilterQueries.Add(filterByAddonCodes);
 
                 var results = await _solrAllContent_B2BAssets.QueryAsync(solrQuery, queryOptions);
+                LogSolrResults(results);
                 var searchResults = results.ConvertToB2BContentAssetResults();
                 return searchResults;
             }
@@ -472,8 +477,22 @@ namespace Informa.Insights.SearchApi.SolrConnector
             queryOptions.FilterQueries.Add(filterByAddonCodes);
 
             var solrUpdatedResults = await _solrPublishedContent_B2B.QueryAsync(solrQuery, queryOptions);
+            LogSolrResults(solrUpdatedResults);
             var updatedContent = solrUpdatedResults.ConvertToB2BUpdatedContent();
             return updatedContent;
+        }
+
+        /// <summary>
+        /// Write to the log details about the results of the solr query
+        /// </summary>
+        /// <param name="solrResults"></param>
+        private static void LogSolrResults<T>(SolrQueryResults<T> solrResults)
+        {
+            Log.Information($"Solr results: Count={solrResults.Count}, NumFound={solrResults.NumFound}, Start={solrResults.Start}");
+            if (solrResults.NumFound > solrResults.Count)
+            {
+                Log.Warning($"Results were truncated. Only {solrResults.Count} of {solrResults.NumFound} returned, starting at {solrResults.Start}");
+            }
         }
 
         [Obsolete("This was not a reliable method for finding deleted content (because it may no longer exist).")]
@@ -493,6 +512,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
 
             // Check the MASTER content
             var solrDeletedResults = await _solrAllContent_Deleted.QueryAsync(solrQuery, queryOptions);
+            LogSolrResults(solrDeletedResults);
             var updatedContent = solrDeletedResults.ConvertToB2BDeletedContent();
             return updatedContent;
         }

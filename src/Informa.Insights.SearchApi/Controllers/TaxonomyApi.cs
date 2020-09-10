@@ -43,6 +43,7 @@ namespace Informa.Insights.SearchApi.Controllers
         public virtual IActionResult TaxonomyGet()
         {
             Request.LogRequest();
+            using var timingLogger = Request.NewTiming();
             //TODO: Uncomment the next line to return response 200 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
             // return StatusCode(200, default(TaxonomyResponse));
             //TODO: Uncomment the next line to return response 0 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
@@ -73,6 +74,7 @@ namespace Informa.Insights.SearchApi.Controllers
         public virtual IActionResult TaxonomyTaxonomyIdGet([FromRoute][Required]int taxonomyId)
         {
             Request.LogRequest();
+            using var timingLogger = Request.NewTiming();
             //TODO: Uncomment the next line to return response 200 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
             // return StatusCode(200, default(TaxonomyValuesResponse));
             //TODO: Uncomment the next line to return response 0 or use other options such as return this.NotFound(), return this.BadRequest(..), ...

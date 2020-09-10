@@ -60,6 +60,7 @@ namespace Informa.Insights.EntitlementsApi.Controllers
         public virtual async Task<IActionResult> DeliverysourceDeliverySourceIdContentsPost([FromRoute][Required]string deliverySourceId, [FromBody]GetEntitledContentRequest getEntitledContentRequest)
         {
             Request.LogRequest(getEntitledContentRequest);
+            using var timingLogger = Request.NewTiming();
             // check the request
             if (string.IsNullOrWhiteSpace(deliverySourceId))
             {

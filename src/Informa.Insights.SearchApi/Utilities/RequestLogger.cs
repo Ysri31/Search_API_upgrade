@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Informa.Insights.SearchApi.Diagnostics;
+using Microsoft.AspNetCore.Http;
 using Newtonsoft.Json;
 using Serilog;
 using System;
@@ -35,6 +36,17 @@ namespace Informa.Insights.SearchApi.Utilities
             {
                 Log.Error(ex, "Unable to log request");
             }
+        }
+
+        /// <summary>
+        /// Creates a new TimingLogger for the request
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        public static TimingLogger NewTiming(this HttpRequest request)
+        {
+            var timingLogger = TimingLogger.NewTiming($"{request?.Method} {request?.Path}");
+            return timingLogger;
         }
     }
 }

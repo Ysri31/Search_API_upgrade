@@ -22,7 +22,9 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Informa.Insights.SearchApi.
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Informa.Insights.SearchApi.SolrConnector.Tests", "Tests\Informa.Insights.SearchApi.SolrConnector.Tests\Informa.Insights.SearchApi.SolrConnector.Tests.csproj", "{585EB841-2CCB-4E42-8133-AB641EFE50D6}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Informa.Insights.EntitlementsApi.Models", "Informa.Insights.EntitlementsApi.Models\Informa.Insights.EntitlementsApi.Models.csproj", "{570962A5-EDD1-41E4-8F1C-B122E07A327D}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Informa.Insights.EntitlementsApi.Models", "Informa.Insights.EntitlementsApi.Models\Informa.Insights.EntitlementsApi.Models.csproj", "{570962A5-EDD1-41E4-8F1C-B122E07A327D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Informa.Insights.SearchApi.Diagnostics", "Informa.Insights.SearchApi.Diagnostics\Informa.Insights.SearchApi.Diagnostics.csproj", "{24426B4D-13BE-42D6-85E3-E5997EF75395}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -58,6 +60,10 @@ Global
 		{570962A5-EDD1-41E4-8F1C-B122E07A327D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{570962A5-EDD1-41E4-8F1C-B122E07A327D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{570962A5-EDD1-41E4-8F1C-B122E07A327D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{24426B4D-13BE-42D6-85E3-E5997EF75395}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{24426B4D-13BE-42D6-85E3-E5997EF75395}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{24426B4D-13BE-42D6-85E3-E5997EF75395}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{24426B4D-13BE-42D6-85E3-E5997EF75395}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

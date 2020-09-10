@@ -11,6 +11,7 @@
 using Informa.Insights.SearchApi.Attributes;
 using Informa.Insights.SearchApi.Config;
 using Informa.Insights.SearchApi.Controllers.Implementations;
+using Informa.Insights.SearchApi.Diagnostics;
 using Informa.Insights.SearchApi.Models;
 using Informa.Insights.SearchApi.SolrConnector;
 using Informa.Insights.SearchApi.Utilities;
@@ -67,7 +68,9 @@ namespace Informa.Insights.SearchApi.Controllers
         public virtual async Task<IActionResult> B2bContentAssetsPost([FromBody]B2BContentAssetQuery b2BContentAssetQuery)
         {
             Request.LogRequest(b2BContentAssetQuery);
+            using var timingLogger = Request.NewTiming();
             var results = await _b2bImpl.B2bContentAssets(b2BContentAssetQuery);
+            Log.Information($"{results.B2bContentAssetResults?.Count()} records found");
             var response = new ObjectResult(results);
             return response;
         }
@@ -87,6 +90,7 @@ namespace Informa.Insights.SearchApi.Controllers
         public virtual async Task<IActionResult> B2bSearchPost([FromBody] B2BContentQuery b2BContentQuery)
         {
             Request.LogRequest(b2BContentQuery);
+            using var timingLogger = Request.NewTiming();
             var results = await _b2bImpl.B2BSearch(b2BContentQuery);
             var response = new ObjectResult(results);
             return response;
@@ -109,6 +113,7 @@ namespace Informa.Insights.SearchApi.Controllers
         public virtual async Task<IActionResult> LookupLegacyContentLegacyContentIdGet([FromRoute][Required]string legacyContentId)
         {
             Request.LogRequest();
+            using var timingLogger = Request.NewTiming();
             if (string.IsNullOrEmpty(legacyContentId))
             {
                 return BadRequest("legacyContentId is required.");
@@ -135,6 +140,7 @@ namespace Informa.Insights.SearchApi.Controllers
         public virtual async Task<IActionResult> LookupLegacyContentPost([FromBody]LegacyContentLookupQuery legacyContentLookupQuery)
         {
             Request.LogRequest(legacyContentLookupQuery);
+            using var timingLogger = Request.NewTiming();
             // check the request
             if (legacyContentLookupQuery == null || 
                 legacyContentLookupQuery.LegacyContentIds == null || 
@@ -169,6 +175,7 @@ namespace Informa.Insights.SearchApi.Controllers
         public virtual async Task<IActionResult> LookupPost([FromBody]ContentLookupQuery contentLookupQuery)
         {
             Request.LogRequest(contentLookupQuery);
+            using var timingLogger = Request.NewTiming();
             // check the request
             if (contentLookupQuery == null || contentLookupQuery.ContentIds == null || !contentLookupQuery.ContentIds.Any())
             {
@@ -201,6 +208,7 @@ namespace Informa.Insights.SearchApi.Controllers
         public virtual async Task<IActionResult> SearchPost([FromBody]ContentQuery contentQuery)
         {
             Request.LogRequest(contentQuery);
+            using var timingLogger = Request.NewTiming();
             // check the request
             if (contentQuery == null || string.IsNullOrWhiteSpace(contentQuery.SearchQuery))
             {
@@ -235,6 +243,7 @@ namespace Informa.Insights.SearchApi.Controllers
         public virtual async Task<IActionResult> UpdateContentsPost([FromBody] List<ContentUpdate> contentUpdates)
         {
             Request.LogRequest(contentUpdates);
+            using var timingLogger = Request.NewTiming();
             // check the request
             if (contentUpdates == null ||
                 !contentUpdates.Any())
@@ -276,6 +285,7 @@ namespace Informa.Insights.SearchApi.Controllers
         public virtual async Task<IActionResult> UpdateContentPost([FromBody] ContentUpdate contentUpdate)
         {
             Request.LogRequest(contentUpdate);
+            using var timingLogger = Request.NewTiming();
             // check the request
             if (contentUpdate == null)
             {
