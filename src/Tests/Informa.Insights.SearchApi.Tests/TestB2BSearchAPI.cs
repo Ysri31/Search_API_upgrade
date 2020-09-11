@@ -29,8 +29,8 @@ namespace Informa.Insights.SearchApi.Tests
             Assert.IsNotNull(sitecoreService);
             var dateRange = new DeletedContentDateRange()
             {
-                StartDate = "2020-04-01",
-                EndDate = "2020-09-11"
+                StartDate = "2013-10-07",
+                EndDate = "2020-09-12"
             };
 
             var result = sitecoreService.GetDeletedContent(dateRange).Result;

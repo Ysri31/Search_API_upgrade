@@ -58,6 +58,14 @@ namespace Informa.Insights.SearchApi.Services
         {
             var url = _deletedContentUri;
             Log.Information($"GetDeletedContent(DeletedContentDateRange={dateRange.ToJson()}");
+            if (!await IsDeletedContentApiResponsive())
+            {
+                Log.Error("Sitecore API is not responding. Deleted content will not be included.");
+                return new DeletedContentResponse()
+                {
+                    DeletedContent = new List<string>()
+                };
+            }
             try
             {
                 // Need to call twice?
@@ -218,8 +226,8 @@ namespace Informa.Insights.SearchApi.Services
             try
             {
                 // Send a request for deleted content
-                // Only wait 5 seconds for API to respond
-                using var httpClient = new HttpClient() { Timeout = new TimeSpan(0, 0, 5) };
+                // Only wait 3 seconds for API to respond
+                using var httpClient = new HttpClient() { Timeout = new TimeSpan(0, 0, 3) };
                 using var request = new HttpRequestMessage(HttpMethod.Post, _deletedContentUri)
                 {
                     Content = new StringContent("{\"StartDate\": \"2020-08-01\",\"EndDate\": \"2020-08-02\",\"Site\": \"Omdia\",\"Status\": \"Unpublished\"}")
