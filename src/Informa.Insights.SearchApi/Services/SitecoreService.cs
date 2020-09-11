@@ -66,16 +66,30 @@ namespace Informa.Insights.SearchApi.Services
                 var unpublishedContent = await GetDeletedContent(unpublishedContentRequest);
                 var publishedContent = await GetDeletedContent(publishedContentRequest);
 
-                var allDeletedContent = new List<string>();
-                allDeletedContent.AddRange(unpublishedContent.DeletedContent);
-                allDeletedContent.AddRange(publishedContent.DeletedContent);
+                // Option 1 - give everything
+                //var allDeletedContent = new List<string>();
+                //allDeletedContent.AddRange(unpublishedContent.DeletedContent);
+                //allDeletedContent.AddRange(publishedContent.DeletedContent);
 
-                // merge the results
+                //// merge the results
+                //var response = new DeletedContentResponse()
+                //{
+                //    DeletedContent = allDeletedContent
+                //};
+                //return response;
+
+                // New guess - we need all the records that were unpublished
+                // but not those that were subsequently re-published
+                var reallyDeletedContent = unpublishedContent.DeletedContent
+                    .Where(uc => !publishedContent.DeletedContent.Contains(uc))
+                    .ToList();
                 var response = new DeletedContentResponse()
                 {
-                    DeletedContent = allDeletedContent
+                    DeletedContent = reallyDeletedContent
                 };
                 return response;
+
+
             }
             catch (DeletedContentQueryException)
             {
