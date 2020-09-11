@@ -177,31 +177,58 @@ namespace Informa.Insights.SearchApi.Services
             try
             {
                 // First look for "API available" from the Status check endpoint
+                var isApiAvailable = await IsApiAvailable();
+                if (!isApiAvailable)
+                {
+                    return false;
+                }
 
+                var deletedContentApiIsResponsive = await IsDeletedContentApiResponsive();
+                return deletedContentApiIsResponsive;
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex, $"Failed to connect to Sitecore API. {ex.Message}");
+                return false;
+            }
+        }
+        private async Task<bool> IsApiAvailable()
+        {
+
+            // Only wait 5 seconds for API to respond
+            using var httpClient = new HttpClient() { Timeout = new TimeSpan(0, 0, 5) };
+            using var request = new HttpRequestMessage(HttpMethod.Get, _statusCheckUri);
+            var testUriResponse = await httpClient.SendAsync(request);
+            if (testUriResponse.StatusCode != HttpStatusCode.OK)
+            {
+                return false;
+            }
+            // content should be {"result":"API available"}
+            var content = await testUriResponse.Content.ReadAsStringAsync();
+            var statusResponse = JsonConvert.DeserializeObject<SitecoreB2BAPIStatusResponse>(content);
+            if (statusResponse.Result != "API available")
+            {
+                return false;
+            }
+            return true;
+        }
+
+        private async Task<bool> IsDeletedContentApiResponsive()
+        {
+            try
+            {
+                // Send a request for deleted content
                 // Only wait 5 seconds for API to respond
                 using var httpClient = new HttpClient() { Timeout = new TimeSpan(0, 0, 5) };
-                using var request = new HttpRequestMessage(HttpMethod.Get, _statusCheckUri);
-                var testUriResponse = await httpClient.SendAsync(request);
-                if (testUriResponse.StatusCode != HttpStatusCode.OK)
+                using var request = new HttpRequestMessage(HttpMethod.Post, _deletedContentUri)
                 {
-                    return false;
-                }
-                // content should be {"result":"API available"}
-                var content = await testUriResponse.Content.ReadAsStringAsync();
-                var statusResponse = JsonConvert.DeserializeObject<SitecoreB2BAPIStatusResponse>(content);
-                if (statusResponse.Result != "API available")
-                {
-                    return false;
-                }
-
-                // Now try a real query for deleted content
-                var deletedContentDateRange = new DeletedContentDateRange()
-                {
-                    StartDate = "2020-08-01",
-                    EndDate = "2020-08-02"
+                    Content = new StringContent("{\"StartDate\": \"2020-08-01\",\"EndDate\": \"2020-08-02\",\"Site\": \"Omdia\",\"Status\": \"Unpublished\"}")
                 };
-                var deletedContent = await GetDeletedContent(deletedContentDateRange);
-                return deletedContent != null && deletedContent.DeletedContent != null;
+                // Have to have content to be able to set content type
+                request.Content.Headers.ContentType = new MediaTypeHeaderValue("application/json");
+                var testUriResponse = await httpClient.SendAsync(request);
+
+                return testUriResponse.StatusCode == HttpStatusCode.OK;
             }
             catch (Exception ex)
             {
