@@ -24,10 +24,17 @@ namespace Informa.Insights.SearchApi.Services
     public class SitecoreService : ISitecoreService
     {
         /// <summary>
-        /// "deletedContent"
+        /// "getUnpublishedAFByDateRange"
         /// </summary>
-        public const string DELETED_CONTENT_PATH = "deletedContent";
+        //public const string DELETED_CONTENT_PATH = "deletedContent";
+        public const string DELETED_CONTENT_PATH = "getUnpublishedAFByDateRange";
         private readonly string _deletedContentUri;
+
+        /// <summary>
+        /// "status"
+        /// </summary>
+        public const string STATUS_CHECK_PATH = "status";
+        private readonly string _statusCheckUri;
 
         /// <summary>
         /// Constructor
@@ -39,14 +46,55 @@ namespace Informa.Insights.SearchApi.Services
         private SitecoreService(string baseUri)
         {
             _deletedContentUri = new Uri(new Uri(baseUri), DELETED_CONTENT_PATH).ToString();
+            _statusCheckUri = new Uri(new Uri(baseUri), STATUS_CHECK_PATH).ToString();
         }
 
         /// <summary>
         /// Gets the list of deleted asset families from sitecore
         /// </summary>
+        /// <param name="dateRange"></param>
+        /// <returns></returns>
+        public async Task<DeletedContentResponse> GetDeletedContent(DeletedContentDateRange dateRange)
+        {
+            var url = _deletedContentUri;
+            Log.Information($"GetDeletedContent(DeletedContentDateRange={dateRange.ToJson()}");
+            try
+            {
+                // Need to call twice?
+                var unpublishedContentRequest = DeletedContentRequest.UnPublished(dateRange);
+                var publishedContentRequest = DeletedContentRequest.Published(dateRange);
+                var unpublishedContent = await GetDeletedContent(unpublishedContentRequest);
+                var publishedContent = await GetDeletedContent(publishedContentRequest);
+
+                var allDeletedContent = new List<string>();
+                allDeletedContent.AddRange(unpublishedContent.DeletedContent);
+                allDeletedContent.AddRange(publishedContent.DeletedContent);
+
+                // merge the results
+                var response = new DeletedContentResponse()
+                {
+                    DeletedContent = allDeletedContent
+                };
+                return response;
+            }
+            catch (DeletedContentQueryException)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                string message = $"Error accessing deleted content from {url}";
+                Log.Error(ex, message);
+                throw new DeletedContentQueryException(message, ex);
+            }
+        }
+        
+        /// <summary>
+        /// Gets the list of deleted asset families from sitecore
+        /// </summary>
         /// <param name="deletedContentRequest"></param>
         /// <returns></returns>
-        public async Task<DeletedContentResponse> GetDeletedContent(DeletedContentRequest deletedContentRequest)
+        private async Task<DeletedContentResponse> GetDeletedContent(DeletedContentRequest deletedContentRequest)
         {
             var url = _deletedContentUri;
             Log.Information($"GetDeletedContent(DeletedContentRequest={deletedContentRequest.ToJson()}");
@@ -86,7 +134,17 @@ namespace Informa.Insights.SearchApi.Services
                 var content = reader.ReadToEnd();
                 reader.Close();
                 deletedContentResponse = JsonConvert.DeserializeObject<DeletedContentResponse>(content);
+                if (deletedContentResponse == null || deletedContentResponse.DeletedContent == null)
+                {
+                    string message = $"Unable to parse response from Sitecore Deleted Content API. content={content}";
+                    Log.Error(message);
+                    throw new DeletedContentQueryException(message);
+                }
                 return deletedContentResponse;
+            }
+            catch (DeletedContentQueryException)
+            {
+                throw;
             }
             catch (Exception ex)
             {
@@ -104,21 +162,32 @@ namespace Informa.Insights.SearchApi.Services
         {
             try
             {
-                // There is no healthcheck or default URL
-                // Send a request for deleted content
+                // First look for "API available" from the Status check endpoint
+
                 // Only wait 5 seconds for API to respond
                 using var httpClient = new HttpClient() { Timeout = new TimeSpan(0, 0, 5) };
-                using var request = new HttpRequestMessage(HttpMethod.Post, _deletedContentUri)
-                {
-                    Content = new StringContent("{\"StartDate\": \"2020-08-01\",\"EndDate\": \"2020-08-01\",\"Site\": \"Omdia\"}")
-                };
-                // Have to have content to be able to set content type
-                request.Content.Headers.ContentType = new MediaTypeHeaderValue("application/json");
+                using var request = new HttpRequestMessage(HttpMethod.Get, _statusCheckUri);
                 var testUriResponse = await httpClient.SendAsync(request);
+                if (testUriResponse.StatusCode != HttpStatusCode.OK)
+                {
+                    return false;
+                }
+                // content should be {"result":"API available"}
+                var content = await testUriResponse.Content.ReadAsStringAsync();
+                var statusResponse = JsonConvert.DeserializeObject<SitecoreB2BAPIStatusResponse>(content);
+                if (statusResponse.Result != "API available")
+                {
+                    return false;
+                }
 
-                // if you send "{}" then BadRequest will be returned
-                return testUriResponse.StatusCode == HttpStatusCode.BadRequest ||
-                    testUriResponse.StatusCode == HttpStatusCode.OK;
+                // Now try a real query for deleted content
+                var deletedContentDateRange = new DeletedContentDateRange()
+                {
+                    StartDate = "2020-08-01",
+                    EndDate = "2020-08-02"
+                };
+                var deletedContent = await GetDeletedContent(deletedContentDateRange);
+                return deletedContent != null && deletedContent.DeletedContent != null;
             }
             catch (Exception ex)
             {

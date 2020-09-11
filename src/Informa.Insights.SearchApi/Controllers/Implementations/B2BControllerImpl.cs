@@ -84,14 +84,13 @@ namespace Informa.Insights.SearchApi.Controllers.Implementations
         {
             try
             {
-                var deletedContentRequest = new DeletedContentRequest()
+                var dateRange = new DeletedContentDateRange()
                 {
                     StartDate = b2BContentQuery.StartDate,
-                    EndDate = b2BContentQuery.EndDate,
-                    Site = "omdia"// I still don't know what to put here
+                    EndDate = b2BContentQuery.EndDate
                 };
 
-                var deletedContentResponse = await _sitecoreService.GetDeletedContent(deletedContentRequest);
+                var deletedContentResponse = await _sitecoreService.GetDeletedContent(dateRange);
 
                 var deletedContentIds = deletedContentResponse.DeletedContent;
                 return deletedContentIds;

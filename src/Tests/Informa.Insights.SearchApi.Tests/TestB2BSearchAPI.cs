@@ -27,15 +27,15 @@ namespace Informa.Insights.SearchApi.Tests
         {
             var sitecoreService = new SitecoreService(AppSecrets);
             Assert.IsNotNull(sitecoreService);
-            DeletedContentRequest deletedContentRequest = new DeletedContentRequest()
+            var dateRange = new DeletedContentDateRange()
             {
                 StartDate = "2020-04-01",
-                EndDate = "2020-08-11",
-                Site = "omdia"
+                EndDate = "2020-08-11"
             };
 
-            var result = sitecoreService.GetDeletedContent(deletedContentRequest).Result;
+            var result = sitecoreService.GetDeletedContent(dateRange).Result;
             Assert.IsNotNull(result);
+
             if (!result.DeletedContent.Any())
             {
                 Assert.Inconclusive("It would be nice to have some deleted content.");

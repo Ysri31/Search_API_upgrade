@@ -13,7 +13,7 @@ namespace Informa.Insights.SearchApi.Services
             return true;
         }
 
-        public async Task<DeletedContentResponse> GetDeletedContent(DeletedContentRequest deletedContentRequest)
+        public async Task<DeletedContentResponse> GetDeletedContent(DeletedContentDateRange deletedContentDateRange)
         {
             var response = new DeletedContentResponse()
             {

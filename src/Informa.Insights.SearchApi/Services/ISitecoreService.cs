@@ -21,8 +21,8 @@ namespace Informa.Insights.SearchApi.Services
         /// <summary>
         /// Gets the list of deleted asset families from sitecore
         /// </summary>
-        /// <param name="deletedContentRequest"></param>
+        /// <param name="deletedContentDateRange"></param>
         /// <returns></returns>
-        Task<DeletedContentResponse> GetDeletedContent(DeletedContentRequest deletedContentRequest);
+        Task<DeletedContentResponse> GetDeletedContent(DeletedContentDateRange deletedContentDateRange);
     }
 }
