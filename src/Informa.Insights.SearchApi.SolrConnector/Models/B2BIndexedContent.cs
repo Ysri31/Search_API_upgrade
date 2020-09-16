@@ -108,7 +108,8 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         /// <summary>
         /// Taxonomy. Service Areas and Product names.
         /// Needs to be parsed.
-        /// ex. [service area1, service area1|Product1, service area1|Product2, service area2, service area2|Product1]        /// </summary>
+        /// ex. [service area1, service area1|Product1, service area1|Product2, service area2, service area2|Product1]
+        /// </summary>
         [SolrField(SolrFieldNames.ServiceAreasAndProducts)]
         public List<string> ServiceAreasAndProducts { get; set; }
 
