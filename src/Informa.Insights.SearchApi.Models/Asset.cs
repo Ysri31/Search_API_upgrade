@@ -58,7 +58,7 @@ namespace Informa.Insights.SearchApi.Models
         /// True if this is an export of the main body content (.pdf or .docx)
         /// </summary>
         /// <value>True if this is an export of the main body content (.pdf or .docx)</value>
-        [DataMember(Name="exportedContent", EmitDefaultValue=false)]
+        [DataMember(Name="exportedContent", EmitDefaultValue=true)]
         public bool ExportedContent { get; set; }
 
         /// <summary>

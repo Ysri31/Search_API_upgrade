@@ -139,7 +139,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
                     contentAssetResults.Add(new B2BContentAssetResult()
                     {
                         ContentId = result.ArticleNumber,
-                        Assets = GetAssets(result.AssetsJson),
+                        Assets = GetAssets(result.AssetsJson, result.AssetFamilyExportJson),
                     });
                 }
                 else
@@ -199,10 +199,10 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         {
             var primaryAssets = GetAssets(assetsJson);
             var exportedAssets = GetExportedAssets(assetFamilyExportJson);
-            foreach (var exportedAsset in exportedAssets)
-            {
-                exportedAsset.ExportedContent = true;
-            }
+            //foreach (var exportedAsset in exportedAssets)
+            //{
+            //    exportedAsset.ExportedContent = true;
+            //}
             primaryAssets.AddRange(exportedAssets);
             return primaryAssets;
         }
@@ -270,12 +270,12 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
             var assets = exportedAssets.Select(exportedAsset => new Asset()
             {
                 Name = exportedAsset.Name,
-                ExportedContent = true,
                 Extension = string.IsNullOrEmpty(exportedAsset.Extension)
                                     ? MimeTypeAssistant.GetExtension(exportedAsset.MimeType)
                                     : exportedAsset.Extension,
                 Size = exportedAsset.Size,
-                Url = exportedAsset.Url
+                Url = exportedAsset.Url,
+                ExportedContent = true
             }).ToList();
             return assets;
         }

@@ -48,7 +48,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         {
             // TODO: review this content
             if (string.IsNullOrEmpty(indexedContent.ArticleNumber) ||
-                string.IsNullOrEmpty(indexedContent.AssetsJson))
+                (string.IsNullOrEmpty(indexedContent.AssetsJson) && string.IsNullOrEmpty(indexedContent.AssetFamilyExportJson)))
             {
                 Log.Warning($"Invalid Solr result. {indexedContent.GetJson()}");
                 return false;
