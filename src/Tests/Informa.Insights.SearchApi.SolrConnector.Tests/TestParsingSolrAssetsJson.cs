@@ -19,7 +19,18 @@ namespace Informa.Insights.SearchApi.SolrConnector.Tests
             var assets = ModelConverters.GetAssets(assetsJson);
             Assert.IsTrue(assets.Any());
         }
-        
+
+        [TestMethod]
+        public void TestParseExportedAssetsJson()
+        {
+            var assetsJson = GetSampleSolrExportedAssetsJsonFromFile();
+            var assetsJObject = JObject.Parse(assetsJson);
+            Assert.IsNotNull(assetsJObject);
+            var assets = ModelConverters.GetExportedAssets(assetsJson);
+            Assert.IsTrue(assets.Any());
+            Assert.IsTrue(assets.Count == 2);
+        }
+
         [TestMethod]
         public void TestParseEmptyAssetsJson()
         {
@@ -37,6 +48,13 @@ namespace Informa.Insights.SearchApi.SolrConnector.Tests
             var assetsText = File.ReadAllText(assetsJsonFile);
             return assetsText;
         }
+        
+        private static string GetSampleSolrExportedAssetsJsonFromFile()
+        {
+            var assetsJsonFile = "SolrExportedAssetsJson.json";
+            var assetsText = File.ReadAllText(assetsJsonFile);
+            return assetsText;
+        }
 
         private static string GetSampleSolrAssetsJson()
         {
@@ -48,6 +66,14 @@ namespace Informa.Insights.SearchApi.SolrConnector.Tests
         {
             var assetsText = "{\"Asset\":[]}";
             return assetsText;
+        }
+
+        [TestMethod]
+        public void TestParsePdfMimeType()
+        {
+            var mimeType = "application/pdf";
+            var extension = MimeTypeAssistant.GetExtension(mimeType);
+            Assert.AreEqual("pdf", extension);
         }
     }
 }

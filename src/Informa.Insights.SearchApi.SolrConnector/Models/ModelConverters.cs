@@ -198,7 +198,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         public static List<Asset> GetAssets(string assetsJson, string assetFamilyExportJson)
         {
             var primaryAssets = GetAssets(assetsJson);
-            var exportedAssets = GetAssets(assetFamilyExportJson);
+            var exportedAssets = GetExportedAssets(assetFamilyExportJson);
             foreach (var exportedAsset in exportedAssets)
             {
                 exportedAsset.ExportedContent = true;
@@ -234,6 +234,50 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
             }
             var validAssets = assets.Where(a => a.IsValid()).ToList();
             return validAssets;
+        }
+
+        /// <summary>
+        /// Converts the Solr Assets JSON into a collection of <see cref="Asset"/>s.
+        /// </summary>
+        /// <returns></returns>
+        public static List<Asset> GetExportedAssets(string exportedAssetsJson)
+        {
+            if (string.IsNullOrEmpty(exportedAssetsJson))
+            {
+                return new List<Asset>();
+            }
+            var assetsJObject = JObject.Parse(exportedAssetsJson);
+            if (assetsJObject == null)
+            {
+                return new List<Asset>();
+            }
+            var assetArray = assetsJObject.Values().FirstOrDefault();
+            if (assetArray == null)
+            {
+                return new List<Asset>();
+            }
+            var exportedAssets = assetArray.ToObject<List<ExportedAsset>>();
+            if (exportedAssets == null)
+            {
+                return new List<Asset>();
+            }
+            var assets = exportedAssets.ConvertToAssets();
+            var validAssets = assets.Where(a => a.IsValid()).ToList();
+            return validAssets;
+        }
+        public static List<Asset> ConvertToAssets(this List<ExportedAsset> exportedAssets)
+        {
+            var assets = exportedAssets.Select(exportedAsset => new Asset()
+            {
+                Name = exportedAsset.Name,
+                ExportedContent = true,
+                Extension = string.IsNullOrEmpty(exportedAsset.Extension)
+                                    ? MimeTypeAssistant.GetExtension(exportedAsset.MimeType)
+                                    : exportedAsset.Extension,
+                Size = exportedAsset.Size,
+                Url = exportedAsset.Url
+            }).ToList();
+            return assets;
         }
 
         /// <summary>

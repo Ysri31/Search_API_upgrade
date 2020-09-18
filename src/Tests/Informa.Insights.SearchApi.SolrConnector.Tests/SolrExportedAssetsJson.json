@@ -1,0 +1,22 @@
+﻿{
+  "Asset": [
+    {
+      "Type": "Media",
+      "Name": "Australia Music Industry Factsheets Pdf",
+      "Url": "/-/media/tech/omdia/assetfamily/2020/01/02/australia-music-industry-factsheets/australia-music-industry-factsheets-pdf.pdf?sc_lang=en",
+      "Extension": "",
+      "Size": "116.75 KB",
+      "MimeType": "application/pdf",
+      "ExternalAppName": null
+    },
+    {
+      "Type": "Media",
+      "Name": "Australia Music Industry Factsheets Word",
+      "Url": "/-/media/tech/omdia/assetfamily/2020/01/02/australia-music-industry-factsheets/australia-music-industry-factsheets-word.docx?sc_lang=en",
+      "Extension": "",
+      "Size": "22.88 KB",
+      "MimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "ExternalAppName": null
+    }
+  ]
+}
