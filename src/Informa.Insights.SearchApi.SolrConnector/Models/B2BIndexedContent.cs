@@ -34,7 +34,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
             SolrFieldNames.UpdateDate,
             SolrFieldNames.HotTopics,
             SolrFieldNames.ProductTypes,
-            SolrFieldNames.CanonicalUrl,
+            //SolrFieldNames.CanonicalUrl, // IPP-5673 Canonical URL no longer exists in Solr
             SolrFieldNames.ContentSubtype            
         };
 
@@ -165,11 +165,12 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         [SolrField(SolrFieldNames.ProductTypes)]
         public List<string> ProductTypes { get; set; }
 
-        /// <summary>
-        /// Relative URL to the Asset Family page
-        /// </summary>
-        [SolrField(SolrFieldNames.CanonicalUrl)]
-        public string CanonicalUrl { get; set; }
+        // IPP-5673 Canonical URL no longer exists in Solr
+        ///// <summary>
+        ///// Relative URL to the Asset Family page
+        ///// </summary>
+        //[SolrField(SolrFieldNames.CanonicalUrl)]
+        //public string CanonicalUrl { get; set; }
 
     }
 }

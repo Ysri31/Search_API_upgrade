@@ -1,4 +1,5 @@
 ﻿using Informa.Insights.SearchApi.Models;
+using Informa.Insights.SearchApi.SolrConnector.Config;
 using Informa.Insights.SearchApi.SolrConnector.Models;
 using Serilog;
 using SolrNet;
@@ -20,13 +21,14 @@ namespace Informa.Insights.SearchApi.SolrConnector
         private readonly ISolrOperations<LegacyLookupContent> _solrAllContent_LegacyLookup;
         private readonly ISolrOperations<LookupContent> _solrAllContent_Lookup;
         private readonly ISolrOperations<B2BAssetContent> _solrAllContent_B2BAssets;
+        private readonly string _baseOmdiaUrl;
 
         public ContentSearch(ISolrOperations<LegacyLookupContent> solrAllContent_LegacyLookup,
             ISolrOperations<LookupContent> solrAllContent_Lookup,
             ISolrOperations<B2BIndexedContent> solrPublishedContent_B2B,
             ISolrOperations<B2BAssetContent> solrAllContent_B2BAssets,
             ISolrOperations<BasicSearchContent> solrAllContent_BasicSearch,
-            ISolrOperations<DeletedContent> solrAllContent_Deleted)
+            ISolrOperations<DeletedContent> solrAllContent_Deleted, SolrConnectorConfig config)
         {
             _solrAllContent_LegacyLookup = solrAllContent_LegacyLookup;
             _solrAllContent_Lookup = solrAllContent_Lookup;
@@ -34,6 +36,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
             _solrAllContent_B2BAssets = solrAllContent_B2BAssets;
             _solrAllContent_BasicSearch = solrAllContent_BasicSearch;
             _solrAllContent_Deleted = solrAllContent_Deleted;
+            _baseOmdiaUrl = config.BaseOmdiaUrl;
         }
 
 
@@ -478,7 +481,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
 
             var solrUpdatedResults = await _solrPublishedContent_B2B.QueryAsync(solrQuery, queryOptions);
             LogSolrResults(solrUpdatedResults);
-            var updatedContent = solrUpdatedResults.ConvertToB2BUpdatedContent();
+            var updatedContent = solrUpdatedResults.ConvertToB2BUpdatedContent(_baseOmdiaUrl);
             return updatedContent;
         }
 
