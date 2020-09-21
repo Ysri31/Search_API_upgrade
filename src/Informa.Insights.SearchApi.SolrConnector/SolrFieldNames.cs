@@ -15,7 +15,8 @@
 
         public const string Body = "body_t";
 
-        public const string CanonicalUrl = "articlenumberurl_s";
+        // IPP-5673 Canonical URL no longer exists in Solr
+        //public const string CanonicalUrl = "articlenumberurl_s";
 
         public const string Companies = "facetcompanies_sm";
 

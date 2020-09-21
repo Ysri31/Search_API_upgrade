@@ -82,6 +82,11 @@ namespace Informa.Insights.SearchApi
             // Entitlements needs to query the WEB index, not MASTER
             services.AddSolrNet<EntitlementContent>(AppSecrets.WebSolrBaseUri);
             //services.AddSolrNet<EntitlementContent>(AppSecrets.MasterSolrBaseUri);
+            var solrConnectorConfig = new SolrConnector.Config.SolrConnectorConfig()
+            {
+                BaseOmdiaUrl = AppSecrets.BaseOmdiaUrl
+            };
+            services.AddSingleton(solrConnectorConfig);
 
             services.AddScoped<ContentSearch>();
             services.AddScoped<ContentUpdater>();

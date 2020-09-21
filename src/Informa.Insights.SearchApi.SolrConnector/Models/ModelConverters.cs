@@ -69,7 +69,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
             return contentResults;
         }
 
-        public static List<B2BUpdatedContent> ConvertToB2BUpdatedContent(this SolrQueryResults<B2BIndexedContent> results)
+        public static List<B2BUpdatedContent> ConvertToB2BUpdatedContent(this SolrQueryResults<B2BIndexedContent> results, string baseOmdiaUrl)
         {
             var contentResults = new List<B2BUpdatedContent>();
             foreach (var result in results)
@@ -99,7 +99,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
                         UpdateDate = result.UpdateDate.ToISO8601_YYYYMMDD(),
                         HotTopics = result.HotTopics,
                         ProductTypes = result.ProductTypes,
-                        CanonicalUrl = result.CanonicalUrl,
+                        CanonicalUrl = BuildCanonicalUrl(result, baseOmdiaUrl),
                         ContentSubtype = result.ContentSubtype,
                         Products = ParseProductNames(result.ServiceAreasAndProducts)
                     });
@@ -110,6 +110,14 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
                 }
             }
             return contentResults;
+        }
+
+        private static string BuildCanonicalUrl(B2BIndexedContent result, string baseOmdiaUrl)
+        {
+            string safeTitle = result.Title.Replace(" ", "-");
+            var fullUrl = $"{baseOmdiaUrl}/{result.ArticleNumber}/{safeTitle}";
+            var lowerUrl = fullUrl.ToLower();
+            return lowerUrl;
         }
 
         public static List<B2BDeletedContent> ConvertToB2BDeletedContent(this SolrQueryResults<DeletedContent> solrDeletedResults)
