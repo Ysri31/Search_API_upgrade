@@ -114,10 +114,9 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
 
         private static string BuildCanonicalUrl(B2BIndexedContent result, string baseOmdiaUrl)
         {
-            string safeTitle = result.Title.Replace(" ", "-");
+            string safeTitle = result.Title.Replace(" ", "-").ToLower();
             var fullUrl = $"{baseOmdiaUrl}/{result.ArticleNumber}/{safeTitle}";
-            var lowerUrl = fullUrl.ToLower();
-            return lowerUrl;
+            return fullUrl;
         }
 
         public static List<B2BDeletedContent> ConvertToB2BDeletedContent(this SolrQueryResults<DeletedContent> solrDeletedResults)
