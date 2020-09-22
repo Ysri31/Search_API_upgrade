@@ -83,7 +83,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
                         Subtitle = result.Subtitle,
                         Authors = result.Authors ?? new List<string>(),
                         Summary = result.Summary,
-                        Body = result.Body,
+                        //Body = result.Body,
                         ContentType = result.ContentType,
                         Regions = result.Regions ?? new List<string>(),
                         Companies = result.Companies ?? new List<string>(),

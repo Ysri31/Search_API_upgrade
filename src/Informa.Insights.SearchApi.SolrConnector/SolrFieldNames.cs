@@ -17,7 +17,9 @@
 
         public const string Authors = "facetauthornames_sm";
 
-        public const string Body = "body_t";
+        // IPP-5740 - Body is now downloaded as HTML
+        // Removing because it is enormous, and unused
+        //public const string Body = "body_t";
 
         // IPP-5673 Canonical URL no longer exists in Solr
         //public const string CanonicalUrl = "articlenumberurl_s";

@@ -20,7 +20,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
             SolrFieldNames.Subtitle,
             SolrFieldNames.Authors,
             SolrFieldNames.Summary,
-            SolrFieldNames.Body,
+            //SolrFieldNames.Body,
             SolrFieldNames.ContentType,
             SolrFieldNames.Regions,
             SolrFieldNames.Companies,
@@ -70,11 +70,11 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         [SolrField(SolrFieldNames.Summary)]
         public string Summary { get; set; }
 
-        /// <summary>
-        /// Body of Asset Family. This is the main content of Asset Family
-        /// </summary>
-        [SolrField(SolrFieldNames.Body)]
-        public string Body { get; set; }
+        ///// <summary>
+        ///// Body of Asset Family. This is the main content of Asset Family
+        ///// </summary>
+        //[SolrField(SolrFieldNames.Body)]
+        //public string Body { get; set; }
 
         /// <summary>
         /// Facet is used on Search page for filtering. 
