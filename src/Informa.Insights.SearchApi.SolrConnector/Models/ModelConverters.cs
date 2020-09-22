@@ -91,6 +91,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
                         ServiceAreas = ParseServiceAreas(result.ServiceAreasAndProducts),
                         FranceTelecomFacets = result.FranceTelecomFacets ?? new List<string>(),
                         Assets = GetAssets(result.AssetsJson, result.AssetFamilyExportJson),
+                        ImageAssets = GetAssets(result.AssetImagesJson),
                         //IsParentArticle = result.IsParentArticle,
                         //TempEntitlementCodes = result.TempEntitlementCodes,
                         //Keywords = result.Keywords ?? new List<string>(),
@@ -146,7 +147,9 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
                     contentAssetResults.Add(new B2BContentAssetResult()
                     {
                         ContentId = result.ArticleNumber,
+                        ArticlePath = result.ArticlePath,
                         Assets = GetAssets(result.AssetsJson, result.AssetFamilyExportJson),
+                        ImageAssets = GetAssets(result.AssetImagesJson)
                     });
                 }
                 else
@@ -272,6 +275,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
             var validAssets = assets.Where(a => a.IsValid()).ToList();
             return validAssets;
         }
+
         public static List<Asset> ConvertToAssets(this List<ExportedAsset> exportedAssets)
         {
             var assets = exportedAssets.Select(exportedAsset => new Asset()
@@ -287,7 +291,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
             return assets;
         }
 
-        /// <summary>
+                /// <summary>
         /// Takes the combined values and returns a distinct list of service areas
         /// </summary>
         /// <param name="serviceAreasAndProducts"></param>

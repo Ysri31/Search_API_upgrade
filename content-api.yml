@@ -5,7 +5,7 @@ info:
     name: Leander Vanderbijl
   description: API description for content queries to the insights authoring (cms) platform
   title: Informa Insights CMS Search API
-  version: 0.1.11
+  version: 0.1.12
 servers:
   - url: https://api.insights.com/{basePath}/
     variables:
@@ -243,12 +243,10 @@ components:
       properties:
         updatedContent:
           type: array
-          maxItems: 1000
           items:
             $ref: '#/components/schemas/B2BUpdatedContent'
         deletedContent:
           type: array
-          maxItems: 1000
           items:
             $ref: '#/components/schemas/B2BDeletedContent'
     B2BUpdatedContent:      
@@ -315,6 +313,11 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Asset'
+        imageAssets:
+          description: Lists image asset details
+          type: array
+          items:
+            $ref: '#/components/schemas/Asset'
         isParentArticle:
           type: boolean
         tempEntitlementCodes:
@@ -372,6 +375,12 @@ components:
         exportedContent:
           description: True if this is an export of the main body content (.pdf or .docx)
           type: boolean
+        mimeType:
+          description: Mime Type - can be used to determine extension
+          type: string
+        dynamicName:
+          description: Dynamic path - only set for image assets
+          type: string
     B2BContentAssetQuery:
       title: object to represent a B2B Content Asset query
       type: object
@@ -390,7 +399,6 @@ components:
       properties:
         b2bContentAssetResults:
           type: array
-          maxItems: 1000
           items:
             $ref: '#/components/schemas/B2BContentAssetResult'
       allOf:
@@ -402,11 +410,19 @@ components:
         contentId:
           description: A sitecore Content ID, aka Article Number. Ex OM123456
           type: string
+        articlePath:
+          description: full path to the article in Sitecore - used to download the rendered HTML
+          type: string
         assets:
           description: Lists asset details
           type: array
           items:
             $ref: '#/components/schemas/Asset'
+        imageAssets:
+          description: Lists image asset details
+          type: array
+          items:
+            $ref: '#/components/schemas/Asset'            
     ContentUpdates:
       title: Content to update in Solr
       description: Lists individual content updates

@@ -7,7 +7,11 @@
     {
         public const string AddonCodes = "addon_code_sm";
 
+        public const string ArticlePath = "_fullpath";
+
         public const string AssetFamilyExportJson = "af_downloadable_s";
+
+        public const string AssetImagesJson = "assetimages_s";
 
         public const string AssetsJson = "assets_s";
 

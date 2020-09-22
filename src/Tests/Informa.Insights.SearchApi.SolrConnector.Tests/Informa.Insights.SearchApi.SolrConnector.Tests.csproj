@@ -18,6 +18,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Update="SolrAssetImagesJson.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="SolrExportedAssetsJson.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

@@ -16,7 +16,9 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         public static readonly ICollection<string> FieldList = new List<string>
         {
             SolrFieldNames.ContentId,
+            SolrFieldNames.ArticlePath,
             SolrFieldNames.AssetsJson,
+            SolrFieldNames.AssetImagesJson,
             SolrFieldNames.AssetFamilyExportJson
         };
 
@@ -25,6 +27,12 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         /// </summary>
         [SolrField(SolrFieldNames.ContentId)]
         public string ArticleNumber { get; set; }
+
+        /// <summary>
+        /// Full path to the article in Sitecore - used to download the rendered HTML
+        /// </summary>
+        [SolrField(SolrFieldNames.ArticlePath)]
+        public string ArticlePath { get; set; }
 
         /// <summary>
         /// This has the JSON with assets links and its metadata. 
@@ -40,5 +48,14 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         /// </summary>
         [SolrField(SolrFieldNames.AssetFamilyExportJson)]
         public string AssetFamilyExportJson { get; set; }
+
+        /// <summary>
+        /// This has the JSON with assets links and its metadata. 
+        /// Used to display search results. 
+        /// JSON contains media-id, displayname, actual size in kb , mime/type
+        /// </summary>
+        [SolrField(SolrFieldNames.AssetImagesJson)]
+        public string AssetImagesJson { get; set; }
+
     }
 }
