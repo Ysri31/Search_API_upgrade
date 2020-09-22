@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **ServiceAreas** | **List&lt;string&gt;** | List of service Areas | [optional] 
 **FranceTelecomFacets** | **List&lt;string&gt;** | List of facets specific to France Telecom | [optional] 
 **Assets** | [**List&lt;Asset&gt;**](Asset.md) | Lists asset details | [optional] 
+**ImageAssets** | [**List&lt;Asset&gt;**](Asset.md) | Lists image asset details | [optional] 
 **IsParentArticle** | **bool** |  | [optional] 
 **TempEntitlementCodes** | **string** | This will be removed | [optional] 
 **Keywords** | **List&lt;string&gt;** | List of keywords | [optional] 

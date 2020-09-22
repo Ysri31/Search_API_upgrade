@@ -46,9 +46,8 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         /// <returns></returns>
         public static bool IsValidB2BAssetContent(this B2BAssetContent indexedContent)
         {
-            // TODO: review this content
-            if (string.IsNullOrEmpty(indexedContent.ArticleNumber) ||
-                (string.IsNullOrEmpty(indexedContent.AssetsJson) && string.IsNullOrEmpty(indexedContent.AssetFamilyExportJson)))
+            // Because we're now returning several possible fields, just check the content id
+            if (string.IsNullOrEmpty(indexedContent.ArticleNumber))
             {
                 Log.Warning($"Invalid Solr result. {indexedContent.GetJson()}");
                 return false;

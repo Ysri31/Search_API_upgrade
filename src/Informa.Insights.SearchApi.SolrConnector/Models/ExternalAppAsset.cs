@@ -16,7 +16,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
     }
 
     /// <summary>
-    /// Base Asset, stored in JSON string as assets_s in Solr
+    /// Base Asset, stored in JSON string as assets_s and assetimages_s in Solr
     /// </summary>
     public class SolrAsset
     {
@@ -25,7 +25,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         public string Type { get; set; }
         public string Extension { get; set; }
         public string MimeType { get; set; }
-
+        public string DynamicName { get; set; }
     }
 
     /// <summary>
