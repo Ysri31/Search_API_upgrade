@@ -49,7 +49,7 @@
 
         public const string LatestVersion = "_latestversion";
 
-        public const string LegacyContentId = "escenic_id_t";
+        public const string LegacyContentId = "escenic_id_lc";
 
         // Not used
         public const string ModifiedDate = "modified_date_tdt";
