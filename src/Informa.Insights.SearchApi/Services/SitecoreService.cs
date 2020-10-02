@@ -180,24 +180,27 @@ namespace Informa.Insights.SearchApi.Services
             using var httpClient = new HttpClient() { Timeout = new TimeSpan(0, 0, 5) };
             using var request = new HttpRequestMessage(HttpMethod.Get, _statusCheckUri);
             var testUriResponse = await httpClient.SendAsync(request);
-            if (testUriResponse.StatusCode != HttpStatusCode.OK)
+            bool statusCodeIsOk = testUriResponse.StatusCode == HttpStatusCode.OK;
+            Log.Debug($"IsApiAvailable (part 1)={statusCodeIsOk}. Response.StatusCode={testUriResponse.StatusCode}.");
+            if (!statusCodeIsOk)
             {
                 return false;
             }
             // content should be {"result":"API available"}
             var content = await testUriResponse.Content.ReadAsStringAsync();
             var statusResponse = JsonConvert.DeserializeObject<SitecoreB2BAPIStatusResponse>(content);
-            if (statusResponse.Result != "API available")
-            {
-                return false;
-            }
-            return true;
+
+            var isApiAvailable = statusResponse.Result == "API available";
+            Log.Debug($"IsApiAvailable (part 2)={isApiAvailable}. Response.Content={content}.");
+
+            return isApiAvailable;
         }
 
         private async Task<bool> IsDeletedContentApiResponsive()
         {
             try
             {
+                Log.Debug($"Checking if DeletedContent API is responsive. URL={_deletedContentUri}");
                 // Send a request for deleted content
                 // Only wait 3 seconds for API to respond
                 using var httpClient = new HttpClient() { Timeout = new TimeSpan(0, 0, 3) };
@@ -209,7 +212,9 @@ namespace Informa.Insights.SearchApi.Services
                 request.Content.Headers.ContentType = new MediaTypeHeaderValue("application/json");
                 var testUriResponse = await httpClient.SendAsync(request);
 
-                return testUriResponse.StatusCode == HttpStatusCode.OK;
+                bool result = testUriResponse.StatusCode == HttpStatusCode.OK;
+                Log.Debug($"IsDeletedContentApiResponsive={result}. Response.StatusCode={testUriResponse.StatusCode}");
+                return result;
             }
             catch (Exception ex)
             {
