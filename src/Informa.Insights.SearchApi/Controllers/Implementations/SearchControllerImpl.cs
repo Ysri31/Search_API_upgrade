@@ -200,6 +200,7 @@ namespace Informa.Insights.SearchApi.Controllers.Implementations
                 Exists = solrResult.Exists,
                 Updated = solrResult.Updated
             };
+            Log.Debug($"Request={update.ToJson()}, Result:{result.ToJson()}");
             return result;
         }
 
