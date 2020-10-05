@@ -14,20 +14,6 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         //public string ExternalAppUrlTemplate { get; set; }
         public string ExternalAppID => this.ParseTraxDatasetId();
     }
-
-    /// <summary>
-    /// Base Asset, stored in JSON string as assets_s and assetimages_s in Solr
-    /// </summary>
-    public class SolrAsset
-    {
-        public string Name { get; set; }
-        public string Url { get; set; }
-        public string Type { get; set; }
-        public string Extension { get; set; }
-        public string MimeType { get; set; }
-        public string DynamicName { get; set; }
-    }
-
     /// <summary>
     /// The blob of JSON stored in the assets_s field
     /// </summary>

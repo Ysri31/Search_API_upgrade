@@ -50,6 +50,8 @@ namespace Informa.Insights.SearchApi.SolrConnector.Tests
             Assert.IsNotNull(assetsJObject);
             var assets = ModelConverters.GetAssets(assetsJson);
             Assert.IsTrue(assets.Any());
+            // every image must have a DynamicName
+            Assert.IsTrue(assets.Any(ass => !string.IsNullOrEmpty(ass.DynamicName)));
         }
 
         private static string GetSampleSolrAssetsJsonFromFile()
