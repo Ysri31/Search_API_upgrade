@@ -4,6 +4,7 @@ using Informa.Insights.SearchApi.Models;
 using Informa.Insights.SearchApi.Services;
 using Informa.Insights.SearchApi.Services.Sitecore;
 using Informa.Insights.SearchApi.SolrConnector;
+using Informa.Insights.SearchApi.SolrConnector.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -40,6 +41,17 @@ namespace Informa.Insights.SearchApi.Tests
             {
                 Assert.Inconclusive("It would be nice to have some deleted content.");
             }
+        }
+
+        [TestMethod]
+        public void TestUnicodeCanonicalUrl()
+        {
+            var title = "AMD didn’t come to play—It came to slay";
+            var articleNumber = "OM006498";
+            var baseOmdiaUrl = "https://uat.omdia.com";
+            var canonicalUrl = ModelConverters.BuildCanonicalUrl(title, articleNumber, baseOmdiaUrl);
+            var expected = "https://uat.omdia.com/OM006498/amd-didnt-come-to-playit-came-to-slay";
+            Assert.AreEqual(expected, canonicalUrl);
         }
     }
 }

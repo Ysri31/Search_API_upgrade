@@ -6,6 +6,7 @@ using Serilog;
 using SolrNet;
 using System;
 using System.Collections.Generic;
+using System.Dynamic;
 using System.Linq;
 
 namespace Informa.Insights.SearchApi.SolrConnector.Models
@@ -115,9 +116,22 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
 
         private static string BuildCanonicalUrl(B2BIndexedContent result, string baseOmdiaUrl)
         {
-            string safeTitle = result.Title.Replace(" ", "-").ToLower();
-            var fullUrl = $"{baseOmdiaUrl}/{result.ArticleNumber}/{safeTitle}";
+            return BuildCanonicalUrl(result.Title, result.ArticleNumber, baseOmdiaUrl);
+        }
+
+        public static string BuildCanonicalUrl(string title, string articleNumber, string baseOmdiaUrl)
+        {
+            var safeTitle = title.Replace(" ", "-").ToLower();
+            // now remove any unicode
+            var saferTitle = safeTitle.RemoveUnicodeCharacters();
+
+            var fullUrl = $"{baseOmdiaUrl}/{articleNumber}/{saferTitle}";
             return fullUrl;
+        }
+
+        private static string RemoveUnicodeCharacters(this string safeTitle)
+        {
+            return new string(safeTitle.Where(c => c <= sbyte.MaxValue).ToArray());
         }
 
         public static List<B2BDeletedContent> ConvertToB2BDeletedContent(this SolrQueryResults<DeletedContent> solrDeletedResults)
