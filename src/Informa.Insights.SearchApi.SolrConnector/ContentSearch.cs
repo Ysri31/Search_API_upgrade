@@ -402,9 +402,10 @@ namespace Informa.Insights.SearchApi.SolrConnector
             };
             return results;
         }
-        public async Task<B2BContentResults> QueryB2BContent(string startDate, 
-            string endDate, 
-            List<EntitlementCode> entitlements, 
+        public async Task<B2BContentResults> QueryB2BContent(string startDate,
+            string endDate,
+            List<EntitlementCode> entitlements,
+            bool searchByPublishedDate, 
             List<string> deletedContentIds)
         {
             // check for query validity
@@ -426,7 +427,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
                 // pull out just the code
                 var entitlementCodes = entitlements.Select(e => e.Code);
 
-                var updatedContent = await QuerySolrForUpdatedB2BContent(startDateValue, endDateValue, entitlementCodes);
+                var updatedContent = await QuerySolrForUpdatedB2BContent(startDateValue, endDateValue, entitlementCodes, searchByPublishedDate);
 
                 // Just return all the deleted Content IDs
                 var deletedContent = deletedContentIds.Select(id => new B2BDeletedContent() { ContentId = id }).ToList();
@@ -455,21 +456,16 @@ namespace Informa.Insights.SearchApi.SolrConnector
 
         private async Task<List<B2BUpdatedContent>> QuerySolrForUpdatedB2BContent(DateTime startDateValue,
             DateTime endDateValue,
-            IEnumerable<string> entitlementCodes)
+            IEnumerable<string> entitlementCodes, 
+            bool searchByPublishedDate)
         {
             var formattedStartDate = startDateValue.ToISO8601Zulu();
             // because we add 00:00:00 as the time, add 1 day to the end date to make this inclusive
             var formattedEndDate = endDateValue.AddDays(1).ToISO8601Zulu();
 
-            // entitlements are temporarily in tbd_entitlementcodes_t
-            // ex: "tbd_entitlementcodes_t":"PROD.FI,SPROD.FRI,TPROD.AP1",
-            // but will eventually be in addon_code_sm
-            // q=*:*&fq=addon_code_sm:('Code1', 'Code2') AND externalAppName:('Trax', ‘Forecaster’)
-            // 2020-08-07 probably will be externalappname_sm
-
-
-            // check based on update date
-            var query = $"{SolrFieldNames.UpdateDate}:[{formattedStartDate} TO {formattedEndDate}]";
+            // check based on update date by default
+            var searchDateField = searchByPublishedDate ? SolrFieldNames.PublishedDate : SolrFieldNames.UpdateDate;
+            var query = $"{searchDateField}:[{formattedStartDate} TO {formattedEndDate}]";
             var solrQuery = new SolrQuery(query);
 
             // Filter to only include Asset Family records

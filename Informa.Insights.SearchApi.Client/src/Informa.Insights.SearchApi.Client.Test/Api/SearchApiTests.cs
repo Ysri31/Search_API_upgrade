@@ -20,6 +20,7 @@ using Xunit;
 using Informa.Insights.SearchApi.Client.Client;
 using Informa.Insights.SearchApi.Client.Api;
 using Informa.Insights.SearchApi.Client.Model;
+using Newtonsoft.Json;
 
 namespace Informa.Insights.SearchApi.Client.Test
 {
@@ -36,8 +37,8 @@ namespace Informa.Insights.SearchApi.Client.Test
 
         public SearchApiTests()
         {
-            //instance = new Api.SearchApi("https://localhost:5001/v1");
-            instance = new Api.SearchApi("https://search-api.insightsdev.informatech.com/v1");
+            instance = new Api.SearchApi("https://localhost:5001/v1");
+            //instance = new Api.SearchApi("https://search-api.insightsdev.informatech.com/v1");
         }
 
         public void Dispose()
@@ -55,7 +56,7 @@ namespace Informa.Insights.SearchApi.Client.Test
             //Assert.IsType(typeof(SearchApi), instance, "instance is a SearchApi");
         }
 
-        
+
         /// <summary>
         /// Test B2bContentAssetsPost
         /// </summary>
@@ -67,7 +68,7 @@ namespace Informa.Insights.SearchApi.Client.Test
             //var response = instance.B2bContentAssetsPost(b2BContentAssetQuery);
             //Assert.IsType<B2BContentAssetQueryResponse> (response, "response is B2BContentAssetQueryResponse");
         }
-        
+
         /// <summary>
         /// Test B2bSearchPost
         /// </summary>
@@ -75,13 +76,46 @@ namespace Informa.Insights.SearchApi.Client.Test
         public void B2bSearchPostTest()
         {
             // TODO uncomment below to test the method and replace null with proper value
-            B2BContentQuery b2BContentQuery = new B2BContentQuery("2020-01-01", "2020-06-01", new List<EntitlementCode>());
+            //var entitlementCodesJson = "[{\"code\":\"SPTCSS\"},{\"code\":\"SPTCSS\"},{\"code\":\"SPBBAIS\"},{\"code\":\"SPWFTBSS\"},{\"code\":\"SPSPSIS\"},{\"code\":\"SPBBBPIS\"},{\"code\":\"SPWANSIS\"},{\"code\":\"AIAIS\"},{\"code\":\"SPOPIS\"},{\"code\":\"ETFSSS\"},{\"code\":\"MEACDIS\"},{\"code\":\"ETICTSPSSUS20\"},{\"code\":\"ETBPAIS\"},{\"code\":\"SPDCPIS\"},{\"code\":\"CMPB2BAPI\"},{\"code\":\"SPDESIS\"},{\"code\":\"SPWTIS\"},{\"code\":\"SPWTISSS\"},{\"code\":\"MSPWTFSS\"},{\"code\":\"SPCNSIS\"},{\"code\":\"SPUCCIS\"},{\"code\":\"CDWCHSS\"},{\"code\":\"MSPTVMSSS\"},{\"code\":\"METVOVIS\"},{\"code\":\"SPWCINVSS\"},{\"code\":\"SP5GSS\"},{\"code\":\"SPSPMRIS\"},{\"code\":\"MEVTIS\"},{\"code\":\"AIADMIS\"},{\"code\":\"CDSHIS\"},{\"code\":\"AIADMIS\"},{\"code\":\"MEMTDPDF\"},{\"code\":\"MEMTDPDF\"},{\"code\":\"SPSPOITIS\"},{\"code\":\"SPSPNVS\"},{\"code\":\"MEMEVS\"},{\"code\":\"SPAMCIS\"},{\"code\":\"SPESPESSS\"},{\"code\":\"ETEMAIS\"},{\"code\":\"ETITEOIS\"},{\"code\":\"SPEMIS\"},{\"code\":\"SPEUMIS\"},{\"code\":\"ETFSSS\"},{\"code\":\"ETICTSPSSEMPAC20\"},{\"code\":\"SPSOSMSIS\"},{\"code\":\"IOTSPIS\"},{\"code\":\"SPMIIS\"},{\"code\":\"CSCYACC\"},{\"code\":\"SPCSOSIS\"},{\"code\":\"SPMEAMIS\"},{\"code\":\"SPITSCSS\"},{\"code\":\"ETBPAIS\"},{\"code\":\"SPOCIS\"}]";
+            var entitlementCodesJson = "[{\"code\":\"DDICMT\"},{\"code\":\"MAICVTMR20\"}]";
+
+            List<EntitlementCode> entitlements = JsonConvert.DeserializeObject<List<EntitlementCode>>(entitlementCodesJson);
+            var startDate = "2020-06-01";
+            var endDate = "2020-09-30";
+            var searchByPublishedDate = false;
+            var b2BContentQuery = new B2BContentQuery(startDate, endDate, entitlements, searchByPublishedDate);
             var response = instance.B2bSearchPost(b2BContentQuery);
             //Assert.IsType<B2BContentQueryResponse> (response, "response is B2BContentQueryResponse");
             Assert.NotNull(response);
             Assert.NotNull(response.B2bContentResults);
+            var expectedCount = 11;
+            Assert.Equal(expectedCount, response.B2bContentResults.UpdatedContent.Count);
         }
-        
+
+        /// <summary>
+        /// Test B2bSearchPost by Published Date
+        /// </summary>
+        [Fact]
+        public void B2bSearchByPublishedDateTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //var entitlementCodesJson = "[{\"code\":\"SPTCSS\"},{\"code\":\"SPTCSS\"},{\"code\":\"SPBBAIS\"},{\"code\":\"SPWFTBSS\"},{\"code\":\"SPSPSIS\"},{\"code\":\"SPBBBPIS\"},{\"code\":\"SPWANSIS\"},{\"code\":\"AIAIS\"},{\"code\":\"SPOPIS\"},{\"code\":\"ETFSSS\"},{\"code\":\"MEACDIS\"},{\"code\":\"ETICTSPSSUS20\"},{\"code\":\"ETBPAIS\"},{\"code\":\"SPDCPIS\"},{\"code\":\"CMPB2BAPI\"},{\"code\":\"SPDESIS\"},{\"code\":\"SPWTIS\"},{\"code\":\"SPWTISSS\"},{\"code\":\"MSPWTFSS\"},{\"code\":\"SPCNSIS\"},{\"code\":\"SPUCCIS\"},{\"code\":\"CDWCHSS\"},{\"code\":\"MSPTVMSSS\"},{\"code\":\"METVOVIS\"},{\"code\":\"SPWCINVSS\"},{\"code\":\"SP5GSS\"},{\"code\":\"SPSPMRIS\"},{\"code\":\"MEVTIS\"},{\"code\":\"AIADMIS\"},{\"code\":\"CDSHIS\"},{\"code\":\"AIADMIS\"},{\"code\":\"MEMTDPDF\"},{\"code\":\"MEMTDPDF\"},{\"code\":\"SPSPOITIS\"},{\"code\":\"SPSPNVS\"},{\"code\":\"MEMEVS\"},{\"code\":\"SPAMCIS\"},{\"code\":\"SPESPESSS\"},{\"code\":\"ETEMAIS\"},{\"code\":\"ETITEOIS\"},{\"code\":\"SPEMIS\"},{\"code\":\"SPEUMIS\"},{\"code\":\"ETFSSS\"},{\"code\":\"ETICTSPSSEMPAC20\"},{\"code\":\"SPSOSMSIS\"},{\"code\":\"IOTSPIS\"},{\"code\":\"SPMIIS\"},{\"code\":\"CSCYACC\"},{\"code\":\"SPCSOSIS\"},{\"code\":\"SPMEAMIS\"},{\"code\":\"SPITSCSS\"},{\"code\":\"ETBPAIS\"},{\"code\":\"SPOCIS\"}]";
+            var entitlementCodesJson = "[{\"code\":\"DDICMT\"},{\"code\":\"MAICVTMR20\"}]";
+
+            List<EntitlementCode> entitlements = JsonConvert.DeserializeObject<List<EntitlementCode>>(entitlementCodesJson);
+            var startDate = "2020-06-01";
+            var endDate = "2020-09-30";
+            var searchByPublishedDate = true;
+            var b2BContentQuery = new B2BContentQuery(startDate, endDate, entitlements, searchByPublishedDate);
+            var response = instance.B2bSearchPost(b2BContentQuery);
+            //Assert.IsType<B2BContentQueryResponse> (response, "response is B2BContentQueryResponse");
+            Assert.NotNull(response);
+            Assert.NotNull(response.B2bContentResults); 
+            var expectedCount = 128;
+            Assert.Equal(expectedCount, response.B2bContentResults.UpdatedContent.Count);
+
+        }
+
         /// <summary>
         /// Test LookupLegacyContentLegacyContentIdGet
         /// </summary>
@@ -93,7 +127,7 @@ namespace Informa.Insights.SearchApi.Client.Test
             //var response = instance.LookupLegacyContentLegacyContentIdGet(legacyContentId);
             //Assert.IsType<LegacyContentLookupResponse> (response, "response is LegacyContentLookupResponse");
         }
-        
+
         /// <summary>
         /// Test LookupLegacyContentPost
         /// </summary>
@@ -105,7 +139,7 @@ namespace Informa.Insights.SearchApi.Client.Test
             //var response = instance.LookupLegacyContentPost(legacyContentLookupQuery);
             //Assert.IsType<LegacyContentLookupResponse> (response, "response is LegacyContentLookupResponse");
         }
-        
+
         /// <summary>
         /// Test LookupPost
         /// </summary>
@@ -128,7 +162,7 @@ namespace Informa.Insights.SearchApi.Client.Test
                 Assert.Contains(response.ContentLookupResults, clr => clr.ContentId == contentId);
             }
         }
-        
+
         /// <summary>
         /// Test SearchPost
         /// </summary>
@@ -170,7 +204,7 @@ namespace Informa.Insights.SearchApi.Client.Test
             //var response = instance.UpdateContentPost(contentUpdate);
             //Assert.IsType<ContentUpdateResponse> (response, "response is ContentUpdateResponse");
         }
-        
+
         /// <summary>
         /// Test UpdateContentsPost
         /// </summary>
@@ -182,7 +216,7 @@ namespace Informa.Insights.SearchApi.Client.Test
             //var response = instance.UpdateContentsPost(contentUpdate);
             //Assert.IsType<ContentUpdatesResponse> (response, "response is ContentUpdatesResponse");
         }
-        
+
     }
 
 }
