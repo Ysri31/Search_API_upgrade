@@ -48,17 +48,6 @@ pipeline {
              cleanWs deleteDirs: true
          }
       }
-      stage('Deploy to PRF') {
-         agent any
-         input{
-            message "Deploy to PRF?"
-         }
-         steps {
-             unstash 'build'
-             step([$class: 'AWSCodeDeployPublisher', applicationName: "ins-prf-${APPLICATION_SUFFIX}", deploymentGroupAppspec: true, deploymentGroupName: 'prf', deploymentMethod: 'deploy', excludes: '', iamRoleArn: '', includes: '**', region: 'us-east-1', s3bucket: 'insights-artifacts', s3prefix: "prf/${PROJECT}/${BUILD_NUMBER}/", subdirectory: '/build', versionFileName: "${ZIPFILE}", waitForCompletion: true])
-             cleanWs deleteDirs: true
-         }
-      }
       stage('Deploy to Prod') {
          agent any
          input{
