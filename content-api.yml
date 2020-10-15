@@ -5,7 +5,7 @@ info:
     name: Leander Vanderbijl
   description: API description for content queries to the insights authoring (cms) platform
   title: Informa Insights CMS Search API
-  version: 0.1.12
+  version: 0.1.13
 servers:
   - url: https://api.insights.com/{basePath}/
     variables:
@@ -222,6 +222,10 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/EntitlementCode'
+        searchByPublishedDate:
+          description: If true, then returns content based on published date. If false (default), then returns content based on update date.
+          type: boolean
+          default: false
     EntitlementCode:
       title: object to represent a single entitlement code
       type: object

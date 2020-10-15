@@ -65,7 +65,8 @@ namespace Informa.Insights.SearchApi.Controllers.Implementations
 
                 var contentResults = await _solrContentSearch.QueryB2BContent(b2BContentQuery.StartDate,
                                                b2BContentQuery.EndDate,
-                                               b2BContentQuery.Entitlements, 
+                                               b2BContentQuery.Entitlements,
+                                               b2BContentQuery.SearchByPublishedDate,
                                                deletedContentIds);
 
                 var response = B2BContentQueryResponse.SuccessfulResponse(contentResults);
