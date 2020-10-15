@@ -50,7 +50,7 @@ namespace Informa.Insights.SearchApi.Tests
             var articleNumber = "OM006498";
             var baseOmdiaUrl = "https://uat.omdia.com";
             var canonicalUrl = ModelConverters.BuildCanonicalUrl(title, articleNumber, baseOmdiaUrl);
-            var expected = "https://uat.omdia.com/OM006498/amd-didnt-come-to-playit-came-to-slay";
+            var expected = "https://uat.omdia.com/OM006498";
             Assert.AreEqual(expected, canonicalUrl);
         }
     }

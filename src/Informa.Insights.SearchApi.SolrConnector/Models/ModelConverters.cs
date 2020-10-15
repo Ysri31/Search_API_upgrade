@@ -121,11 +121,24 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
 
         public static string BuildCanonicalUrl(string title, string articleNumber, string baseOmdiaUrl)
         {
-            var safeTitle = title.Replace(" ", "-").ToLower();
-            // now remove any unicode
-            var saferTitle = safeTitle.RemoveUnicodeCharacters();
+            //var safeTitle = title.Replace(" ", "-").ToLower();
+            //// now remove any unicode
+            //var saferTitle = safeTitle.RemoveUnicodeCharacters();
 
-            var fullUrl = $"{baseOmdiaUrl}/{articleNumber}/{saferTitle}";
+            //var fullUrl = $"{baseOmdiaUrl}/{articleNumber}/{saferTitle}";
+            //return fullUrl;
+            var newCanonicalUrl = BuildCanonicalUrl(articleNumber, baseOmdiaUrl);
+            return newCanonicalUrl;
+        }
+        /// <summary>
+        /// Returns only the article number in the URL
+        /// </summary>
+        /// <param name="articleNumber"></param>
+        /// <param name="baseOmdiaUrl"></param>
+        /// <returns></returns>
+        public static string BuildCanonicalUrl(string articleNumber, string baseOmdiaUrl)
+        {
+            var fullUrl = $"{baseOmdiaUrl}/{articleNumber}";
             return fullUrl;
         }
 
