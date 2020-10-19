@@ -65,7 +65,8 @@ namespace Informa.Insights.SearchApi
         {
             services.AddAntiforgery();
             services.AddSingleton(AppSecrets);
-            
+            services.AddHttpContextAccessor();
+
             services.AddSolrNet<PublishedUpdatableContent>(AppSecrets.WebSolrBaseUri);
             services.AddSolrNet<AllUpdatableContent>(AppSecrets.MasterSolrBaseUri);
             
@@ -208,6 +209,7 @@ namespace Informa.Insights.SearchApi
                 .ReadFrom.Configuration(Configuration)
                 .AddInformaAWSSerilog(logGroupName, logStreamPrefix, region)
                 .WriteTo.Console()
+                .Enrich.WithCorrelationId()
                 .CreateLogger().ForContext<Program>();
         }
     }
