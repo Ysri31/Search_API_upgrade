@@ -209,7 +209,7 @@ namespace Informa.Insights.SearchApi
                 .ReadFrom.Configuration(Configuration)
                 .AddInformaAWSSerilog(logGroupName, logStreamPrefix, region)
                 .WriteTo.Console()
-                .Enrich.WithCorrelationId()
+                .Enrich.WithCorrelationIdHeader()
                 .CreateLogger().ForContext<Program>();
         }
     }
