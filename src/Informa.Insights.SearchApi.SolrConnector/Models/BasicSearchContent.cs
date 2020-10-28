@@ -18,6 +18,8 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
             SolrFieldNames.ContentId,
             SolrFieldNames.Authors,
             SolrFieldNames.ContentType,
+            SolrFieldNames.Free,
+            SolrFieldNames.FreeWithRegistration,
             SolrFieldNames.Title,
             SolrFieldNames.TemplateName
         };
@@ -53,5 +55,17 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         /// </summary>
         [SolrField(SolrFieldNames.TemplateName)]
         public string TemplateName { get; set; }
+
+        /// <summary>
+        /// Free content
+        /// </summary>
+        [SolrField(SolrFieldNames.Free)]
+        public bool Free { get; set; }
+
+        /// <summary>
+        /// Free content with registration
+        /// </summary>
+        [SolrField(SolrFieldNames.FreeWithRegistration)]
+        public bool FreeWithRegistration { get; set; }
     }
 }

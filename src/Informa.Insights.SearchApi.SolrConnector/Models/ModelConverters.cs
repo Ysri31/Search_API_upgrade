@@ -28,6 +28,8 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
                         ContentType = result.ContentType, // NOTE: Was previously returning result.TemplateName,
                         //Subtitle = result.Subtitle,
                         Title = result.Title,
+                        Free = result.Free,
+                        FreeWithRegistration = result.FreeWithRegistration
 
                         //Name = result.Name,
                         //GUID = result.Group,
