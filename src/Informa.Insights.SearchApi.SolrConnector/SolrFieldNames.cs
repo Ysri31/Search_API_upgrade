@@ -39,6 +39,10 @@
 
         public const string FranceTelecomFacets = "facetfrancetelecom_sm";
 
+        public const string Free = "free_b";
+
+        public const string FreeWithRegistration = "free_with_registration_b";
+
         // Guid - not needed?
         public const string Group = "_group";
 
