@@ -18,8 +18,6 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
             SolrFieldNames.ContentId,
             SolrFieldNames.Authors,
             SolrFieldNames.ContentType,
-            SolrFieldNames.Free,
-            SolrFieldNames.FreeWithRegistration,
             SolrFieldNames.Title,
             SolrFieldNames.TemplateName
         };

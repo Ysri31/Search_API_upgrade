@@ -27,9 +27,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
                         ContentId = result.ArticleNumber,
                         ContentType = result.ContentType, // NOTE: Was previously returning result.TemplateName,
                         //Subtitle = result.Subtitle,
-                        Title = result.Title,
-                        Free = result.Free,
-                        FreeWithRegistration = result.FreeWithRegistration
+                        Title = result.Title
 
                         //Name = result.Name,
                         //GUID = result.Group,
@@ -52,7 +50,10 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
             {
                 ContentId = result.ArticleNumber,
                 Title = result.Title,
-                Exists = true // The query will only return found objects
+                Exists = true, // The query will only return found objects
+                ContentType = result.ContentType,
+                Free = result.Free,
+                FreeWithRegistration = result.FreeWithRegistration
             }).ToList();
 
             return contentResults;
@@ -320,7 +321,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
             return assets;
         }
 
-                /// <summary>
+        /// <summary>
         /// Takes the combined values and returns a distinct list of service areas
         /// </summary>
         /// <param name="serviceAreasAndProducts"></param>
@@ -336,7 +337,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
                 }
                 // Each service area will be listed on its own
                 // so we can exclude any that don't have a |
-                var serviceAreas = serviceAreasAndProducts.Where(sap=>!sap.Contains('|'));
+                var serviceAreas = serviceAreasAndProducts.Where(sap => !sap.Contains('|'));
                 if (serviceAreas == null || !serviceAreas.Any())
                 {
                     return new List<string>();
@@ -349,7 +350,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
                 return new List<string>();
             }
         }
-        
+
         /// <summary>
         /// Takes the combined values and returns a distinct list of product names
         /// </summary>
@@ -366,7 +367,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
                 }
                 // Each service area will be listed on its own
                 // so we can exclude any that don't have a |
-                var products = serviceAreasAndProducts.Where(sap=>sap.Contains('|')).Select(sap=>sap.Split('|')[1]);
+                var products = serviceAreasAndProducts.Where(sap => sap.Contains('|')).Select(sap => sap.Split('|')[1]);
                 if (products == null || !products.Any())
                 {
                     return new List<string>();
