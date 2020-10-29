@@ -16,7 +16,10 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         public static readonly ICollection<string> FieldList = new List<string>
         {
             SolrFieldNames.ContentId,
-            SolrFieldNames.Title
+            SolrFieldNames.Title,
+            SolrFieldNames.ContentType,
+            SolrFieldNames.Free,
+            SolrFieldNames.FreeWithRegistration
         };
 
         /// <summary>
@@ -30,6 +33,24 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         /// </summary>
         [SolrField(SolrFieldNames.Title)]
         public string Title { get; set; }
+
+        /// <summary>
+        /// Facet is used on Search page for filtering. 
+        /// </summary>
+        [SolrField(SolrFieldNames.ContentType)]
+        public string ContentType { get; set; }
+
+        /// <summary>
+        /// Free content
+        /// </summary>
+        [SolrField(SolrFieldNames.Free)]
+        public bool Free { get; set; }
+
+        /// <summary>
+        /// Free content with registration
+        /// </summary>
+        [SolrField(SolrFieldNames.FreeWithRegistration)]
+        public bool FreeWithRegistration { get; set; }
 
     }
 }
