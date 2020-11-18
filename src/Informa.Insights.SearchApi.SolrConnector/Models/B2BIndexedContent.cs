@@ -28,6 +28,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
             SolrFieldNames.ServiceAreasAndProducts,
             SolrFieldNames.FranceTelecomFacets,
             SolrFieldNames.AssetsJson,
+            SolrFieldNames.SecureVideosJson,
             SolrFieldNames.AssetImagesJson,
             SolrFieldNames.AssetFamilyExportJson,
             SolrFieldNames.ModifiedDate,
@@ -140,6 +141,12 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         /// </summary>
         [SolrField(SolrFieldNames.AssetImagesJson)]
         public string AssetImagesJson { get; set; }
+
+        /// <summary>
+        /// This has the JSON with for HTML image assets links and its metadata. 
+        /// </summary>
+        [SolrField(SolrFieldNames.SecureVideosJson)]
+        public string SecureVideosJson { get; set; }
 
         /// <summary>
         /// The type of template.

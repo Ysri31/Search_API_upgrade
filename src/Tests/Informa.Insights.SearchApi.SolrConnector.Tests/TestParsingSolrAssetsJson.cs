@@ -54,6 +54,17 @@ namespace Informa.Insights.SearchApi.SolrConnector.Tests
             Assert.IsTrue(assets.Any(ass => !string.IsNullOrEmpty(ass.DynamicName)));
         }
 
+        [TestMethod]
+        public void TestParseSecureVideosJson()
+        {
+            var assetsJson = GetSampleSolrSecureVideosJsonFromFile();
+            var assetsJObject = JObject.Parse(assetsJson);
+            Assert.IsNotNull(assetsJObject);
+            var assets = ModelConverters.GetAssets(assetsJson);
+            Assert.IsTrue(assets.Any());
+            Assert.IsTrue(assets.Count == 1);
+        }
+
         private static string GetSampleSolrAssetsJsonFromFile()
         {
             var assetsJsonFile = "SolrAssetsJson.json";
@@ -71,6 +82,13 @@ namespace Informa.Insights.SearchApi.SolrConnector.Tests
         private static string GetSampleSolrAssetImagesJsonFromFile()
         {
             var assetsJsonFile = "SolrAssetImagesJson.json";
+            var assetsText = File.ReadAllText(assetsJsonFile);
+            return assetsText;
+        }
+
+        private static string GetSampleSolrSecureVideosJsonFromFile()
+        {
+            var assetsJsonFile = "SolrSecureVideosJson.json";
             var assetsText = File.ReadAllText(assetsJsonFile);
             return assetsText;
         }
