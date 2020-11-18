@@ -15,6 +15,8 @@
 
         public const string AssetsJson = "assets_s";
 
+        public const string SecureVideosJson = "assetsecurevideos_s";
+
         public const string Authors = "facetauthornames_sm";
 
         // IPP-5740 - Body is now downloaded as HTML

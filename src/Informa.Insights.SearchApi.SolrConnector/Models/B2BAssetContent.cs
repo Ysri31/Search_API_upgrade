@@ -19,7 +19,8 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
             SolrFieldNames.ArticlePath,
             SolrFieldNames.AssetsJson,
             SolrFieldNames.AssetImagesJson,
-            SolrFieldNames.AssetFamilyExportJson
+            SolrFieldNames.AssetFamilyExportJson,
+            SolrFieldNames.SecureVideosJson
         };
 
         /// <summary>
@@ -56,6 +57,13 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         /// </summary>
         [SolrField(SolrFieldNames.AssetImagesJson)]
         public string AssetImagesJson { get; set; }
+
+        /// <summary>
+        /// This has the JSON with Secure Video assets links and its metadata. 
+        /// JSON contains media-id, displayname, actual size in kb , mime/type
+        /// </summary>
+        [SolrField(SolrFieldNames.SecureVideosJson)]
+        public string SecureVideosJson { get; set; }
 
     }
 }

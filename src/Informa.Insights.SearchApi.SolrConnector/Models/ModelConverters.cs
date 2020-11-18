@@ -94,7 +94,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
                         PublishedDate = result.PublishedDate.ToISO8601_YYYYMMDD(),
                         ServiceAreas = ParseServiceAreas(result.ServiceAreasAndProducts),
                         FranceTelecomFacets = result.FranceTelecomFacets ?? new List<string>(),
-                        Assets = GetAssets(result.AssetsJson, result.AssetFamilyExportJson),
+                        Assets = GetAssets(result.AssetsJson, result.AssetFamilyExportJson, result.SecureVideosJson),
                         ImageAssets = GetAssets(result.AssetImagesJson),
                         //IsParentArticle = result.IsParentArticle,
                         //TempEntitlementCodes = result.TempEntitlementCodes,
@@ -178,7 +178,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
                     {
                         ContentId = result.ArticleNumber,
                         ArticlePath = result.ArticlePath,
-                        Assets = GetAssets(result.AssetsJson, result.AssetFamilyExportJson),
+                        Assets = GetAssets(result.AssetsJson, result.AssetFamilyExportJson, result.SecureVideosJson),
                         ImageAssets = GetAssets(result.AssetImagesJson)
                     });
                 }
@@ -235,7 +235,8 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         /// Converts the Solr Assets JSON AND Asset Family Exports Assets into a collection of <see cref="Asset"/>s.
         /// </summary>
         /// <returns></returns>
-        public static List<Asset> GetAssets(string assetsJson, string assetFamilyExportJson)
+        /// <param name="secureVideosJson"></param>
+        public static List<Asset> GetAssets(string assetsJson, string assetFamilyExportJson, string secureVideosJson)
         {
             var primaryAssets = GetAssets(assetsJson);
             var exportedAssets = GetExportedAssets(assetFamilyExportJson);
@@ -244,6 +245,12 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
             //    exportedAsset.ExportedContent = true;
             //}
             primaryAssets.AddRange(exportedAssets);
+
+            if (!string.IsNullOrEmpty(secureVideosJson))
+            {
+                var secureVideosAssets = GetAssets(secureVideosJson);
+                primaryAssets.AddRange(secureVideosAssets);
+            }
             return primaryAssets;
         }
 
