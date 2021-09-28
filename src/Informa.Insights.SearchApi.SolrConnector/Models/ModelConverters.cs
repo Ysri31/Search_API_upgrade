@@ -94,7 +94,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
                         PublishedDate = result.PublishedDate.ToISO8601_YYYYMMDD(),
                         ServiceAreas = ParseServiceAreas(result.ServiceAreasAndProducts),
                         FranceTelecomFacets = result.FranceTelecomFacets ?? new List<string>(),
-                        Assets = GetAssets(result.AssetsJson, result.AssetFamilyExportJson, result.SecureVideosJson),
+                        Assets = GetAssets(result.AssetsJson, result.AssetFamilyExportJson, result.SecureVideosJson, result.DonotExportb),
                         ImageAssets = GetAssets(result.AssetImagesJson),
                         //IsParentArticle = result.IsParentArticle,
                         //TempEntitlementCodes = result.TempEntitlementCodes,
@@ -178,7 +178,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
                     {
                         ContentId = result.ArticleNumber,
                         ArticlePath = result.ArticlePath,
-                        Assets = GetAssets(result.AssetsJson, result.AssetFamilyExportJson, result.SecureVideosJson),
+                        Assets = GetAssets(result.AssetsJson, result.AssetFamilyExportJson, result.SecureVideosJson, result.DonotExportb),
                         ImageAssets = GetAssets(result.AssetImagesJson)
                     });
                 }
@@ -236,15 +236,21 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         /// </summary>
         /// <returns></returns>
         /// <param name="secureVideosJson"></param>
-        public static List<Asset> GetAssets(string assetsJson, string assetFamilyExportJson, string secureVideosJson)
+        public static List<Asset> GetAssets(string assetsJson, string assetFamilyExportJson, string secureVideosJson, Boolean donotexportb)
         {
             var primaryAssets = GetAssets(assetsJson);
-            var exportedAssets = GetExportedAssets(assetFamilyExportJson);
-            //foreach (var exportedAsset in exportedAssets)
-            //{
-            //    exportedAsset.ExportedContent = true;
-            //}
-            primaryAssets.AddRange(exportedAssets);
+
+            // Added by adarsh on 24 sep
+            if (donotexportb == false)
+            {
+                var exportedAssets = GetExportedAssets(assetFamilyExportJson);
+                //foreach (var exportedAsset in exportedAssets)
+                //{
+                //    exportedAsset.ExportedContent = true;
+                //}           
+
+                primaryAssets.AddRange(exportedAssets);
+            }
 
             if (!string.IsNullOrEmpty(secureVideosJson))
             {

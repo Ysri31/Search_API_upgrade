@@ -34,6 +34,9 @@
 
         public const string ContentType = "facetcontenttype_s";
 
+        // Restriction for Assets
+        public const string DonotExport = "do_not_export_b";
+
         // Not needed - this can be removed
         public const string Creator = "_creator";
 

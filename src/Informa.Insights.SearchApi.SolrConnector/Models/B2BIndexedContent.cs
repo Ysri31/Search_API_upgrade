@@ -36,8 +36,18 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
             SolrFieldNames.UpdateDate,
             SolrFieldNames.HotTopics,
             SolrFieldNames.ProductTypes,
+            SolrFieldNames.DonotExport,
             //SolrFieldNames.CanonicalUrl, // IPP-5673 Canonical URL no longer exists in Solr
-            SolrFieldNames.ContentSubtype            
+            SolrFieldNames.ContentSubtype
+        };
+
+        public static readonly ICollection<string> FieldList_ddl = new List<string>
+        {
+
+            SolrFieldNames.Regions,
+            SolrFieldNames.Companies,
+            SolrFieldNames.HotTopics
+
         };
 
         /// <summary>
@@ -106,6 +116,12 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         /// </summary>
         [SolrField(SolrFieldNames.PublishedDate)]
         public DateTime PublishedDate { get; set; }
+
+        /// <summary>
+        /// Used for ExportAsset filtering on Search page
+        /// </summary>
+        [SolrField(SolrFieldNames.DonotExport)]
+        public Boolean DonotExportb { get; set; }
 
         /// <summary>
         /// Taxonomy. Service Areas and Product names.
