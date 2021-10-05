@@ -70,7 +70,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         /// Used for ExportAsset filtering on Search page
         /// </summary>
         [SolrField(SolrFieldNames.DonotExport)]
-        public Boolean DonotExportb { get; set; }
+        public Boolean DonotExport { get; set; }
 
     }
 }

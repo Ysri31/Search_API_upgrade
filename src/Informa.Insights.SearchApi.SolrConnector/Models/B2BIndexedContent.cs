@@ -41,15 +41,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
             SolrFieldNames.ContentSubtype
         };
 
-        public static readonly ICollection<string> FieldList_ddl = new List<string>
-        {
-
-            SolrFieldNames.Regions,
-            SolrFieldNames.Companies,
-            SolrFieldNames.HotTopics
-
-        };
-
+      
         /// <summary>
         /// Sitecore ContentId
         /// </summary>
@@ -121,7 +113,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         /// Used for ExportAsset filtering on Search page
         /// </summary>
         [SolrField(SolrFieldNames.DonotExport)]
-        public Boolean DonotExportb { get; set; }
+        public Boolean DonotExport { get; set; }
 
         /// <summary>
         /// Taxonomy. Service Areas and Product names.
