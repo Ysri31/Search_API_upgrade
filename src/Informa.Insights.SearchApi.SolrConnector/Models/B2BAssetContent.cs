@@ -20,7 +20,8 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
             SolrFieldNames.AssetsJson,
             SolrFieldNames.AssetImagesJson,
             SolrFieldNames.AssetFamilyExportJson,
-            SolrFieldNames.SecureVideosJson
+            SolrFieldNames.SecureVideosJson,
+            SolrFieldNames.DonotExport
         };
 
         /// <summary>
@@ -64,6 +65,12 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         /// </summary>
         [SolrField(SolrFieldNames.SecureVideosJson)]
         public string SecureVideosJson { get; set; }
+
+        /// <summary>
+        /// Used for ExportAsset filtering on Search page
+        /// </summary>
+        [SolrField(SolrFieldNames.DonotExport)]
+        public Boolean DonotExport { get; set; }
 
     }
 }

@@ -36,10 +36,12 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
             SolrFieldNames.UpdateDate,
             SolrFieldNames.HotTopics,
             SolrFieldNames.ProductTypes,
+            SolrFieldNames.DonotExport,
             //SolrFieldNames.CanonicalUrl, // IPP-5673 Canonical URL no longer exists in Solr
-            SolrFieldNames.ContentSubtype            
+            SolrFieldNames.ContentSubtype
         };
 
+      
         /// <summary>
         /// Sitecore ContentId
         /// </summary>
@@ -106,6 +108,12 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         /// </summary>
         [SolrField(SolrFieldNames.PublishedDate)]
         public DateTime PublishedDate { get; set; }
+
+        /// <summary>
+        /// Used for ExportAsset filtering on Search page
+        /// </summary>
+        [SolrField(SolrFieldNames.DonotExport)]
+        public Boolean DonotExport { get; set; }
 
         /// <summary>
         /// Taxonomy. Service Areas and Product names.
