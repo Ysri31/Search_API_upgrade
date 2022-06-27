@@ -13,7 +13,7 @@
 
         public const string AssetImagesJson = "assetimages_s";
 
-        public const string AssetsJson = "assets_s";
+        public const string AssetsJson = "assets_t";
 
         public const string SecureVideosJson = "assetsecurevideos_s";
 
