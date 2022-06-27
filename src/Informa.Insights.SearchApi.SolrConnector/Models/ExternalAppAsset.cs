@@ -15,7 +15,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         public string ExternalAppID => this.ParseTraxDatasetId();
     }
     /// <summary>
-    /// The blob of JSON stored in the assets_s field
+    /// The blob of JSON stored in the assets_t field
     /// </summary>
     public class AssetJson
     {
