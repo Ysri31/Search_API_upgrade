@@ -4,7 +4,7 @@ using System.Linq;
 namespace Informa.Insights.SearchApi.SolrConnector.Models
 {
     /// <summary>
-    /// Base Asset, stored in JSON string as assets_s and assetimages_s in Solr
+    /// Base Asset, stored in JSON string as assets_t and assetimages_s in Solr
     /// </summary>
     public class SolrAsset
     {

@@ -38,7 +38,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         /// are stored as a JSON blob.
         /// Will contain <see cref="ExternalAppAsset"/>s
         /// </summary>
-        [SolrField("assets_s")]
+        [SolrField("assets_t")]
         public string AssetsJson { get; set; }
 
         /// <summary>
