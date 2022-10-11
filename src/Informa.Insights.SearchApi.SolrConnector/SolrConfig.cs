@@ -181,7 +181,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
         {
             // Need to OR individual queries
             // A space creates an OR query in Solr. ", " would create an AND query.
-            var joinedCodes = string.Join(" ", entitlementCodes.Distinct());
+            var joinedCodes = string.Join(" OR ", entitlementCodes.Distinct());
             var addonQueries = $"{SolrFieldNames.AddonCodes}:({joinedCodes})";
             var filterByAddonCodes = new SolrQuery(addonQueries);
             return filterByAddonCodes;
