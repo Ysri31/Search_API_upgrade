@@ -368,9 +368,13 @@ namespace Informa.Insights.SearchApi.SolrConnector
                 var solrQuery = new SolrQuery(query);
                 // Filter to only include Asset Family records
                 var queryOptions = SolrConfig.B2BAssetQueryOptions;
-
-                var filterByAddonCodes = SolrConfig.FilterByAddonCodes(entitlementCodes);
-                queryOptions.FilterQueries.Add(filterByAddonCodes);
+                /// REM: Added If condiotion for a workaround to bypass entiltelments in FL
+                /// can be removed when proper solution is developed.
+                if (entitlementCodes.Count() <= 500)
+                {
+                    var filterByAddonCodes = SolrConfig.FilterByAddonCodes(entitlementCodes);
+                    queryOptions.FilterQueries.Add(filterByAddonCodes);
+                }
 
                 var results = await _solrAllContent_B2BAssets.QueryAsync(solrQuery, queryOptions);
                 LogSolrResults(results);
@@ -405,7 +409,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
         public async Task<B2BContentResults> QueryB2BContent(string startDate,
             string endDate,
             List<EntitlementCode> entitlements,
-            bool searchByPublishedDate, 
+            bool searchByPublishedDate,
             List<string> deletedContentIds)
         {
             // check for query validity
@@ -456,7 +460,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
 
         private async Task<List<B2BUpdatedContent>> QuerySolrForUpdatedB2BContent(DateTime startDateValue,
             DateTime endDateValue,
-            IEnumerable<string> entitlementCodes, 
+            IEnumerable<string> entitlementCodes,
             bool searchByPublishedDate)
         {
             var formattedStartDate = startDateValue.ToISO8601Zulu();
@@ -472,8 +476,13 @@ namespace Informa.Insights.SearchApi.SolrConnector
             var queryOptions = SolrConfig.B2BQueryOptions;
 
             // then filter to only the entitlements
-            var filterByAddonCodes = SolrConfig.FilterByAddonCodes(entitlementCodes);
-            queryOptions.FilterQueries.Add(filterByAddonCodes);
+            /// REM: Added If condiotion for a workaround to bypass entiltelments in FL
+            /// can be removed when proper solution is developed.
+            if (entitlementCodes.Count() <= 500)
+            {
+                var filterByAddonCodes = SolrConfig.FilterByAddonCodes(entitlementCodes);
+                queryOptions.FilterQueries.Add(filterByAddonCodes);
+            }
 
             var solrUpdatedResults = await _solrPublishedContent_B2B.QueryAsync(solrQuery, queryOptions);
             LogSolrResults(solrUpdatedResults);
@@ -495,7 +504,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
         }
 
         [Obsolete("This was not a reliable method for finding deleted content (because it may no longer exist).")]
-        private async Task<List<B2BDeletedContent>> QuerySolrForDeletedB2BContent(IEnumerable<string> entitlementCodes, 
+        private async Task<List<B2BDeletedContent>> QuerySolrForDeletedB2BContent(IEnumerable<string> entitlementCodes,
             List<string> deletedContentIds)
         {
             // the deleted Content IDs are already filtered by the date range.
