@@ -368,7 +368,8 @@ namespace Informa.Insights.SearchApi.SolrConnector
                 var solrQuery = new SolrQuery(query);
                 // Filter to only include Asset Family records
                 var queryOptions = SolrConfig.B2BAssetQueryOptions;
-
+                /// REM: Added If condiotion for a workaround to bypass entiltelments in FL
+                /// can be removed when proper solution is developed.
                 if (entitlementCodes.Count() <= 500)
                 {
                     var filterByAddonCodes = SolrConfig.FilterByAddonCodes(entitlementCodes);
@@ -475,6 +476,8 @@ namespace Informa.Insights.SearchApi.SolrConnector
             var queryOptions = SolrConfig.B2BQueryOptions;
 
             // then filter to only the entitlements
+            /// REM: Added If condiotion for a workaround to bypass entiltelments in FL
+            /// can be removed when proper solution is developed.
             if (entitlementCodes.Count() <= 500)
             {
                 var filterByAddonCodes = SolrConfig.FilterByAddonCodes(entitlementCodes);
