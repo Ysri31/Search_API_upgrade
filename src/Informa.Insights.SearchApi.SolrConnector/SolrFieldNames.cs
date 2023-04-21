@@ -100,5 +100,7 @@
 
         public const string UpdateDate = "__smallupdateddate_tdt";
 
+        public const string TopicTaxonomies = "facettopic_sm"; // Added for ISW-11495 to add Topics
+
     }
 }
