@@ -194,5 +194,11 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         //[SolrField(SolrFieldNames.CanonicalUrl)]
         //public string CanonicalUrl { get; set; }
 
+        /// <summary>
+        /// Topic Taxanomy
+        /// </summary>
+        [SolrField(SolrFieldNames.TopicTaxonomies)]
+        public List<string> TopicTaxonomies { get; set; }
+
     }
 }

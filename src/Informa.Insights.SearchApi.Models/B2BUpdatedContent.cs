@@ -200,6 +200,9 @@ namespace Informa.Insights.SearchApi.Models
         [DataMember(Name="canonicalUrl", EmitDefaultValue=false)]
         public string CanonicalUrl { get; set; }
 
+        [DataMember(Name = "topics", EmitDefaultValue = false)]
+        public List<string> Topics { get; set; }
+
         /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
@@ -233,6 +236,7 @@ namespace Informa.Insights.SearchApi.Models
             sb.Append("  ProductTypes: ").Append(ProductTypes).Append("\n");
             sb.Append("  Products: ").Append(Products).Append("\n");
             sb.Append("  CanonicalUrl: ").Append(CanonicalUrl).Append("\n");
+            sb.Append("  Topics: ").Append(Topics).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -404,6 +408,12 @@ namespace Informa.Insights.SearchApi.Models
                     CanonicalUrl == other.CanonicalUrl ||
                     CanonicalUrl != null &&
                     CanonicalUrl.Equals(other.CanonicalUrl)
+                )&&
+                (
+                    Topics == other.Topics ||
+                    Topics != null &&
+                    other.Topics != null &&
+                    Topics.SequenceEqual(other.Topics)
                 );
         }
 
@@ -467,6 +477,8 @@ namespace Informa.Insights.SearchApi.Models
                     hashCode = hashCode * 59 + Products.GetHashCode();
                     if (CanonicalUrl != null)
                     hashCode = hashCode * 59 + CanonicalUrl.GetHashCode();
+                    if (Topics != null)
+                    hashCode = hashCode * 59 + Topics.GetHashCode();
                 return hashCode;
             }
         }
