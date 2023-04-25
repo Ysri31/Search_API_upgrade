@@ -234,6 +234,14 @@ namespace Informa.Insights.SearchApi.Client.Test
             // TODO unit test for the property 'HotTopics'
         }
         /// <summary>
+        /// Test the property 'Topics'
+        /// </summary>
+        [Fact]
+        public void TopicsTest()
+        {
+            // TODO unit test for the property 'Topics'
+        }
+        /// <summary>
         /// Test the property 'ProductTypes'
         /// </summary>
         [Fact]
