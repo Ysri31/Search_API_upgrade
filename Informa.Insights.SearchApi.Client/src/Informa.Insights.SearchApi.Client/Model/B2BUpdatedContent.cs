@@ -56,10 +56,11 @@ namespace Informa.Insights.SearchApi.Client.Model
         /// <param name="keywords">List of keywords.</param>
         /// <param name="templateName">Template Name.</param>
         /// <param name="hotTopics">List of Hot Topics.</param>
+        /// <param name="topics">List of Topics.</param>
         /// <param name="productTypes">List of Product Types.</param>
         /// <param name="products">List of Products.</param>
         /// <param name="canonicalUrl">Relative URL for Asset Family landing page.</param>
-        public B2BUpdatedContent(string contentId = default(string), string title = default(string), string subtitle = default(string), List<string> authors = default(List<string>), string summary = default(string), string body = default(string), string contentType = default(string), string contentSubtype = default(string), List<string> regions = default(List<string>), List<string> companies = default(List<string>), string publishedDate = default(string), string modifiedDate = default(string), string updateDate = default(string), List<string> serviceAreas = default(List<string>), List<string> franceTelecomFacets = default(List<string>), List<Asset> assets = default(List<Asset>), List<Asset> imageAssets = default(List<Asset>), bool isParentArticle = default(bool), string tempEntitlementCodes = default(string), List<string> keywords = default(List<string>), string templateName = default(string), List<string> hotTopics = default(List<string>), List<string> productTypes = default(List<string>), List<string> products = default(List<string>), string canonicalUrl = default(string))
+        public B2BUpdatedContent(string contentId = default(string), string title = default(string), string subtitle = default(string), List<string> authors = default(List<string>), string summary = default(string), string body = default(string), string contentType = default(string), string contentSubtype = default(string), List<string> regions = default(List<string>), List<string> companies = default(List<string>), string publishedDate = default(string), string modifiedDate = default(string), string updateDate = default(string), List<string> serviceAreas = default(List<string>), List<string> franceTelecomFacets = default(List<string>), List<Asset> assets = default(List<Asset>), List<Asset> imageAssets = default(List<Asset>), bool isParentArticle = default(bool), string tempEntitlementCodes = default(string), List<string> keywords = default(List<string>), string templateName = default(string), List<string> hotTopics = default(List<string>), List<string> topics = default(List<string>), List<string> productTypes = default(List<string>), List<string> products = default(List<string>), string canonicalUrl = default(string))
         {
             this.ContentId = contentId;
             this.Title = title;
@@ -83,6 +84,7 @@ namespace Informa.Insights.SearchApi.Client.Model
             this.Keywords = keywords;
             this.TemplateName = templateName;
             this.HotTopics = hotTopics;
+            this.Topics = topics;
             this.ProductTypes = productTypes;
             this.Products = products;
             this.CanonicalUrl = canonicalUrl;
@@ -242,6 +244,13 @@ namespace Informa.Insights.SearchApi.Client.Model
         public List<string> HotTopics { get; set; }
 
         /// <summary>
+        /// List of Topics
+        /// </summary>
+        /// <value>List of Topics</value>
+        [DataMember(Name = "topics", EmitDefaultValue = false)]
+        public List<string> Topics { get; set; }
+
+        /// <summary>
         /// List of Product Types
         /// </summary>
         /// <value>List of Product Types</value>
@@ -292,6 +301,7 @@ namespace Informa.Insights.SearchApi.Client.Model
             sb.Append("  Keywords: ").Append(Keywords).Append("\n");
             sb.Append("  TemplateName: ").Append(TemplateName).Append("\n");
             sb.Append("  HotTopics: ").Append(HotTopics).Append("\n");
+            sb.Append("  Topics: ").Append(Topics).Append("\n");
             sb.Append("  ProductTypes: ").Append(ProductTypes).Append("\n");
             sb.Append("  Products: ").Append(Products).Append("\n");
             sb.Append("  CanonicalUrl: ").Append(CanonicalUrl).Append("\n");
@@ -446,7 +456,13 @@ namespace Informa.Insights.SearchApi.Client.Model
                     this.HotTopics != null &&
                     input.HotTopics != null &&
                     this.HotTopics.SequenceEqual(input.HotTopics)
-                ) && 
+                ) &&
+                (
+                    this.Topics == input.Topics ||
+                    this.Topics != null &&
+                    input.Topics != null &&
+                    this.Topics.SequenceEqual(input.Topics)
+                ) &&
                 (
                     this.ProductTypes == input.ProductTypes ||
                     this.ProductTypes != null &&
@@ -518,6 +534,8 @@ namespace Informa.Insights.SearchApi.Client.Model
                     hashCode = hashCode * 59 + this.TemplateName.GetHashCode();
                 if (this.HotTopics != null)
                     hashCode = hashCode * 59 + this.HotTopics.GetHashCode();
+                if (this.Topics != null)
+                    hashCode = hashCode * 59 + this.Topics.GetHashCode();
                 if (this.ProductTypes != null)
                     hashCode = hashCode * 59 + this.ProductTypes.GetHashCode();
                 if (this.Products != null)
