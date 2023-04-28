@@ -346,6 +346,11 @@ components:
           type: array
           items:
             type: string
+        topics:
+          description: List of Topics
+          type: array
+          items:
+            type: string
         productTypes:
           description: List of Product Types
           type: array
