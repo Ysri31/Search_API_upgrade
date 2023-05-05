@@ -35,6 +35,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
             SolrFieldNames.TemplateName,
             SolrFieldNames.UpdateDate,
             SolrFieldNames.HotTopics,
+            SolrFieldNames.TopicTaxonomies,
             SolrFieldNames.ProductTypes,
             SolrFieldNames.DonotExport,
             //SolrFieldNames.CanonicalUrl, // IPP-5673 Canonical URL no longer exists in Solr
@@ -198,7 +199,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         /// Topic Taxanomy
         /// </summary>
         [SolrField(SolrFieldNames.TopicTaxonomies)]
-        public List<string> TopicTaxonomies { get; set; }
+        public List<string> Topics { get; set; }
 
     }
 }

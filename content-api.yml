@@ -5,7 +5,7 @@ info:
     name: Leander Vanderbijl
   description: API description for content queries to the insights authoring (cms) platform
   title: Informa Insights CMS Search API
-  version: 0.1.15
+  version: 0.1.16
 servers:
   - url: https://api.insights.com/{basePath}/
     variables:
@@ -343,6 +343,11 @@ components:
           type: string
         hotTopics:
           description: List of Hot Topics
+          type: array
+          items:
+            type: string
+        topics:
+          description: List of Topics
           type: array
           items:
             type: string
