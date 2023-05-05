@@ -1,6 +1,6 @@
 # validate first
 $openApiYaml = '.\content-api.yml'
-$result = (openapi-generator-cli validate -i $openApiYaml)
+$result = (openapi-generator validate -i $openApiYaml)
 $anyErrors = $false
 ($result | ForEach-Object {If ($_.toLower().Contains("exception")) { $anyErrors = $true }})
 
@@ -23,7 +23,7 @@ else {
         }
     }
     Write-Host "Generating Server v$version in $output" -ForegroundColor Green
-    openapi-generator-cli generate `
+    openapi-generator generate `
         -o $output `
         -i $openApiYaml `
         -g aspnetcore `

@@ -107,7 +107,7 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
                         CanonicalUrl = BuildCanonicalUrl(result, baseOmdiaUrl),
                         ContentSubtype = result.ContentSubtype,
                         Products = ParseProductNames(result.ServiceAreasAndProducts),
-                        Topics = result.TopicTaxonomies ?? new List<string>()
+                        Topics = result.Topics ?? new List<string>()
                     });
                 }
                 else
