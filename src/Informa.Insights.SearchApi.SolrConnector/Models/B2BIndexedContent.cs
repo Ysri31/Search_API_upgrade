@@ -39,7 +39,9 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
             SolrFieldNames.ProductTypes,
             SolrFieldNames.DonotExport,
             //SolrFieldNames.CanonicalUrl, // IPP-5673 Canonical URL no longer exists in Solr
-            SolrFieldNames.ContentSubtype
+            SolrFieldNames.ContentSubtype,
+            SolrFieldNames.Free,
+            SolrFieldNames.FreeWithRegistration
         };
 
       
@@ -200,6 +202,12 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
         /// </summary>
         [SolrField(SolrFieldNames.TopicTaxonomies)]
         public List<string> Topics { get; set; }
+
+        [SolrField(SolrFieldNames.Free)]
+        public Boolean Free { get; set; }
+
+        [SolrField(SolrFieldNames.FreeWithRegistration)]
+        public Boolean FreeWithRegistration { get; set; }
 
     }
 }

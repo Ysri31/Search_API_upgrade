@@ -107,7 +107,10 @@ namespace Informa.Insights.SearchApi.SolrConnector.Models
                         CanonicalUrl = BuildCanonicalUrl(result, baseOmdiaUrl),
                         ContentSubtype = result.ContentSubtype,
                         Products = ParseProductNames(result.ServiceAreasAndProducts),
-                        Topics = result.Topics ?? new List<string>()
+                        Topics = result.Topics ?? new List<string>(),
+                        // Added Free fields for ISW-11584
+                        Free = result.Free,
+                        FreeWithRegistration = result.FreeWithRegistration
                     });
                 }
                 else
