@@ -22,6 +22,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
         private readonly ISolrOperations<LookupContent> _solrAllContent_Lookup;
         private readonly ISolrOperations<B2BAssetContent> _solrAllContent_B2BAssets;
         private readonly string _baseOmdiaUrl;
+        private readonly string _ignoreAddOnCodes;
 
         public ContentSearch(ISolrOperations<LegacyLookupContent> solrAllContent_LegacyLookup,
             ISolrOperations<LookupContent> solrAllContent_Lookup,
@@ -37,6 +38,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
             _solrAllContent_BasicSearch = solrAllContent_BasicSearch;
             _solrAllContent_Deleted = solrAllContent_Deleted;
             _baseOmdiaUrl = config.BaseOmdiaUrl;
+            _ignoreAddOnCodes = config.IgnoreAddOnCodes;
         }
 
 
@@ -368,9 +370,13 @@ namespace Informa.Insights.SearchApi.SolrConnector
                 var solrQuery = new SolrQuery(query);
                 // Filter to only include Asset Family records
                 var queryOptions = SolrConfig.B2BAssetQueryOptions;
+
+                // master User is applied for ISW-11605, If ignoreAddOnCodes is assigned to a user's entitlement, Entitlements check should be open.
+                var masterUser = !string.IsNullOrWhiteSpace(_ignoreAddOnCodes) ? entitlementCodes.Intersect(_ignoreAddOnCodes.Split(',').Select(s => s.Trim()).ToList()).Any() : false;
+
                 /// REM: Added If condiotion for a workaround to bypass entiltelments in FL
-                /// can be removed when proper solution is developed.
-                if (entitlementCodes.Count() <= 500)
+                /// can be removed when proper solution is developed. and also for Master User (Owner)
+                if (entitlementCodes.Count() <= 500 || !masterUser)
                 {
                     var filterByAddonCodes = SolrConfig.FilterByAddonCodes(entitlementCodes);
                     queryOptions.FilterQueries.Add(filterByAddonCodes);
@@ -475,10 +481,13 @@ namespace Informa.Insights.SearchApi.SolrConnector
             // Filter to only include Asset Family records
             var queryOptions = SolrConfig.B2BQueryOptions;
 
+            // master User is applied for ISW-11605, If ignoreAddOnCodes is assigned to a user's entitlement, Entitlements check should be open.
+            var masterUser = !string.IsNullOrWhiteSpace(_ignoreAddOnCodes) ? entitlementCodes.Intersect(_ignoreAddOnCodes.Split(',').Select(s => s.Trim()).ToList()).Any() : false;
+            
             // then filter to only the entitlements
             /// REM: Added If condiotion for a workaround to bypass entiltelments in FL
             /// can be removed when proper solution is developed.
-            if (entitlementCodes.Count() <= 500)
+            if (entitlementCodes.Count() <= 500 || !masterUser)
             {
                 var filterByAddonCodes = SolrConfig.FilterByAddonCodes(entitlementCodes);
                 queryOptions.FilterQueries.Add(filterByAddonCodes);

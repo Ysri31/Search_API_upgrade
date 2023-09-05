@@ -251,6 +251,7 @@ namespace Informa.Insights.SearchApi.Config
 
         public string BaseOmdiaUrl => GetValue(nameof(BaseOmdiaUrl));
 
+        public string IgnoreAddOnCodes => GetValue(nameof(IgnoreAddOnCodes));
         #endregion
     }
 }
