@@ -85,7 +85,8 @@ namespace Informa.Insights.SearchApi
             //services.AddSolrNet<EntitlementContent>(AppSecrets.MasterSolrBaseUri);
             var solrConnectorConfig = new SolrConnector.Config.SolrConnectorConfig()
             {
-                BaseOmdiaUrl = AppSecrets.BaseOmdiaUrl
+                BaseOmdiaUrl = AppSecrets.BaseOmdiaUrl,
+                IgnoreAddOnCodes = AppSecrets.IgnoreAddOnCodes
             };
             services.AddSingleton(solrConnectorConfig);
 

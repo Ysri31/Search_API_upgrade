@@ -10,5 +10,6 @@ namespace Informa.Insights.SearchApi.SolrConnector.Config
         /// The base URL for the Omdia website. Used for building the Canonical URL
         /// </summary>
         public string BaseOmdiaUrl { get; set; }
+        public string IgnoreAddOnCodes { get; set; }
     }
 }
