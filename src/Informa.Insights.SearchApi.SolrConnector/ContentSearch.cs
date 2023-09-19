@@ -376,7 +376,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
 
                 /// REM: Added If condiotion for a workaround to bypass entiltelments in FL
                 /// can be removed when proper solution is developed. and also for Master User (Owner)
-                if (entitlementCodes.Count() <= 500 || !masterUser)
+                if (!masterUser && entitlementCodes.Count() <= 500)
                 {
                     var filterByAddonCodes = SolrConfig.FilterByAddonCodes(entitlementCodes);
                     queryOptions.FilterQueries.Add(filterByAddonCodes);
@@ -487,7 +487,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
             // then filter to only the entitlements
             /// REM: Added If condiotion for a workaround to bypass entiltelments in FL
             /// can be removed when proper solution is developed.
-            if (entitlementCodes.Count() <= 500 || !masterUser)
+            if (!masterUser && entitlementCodes.Count() <= 500)
             {
                 var filterByAddonCodes = SolrConfig.FilterByAddonCodes(entitlementCodes);
                 queryOptions.FilterQueries.Add(filterByAddonCodes);
