@@ -10,7 +10,7 @@ pipeline {
       stage('Build') {
          steps {
             
-            git branch: 'New_uat_url', credentialsId: 'bitbucket', url: 'git@bitbucket.org:itmebusiness/it-ins-searchservice.git'
+            git branch: 'master', credentialsId: 'bitbucket', url: 'git@bitbucket.org:itmebusiness/it-ins-searchservice.git'
 
             sh '''
                 cd ${CODEDIR}
