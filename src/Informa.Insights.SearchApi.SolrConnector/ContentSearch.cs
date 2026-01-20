@@ -368,12 +368,15 @@ namespace Informa.Insights.SearchApi.SolrConnector
             {
                 var query = $"{SolrFieldNames.ContentId}:{contentId.Trim()}";
                 var solrQuery = new SolrQuery(query);
+               Console.WriteLine(solrQuery);
                 // Filter to only include Asset Family records
                 var queryOptions = SolrConfig.B2BAssetQueryOptions;
 
                 // master User is applied for ISW-11605, If ignoreAddOnCodes is assigned to a user's entitlement, Entitlements check should be open.
                 var masterUser = !string.IsNullOrWhiteSpace(_ignoreAddOnCodes) ? entitlementCodes.Intersect(_ignoreAddOnCodes.Split(',').Select(s => s.Trim()).ToList()).Any() : false;
-
+                Console.WriteLine("solrQuery");
+                Console.WriteLine(solrQuery);
+        ;
                 /// REM: Added If condiotion for a workaround to bypass entiltelments in FL
                 /// can be removed when proper solution is developed. and also for Master User (Owner)
                 if (!masterUser && entitlementCodes.Count() <= 500)
@@ -384,6 +387,7 @@ namespace Informa.Insights.SearchApi.SolrConnector
 
                 var results = await _solrAllContent_B2BAssets.QueryAsync(solrQuery, queryOptions);
                 LogSolrResults(results);
+                Console.Write(_solrAllContent_B2BAssets.ToString());
                 var searchResults = results.ConvertToB2BContentAssetResults();
                 return searchResults;
             }

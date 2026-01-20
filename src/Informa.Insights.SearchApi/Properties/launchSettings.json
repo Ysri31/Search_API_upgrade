@@ -23,7 +23,7 @@
       "launchUrl": "swagger",
       "environmentVariables": {
         "AWS_PROFILE": "Insights-NonProd",
-        "ASPNETCORE_ENVIRONMENT": "local"
+        "ASPNETCORE_ENVIRONMENT": "qa"
       },
       "applicationUrl": "https://localhost:5001;http://localhost:5000"
     },
