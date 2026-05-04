@@ -128,7 +128,7 @@ namespace Informa.Insights.SearchApi
                     c.SwaggerDoc("Informa.Insights.SearchApi", new OpenApiInfo
                     {
                         Title = "Informa Insights CMS Search API",
-                        Description = "Informa Insights CMS Search API (ASP.NET Core 3.1)",
+                        Description = "Informa Insights CMS Search API (ASP.NET Core 10.0)",
                         TermsOfService = new Uri("https://omdia.com"),
                         Contact = new OpenApiContact
                         {
